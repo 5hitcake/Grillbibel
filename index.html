@@ -253,7 +253,10 @@
   .temp-tag{ display:inline-block; font-family:'IBM Plex Mono', monospace; font-weight:600; font-variant-numeric:tabular-nums; background:var(--surface-2); border:1px solid var(--line); padding:1px 7px; border-radius:4px; font-size:13.5px; }
 
   .recipe-footer{ margin-top:40px; padding-top:16px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); font-family:'IBM Plex Mono', monospace; }
+  #theme-toggle{ position:fixed; right:16px; bottom:16px; z-index:50; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--text); box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+  #theme-toggle svg{ width:20px; height:20px; }
 </style>
+<script>(function(){try{var t=localStorage.getItem('grillbibel-theme'); if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 
 <!-- ============================================================ -->
 <!-- HOME PAGE -->
@@ -6207,6 +6210,36 @@
         updateHeroImgParallax();
       });
     });
+  });
+})();
+</script>
+<script>
+(function(){
+  var btn = document.createElement('button');
+  btn.id = 'theme-toggle';
+  btn.type = 'button';
+  btn.setAttribute('aria-label','Hell-/Dunkelmodus wechseln');
+  btn.innerHTML = '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none"><path d="M21 12.4A9 9 0 1 1 11.6 3 7 7 0 0 0 21 12.4z"/></svg>';
+  document.body.appendChild(btn);
+  var sun = btn.querySelector('.icon-sun');
+  var moon = btn.querySelector('.icon-moon');
+  function currentTheme(){
+    var saved = null;
+    try{ saved = localStorage.getItem('grillbibel-theme'); }catch(e){}
+    if(saved === 'dark' || saved === 'light') return saved;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function updateIcon(){
+    var isDark = currentTheme() === 'dark';
+    sun.style.display = isDark ? 'none' : '';
+    moon.style.display = isDark ? '' : 'none';
+  }
+  updateIcon();
+  btn.addEventListener('click', function(){
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('grillbibel-theme', next); }catch(e){}
+    updateIcon();
   });
 })();
 </script>
