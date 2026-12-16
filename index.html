@@ -202,6 +202,16 @@
   .tools-list li{border-bottom:none;padding:5px 0;font-size:15px;}
 
   .tip-box{ font-size:14px; color:var(--muted); margin:14px 0 0; padding:10px 14px; background:var(--surface-2); border-left:3px solid var(--accent-2); border-radius:0 6px 6px 0; }
+  .card-rating{ margin-top:6px; font-size:13px; color:var(--muted); display:flex; align-items:center; gap:5px; }
+  .card-rating span.filled{ color:var(--accent); }
+  .card-rating .rating-count{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; }
+  .rating-widget{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:4px 0 24px; }
+  .rating-stars{ display:inline-flex; flex-direction:row-reverse; gap:1px; }
+  .rating-star{ background:none; border:none; cursor:pointer; padding:2px; font-size:24px; line-height:1; color:var(--line); font-family:inherit; }
+  .rating-star.is-filled{ color:var(--accent); }
+  .rating-stars:hover .rating-star{ color:var(--line); }
+  .rating-stars .rating-star:hover, .rating-stars .rating-star:hover ~ .rating-star{ color:var(--accent); }
+  .rating-summary{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--muted); }
   .product-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
   .product-card{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:6px; }
   .product-card-badge{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); background:var(--surface-2); border:1px solid var(--line); border-radius:999px; padding:2px 8px; width:fit-content; margin:0 0 4px; }
@@ -332,6 +342,12 @@
         <span class="filter-group-label">Favoriten</span>
         <div class="chip-row fav-filter-row">
           <button class="chip" id="favOnlyChip" type="button">♥ Nur Favoriten</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-group-label">Sortierung</span>
+        <div class="chip-row sort-filter-row">
+          <button class="chip" id="sortRatingChip" type="button">★ Beste Bewertung zuerst</button>
         </div>
       </div>
     </div>
@@ -6008,7 +6024,7 @@
     { name:"Bacon-Pancakes mit Ahornsirup", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas"], duration:"kurz", durationLabel:"~15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-baconpancakes", image:"baconpancakes.jpg" }
   ];
 
-  var state = { animal:new Set(), method:new Set(), duration:new Set(), difficulty:new Set(), q:"", favOnly:false };
+  var state = { animal:new Set(), method:new Set(), duration:new Set(), difficulty:new Set(), q:"", favOnly:false, sortRating:false };
 
   var grid = document.getElementById('recipeGrid');
   var empty = document.getElementById('emptyState');
@@ -6048,6 +6064,16 @@
 
   function methodLabel(m){ return {gas:"Gasgrill", kohle:"Kohlegrill", dutch:"Dutch Oven", ohne:"Ohne Grill"}[m] || m; }
 
+  function recipeSlug(r){ return r.page.replace(/^page-/, ''); }
+  function ratingOf(r){ var s = (window.grillbibelRatingSummary || {})[recipeSlug(r)]; return s ? s.avg : 0; }
+  function ratingCountOf(r){ var s = (window.grillbibelRatingSummary || {})[recipeSlug(r)]; return s ? s.count : 0; }
+  function starsMarkup(avg){
+    var rounded = Math.round(avg);
+    var out = '';
+    for(var i=1;i<=5;i++){ out += '<span class="'+(i<=rounded?'filled':'')+'">★</span>'; }
+    return out;
+  }
+
   function matches(r){
     if(state.animal.size && !state.animal.has(r.animal)) return false;
     if(state.method.size && !r.methods.some(function(m){return state.method.has(m);})) return false;
@@ -6063,6 +6089,9 @@
 
   function render(){
     var visible = recipes.filter(matches);
+    if(state.sortRating){
+      visible = visible.slice().sort(function(a,b){ return ratingOf(b) - ratingOf(a); });
+    }
     grid.innerHTML = "";
     visible.forEach(function(r){
       var isLive = r.status === "live";
@@ -6070,6 +6099,8 @@
       el.className = "recipe-card " + (isLive ? "is-live" : "is-soon");
       if(isLive){ el.setAttribute('data-goto', r.page); }
       var favBtnHtml = isLive ? '<button type="button" class="fav-btn'+(favorites.has(r.page)?' is-fav':'')+'" data-fav-page="'+r.page+'" aria-label="Merken" aria-pressed="'+(favorites.has(r.page)?'true':'false')+'">'+heartIcon+'</button>' : '';
+      var ratingCount = ratingCountOf(r);
+      var ratingHtml = ratingCount > 0 ? ('<div class="card-rating">'+starsMarkup(ratingOf(r))+' <span class="rating-count">('+ratingCount+')</span></div>') : '';
       el.innerHTML =
         '<div class="recipe-thumb">' +
           (r.image ? '<img src="'+r.image+'" alt="'+r.name+'">' : '<div class="recipe-thumb-icon">'+thumbIcon+'</div>') +
@@ -6078,6 +6109,7 @@
         '<div class="recipe-body">' +
           '<p class="recipe-title">'+r.name+'</p>' +
           '<div class="recipe-meta"><span>'+r.animalLabel+'</span><span>·</span><span>'+r.methods.map(methodLabel).join(" / ")+'</span><span>·</span><span>'+r.durationLabel+'</span><span>·</span><span>'+r.difficultyLabel+'</span></div>' +
+          ratingHtml +
         '</div>';
       if(isLive){ el.addEventListener('click', function(){ showPage(r.page); }); }
       var favBtnEl = el.querySelector('.fav-btn');
@@ -6092,6 +6124,7 @@
     count.textContent = visible.length + (visible.length === 1 ? " Rezept" : " Rezepte");
     empty.hidden = visible.length !== 0;
   }
+  window.grillbibelRender = render;
 
   var favOnlyChip = document.getElementById('favOnlyChip');
   favOnlyChip.addEventListener('click', function(){
@@ -6099,6 +6132,15 @@
     favOnlyChip.classList.toggle('active', state.favOnly);
     render();
   });
+
+  var sortRatingChip = document.getElementById('sortRatingChip');
+  if(sortRatingChip){
+    sortRatingChip.addEventListener('click', function(){
+      state.sortRating = !state.sortRating;
+      sortRatingChip.classList.toggle('active', state.sortRating);
+      render();
+    });
+  }
 
   document.querySelectorAll('.chip-row[data-filter]').forEach(function(row){
     var key = row.getAttribute('data-filter');
@@ -6257,6 +6299,120 @@
     try{ localStorage.setItem('grillbibel-theme', next); }catch(e){}
     updateIcon();
   });
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(function(){
+  var SUPABASE_URL = 'https://lecciiekoeprcihwnquy.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_Ci5wrxnimzEsOshQfXVaDA_QM4YRZGq';
+  var sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+  window.grillbibelRatingSummary = {};
+
+  function getVisitorId(){
+    var key = 'grillbibel_visitor_id';
+    try{
+      var id = localStorage.getItem(key);
+      if(!id){
+        id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + '-' + Math.random().toString(36).slice(2));
+        localStorage.setItem(key, id);
+      }
+      return id;
+    }catch(e){ return 'anon-' + Math.random().toString(36).slice(2); }
+  }
+  var visitorId = getVisitorId();
+
+  function getMyRatings(){
+    try{ return JSON.parse(localStorage.getItem('grillbibel_my_ratings') || '{}'); }catch(e){ return {}; }
+  }
+  function setMyRating(slug, val){
+    try{
+      var r = getMyRatings();
+      r[slug] = val;
+      localStorage.setItem('grillbibel_my_ratings', JSON.stringify(r));
+    }catch(e){}
+  }
+
+  function updateWidget(slug){
+    var s = window.grillbibelRatingSummary[slug];
+    var mine = getMyRatings()[slug] || 0;
+    document.querySelectorAll('.rating-widget[data-recipe="' + slug + '"]').forEach(function(w){
+      w.querySelectorAll('.rating-star').forEach(function(star){
+        var v = parseInt(star.getAttribute('data-star'), 10);
+        star.classList.toggle('is-filled', v <= mine);
+      });
+      var sumEl = w.querySelector('.rating-summary');
+      if(sumEl){
+        sumEl.textContent = (s && s.count > 0)
+          ? (s.avg.toFixed(1) + ' ★ (' + s.count + ' Bewertung' + (s.count === 1 ? '' : 'en') + ')')
+          : 'Noch keine Bewertungen — sei die/der Erste!';
+      }
+    });
+  }
+
+  function submitRating(slug, val){
+    setMyRating(slug, val);
+    updateWidget(slug);
+    if(!sb) return;
+    sb.from('grillbibel_ratings')
+      .upsert({ recipe_slug: slug, visitor_id: visitorId, rating: val, updated_at: new Date().toISOString() }, { onConflict: 'recipe_slug,visitor_id' })
+      .then(function(){ return sb.from('grillbibel_rating_summary').select('*').eq('recipe_slug', slug).maybeSingle(); })
+      .then(function(res){
+        if(res && res.data){
+          window.grillbibelRatingSummary[slug] = { avg: Number(res.data.avg_rating), count: Number(res.data.rating_count) };
+        }
+        updateWidget(slug);
+        if(window.grillbibelRender) window.grillbibelRender();
+      })
+      .catch(function(){});
+  }
+
+  function buildWidget(slug){
+    var wrap = document.createElement('div');
+    wrap.className = 'rating-widget';
+    wrap.setAttribute('data-recipe', slug);
+    var starsRow = document.createElement('div');
+    starsRow.className = 'rating-stars';
+    starsRow.setAttribute('role', 'group');
+    starsRow.setAttribute('aria-label', 'Rezept bewerten');
+    for(var i = 5; i >= 1; i--){
+      (function(i){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'rating-star';
+        b.setAttribute('data-star', i);
+        b.setAttribute('aria-label', i + ' Stern' + (i === 1 ? '' : 'e'));
+        b.textContent = '★';
+        b.addEventListener('click', function(e){ e.stopPropagation(); submitRating(slug, i); });
+        starsRow.appendChild(b);
+      })(i);
+    }
+    var sumEl = document.createElement('span');
+    sumEl.className = 'rating-summary';
+    sumEl.textContent = 'Noch keine Bewertungen — sei die/der Erste!';
+    wrap.appendChild(starsRow);
+    wrap.appendChild(sumEl);
+    return wrap;
+  }
+
+  document.querySelectorAll('.recipe-page[data-recipe]').forEach(function(rp){
+    var slug = rp.getAttribute('data-recipe');
+    if(rp.querySelector('.rating-widget')) return;
+    rp.insertBefore(buildWidget(slug), rp.firstChild);
+  });
+
+  if(sb){
+    sb.from('grillbibel_rating_summary').select('*').then(function(res){
+      if(res && res.data){
+        res.data.forEach(function(row){
+          window.grillbibelRatingSummary[row.recipe_slug] = { avg: Number(row.avg_rating), count: Number(row.rating_count) };
+        });
+      }
+      document.querySelectorAll('.rating-widget').forEach(function(w){ updateWidget(w.getAttribute('data-recipe')); });
+      if(window.grillbibelRender) window.grillbibelRender();
+    }).catch(function(){});
+  }
 })();
 </script>
 
