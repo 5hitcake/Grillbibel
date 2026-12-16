@@ -6188,7 +6188,7 @@
   render();
 
   /* ---------- page router ---------- */
-  function showPage(id){
+  function showPage(id, fromHistory){
     var leavingHome = (currentPageId === 'page-home' && id !== 'page-home');
     var enteringHome = (id === 'page-home' && currentPageId !== 'page-home');
     if(leavingHome){
@@ -6204,6 +6204,10 @@
       }
     }
     currentPageId = id;
+    if(!fromHistory){
+      var url = (id === 'page-home') ? (location.pathname + location.search) : ('#' + id);
+      try{ history.pushState({ page: id }, '', url); }catch(e){}
+    }
     if(enteringHome){
       if(lenis){ if(lenis.resize){ lenis.resize(); } lenis.scrollTo(homeScrollPos, {immediate:true}); } else { window.scrollTo({top:homeScrollPos, behavior:'instant'}); }
     } else {
@@ -6213,6 +6217,18 @@
     updateHeroImgParallax();
   }
   window.showPage = showPage;
+
+  window.addEventListener('popstate', function(e){
+    var id = (e.state && e.state.page) || 'page-home';
+    if(!document.getElementById(id)) id = 'page-home';
+    showPage(id, true);
+  });
+  (function(){
+    var initialId = location.hash ? location.hash.slice(1) : 'page-home';
+    if(!document.getElementById(initialId)) initialId = 'page-home';
+    try{ history.replaceState({ page: initialId }, '', location.href); }catch(e){}
+    if(initialId !== 'page-home'){ showPage(initialId, true); }
+  })();
 
   document.querySelectorAll('[data-home]').forEach(function(btn){
     btn.addEventListener('click', function(){ showPage('page-home'); });
