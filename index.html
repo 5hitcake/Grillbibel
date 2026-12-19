@@ -242,8 +242,23 @@
   .submit-card-text{ flex:1; min-width:220px; }
   .submit-card-text h2{ margin:0 0 6px; }
   .submit-card-text p{ margin:0; font-size:14.5px; color:var(--muted); }
-  .submit-card-cta{ font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px; color:var(--accent-ink); background:var(--accent); padding:10px 20px; border-radius:999px; text-decoration:none; white-space:nowrap; }
+  .submit-card-cta{ font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px; color:var(--accent-ink); background:var(--accent); padding:10px 20px; border-radius:999px; text-decoration:none; white-space:nowrap; border:none; cursor:pointer; }
   .submit-card-cta:hover{ opacity:.85; }
+  .submit-card-cta:disabled{ opacity:.5; cursor:default; }
+  .submit-form{ margin-top:14px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:14px; }
+  .submit-form-field{ display:flex; flex-direction:column; gap:6px; }
+  .submit-form-field label{ font-size:13.5px; font-weight:600; }
+  .submit-form-field .submit-form-hint{ font-weight:400; color:var(--muted); font-size:12.5px; }
+  .submit-form-field textarea, .submit-form-field input[type="text"], .submit-form-field input[type="url"], .submit-form-field input[type="email"]{
+    font-family:'Source Serif 4',serif; font-size:15px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); color:var(--text); resize:vertical;
+  }
+  .submit-form-field input[type="file"]{ font-size:13.5px; color:var(--muted); }
+  .submit-form-actions{ display:flex; align-items:center; gap:14px; }
+  .submit-form-cancel{ background:none; border:none; color:var(--muted); font-family:'IBM Plex Mono',monospace; font-size:13px; cursor:pointer; padding:0; }
+  .submit-form-cancel:hover{ color:var(--text); }
+  .submit-form-status{ margin:0; font-size:13.5px; }
+  .submit-form-status.is-error{ color:#c1440e; }
+  .submit-form-status.is-ok{ color:var(--accent-2); }
   .tip-box strong{color:var(--text);}
 
   .table-card{ border:1px solid var(--line); border-radius:8px; overflow:hidden; margin:14px 0 0; background:var(--surface); }
@@ -395,13 +410,36 @@
   </section>
 
   <section>
-    <div class="submit-card">
+    <div class="submit-card" id="submitCard">
       <div class="submit-card-text">
         <h2 class="h">Rezept vorschlagen</h2>
-        <p>Kennst du ein gutes Grill-Video oder ein Lieblingsrezept, das hier noch fehlt? Schick uns den Link oder eine kurze Beschreibung — wir schauen es uns an und bereiten es ggf. als eigenes Rezept auf.</p>
+        <p>Kennst du ein gutes Grillrezept, das hier noch fehlt? Schick uns ein Foto, ein Video, eine Datei, einen Link oder einfach eine kurze Beschreibung — wir schauen es uns an und bereiten es ggf. als eigenes Rezept für die Grillbibel auf.</p>
       </div>
-      <a class="submit-card-cta" href="mailto:oberlejan@web.de?subject=Rezeptvorschlag%20f%C3%BCr%20die%20Grillbibel&amp;body=Hallo%2C%0A%0Aich%20habe%20folgenden%20Rezeptvorschlag%3A%0A%0ALink%20(z.B.%20YouTube)%3A%20%0Aoder%20kurze%20Beschreibung%3A%20%0A%0ADanke!">Rezept einsenden →</a>
+      <button type="button" class="submit-card-cta" id="submitOpenBtn">Rezept einsenden →</button>
     </div>
+    <form class="submit-form" id="submitForm" hidden>
+      <div class="submit-form-field">
+        <label for="submitDesc">Dein Rezeptvorschlag</label>
+        <textarea id="submitDesc" rows="4" placeholder="Name des Rezepts, kurze Beschreibung, besondere Tipps ..."></textarea>
+      </div>
+      <div class="submit-form-field">
+        <label for="submitLink">Link <span class="submit-form-hint">optional — YouTube, Instagram, Webseite ...</span></label>
+        <input type="url" id="submitLink" placeholder="https://...">
+      </div>
+      <div class="submit-form-field">
+        <label for="submitFile">Foto, Video oder Datei <span class="submit-form-hint">optional, max. 25 MB</span></label>
+        <input type="file" id="submitFile" accept="image/*,video/*,.pdf,.doc,.docx">
+      </div>
+      <div class="submit-form-field">
+        <label for="submitContact">Deine E-Mail <span class="submit-form-hint">optional, falls wir Rückfragen haben</span></label>
+        <input type="email" id="submitContact" placeholder="du@beispiel.de">
+      </div>
+      <div class="submit-form-actions">
+        <button type="submit" class="submit-card-cta" id="submitSendBtn">Absenden</button>
+        <button type="button" class="submit-form-cancel" id="submitCancelBtn">Abbrechen</button>
+      </div>
+      <p class="submit-form-status" id="submitStatus" hidden></p>
+    </form>
   </section>
 
   <section id="rezepte">
@@ -503,14 +541,17 @@
     <h2 class="h">Keine Cookies, kein Tracking</h2>
     <p>Diese Seite setzt keine Cookies und keine Analyse- oder Tracking-Tools (z.B. Google Analytics) ein.</p>
 
-    <h2 class="h">Rezeptvorschläge per E-Mail</h2>
-    <p>Wenn du über den Button „Rezept einsenden" einen Vorschlag schickst, öffnet sich dein eigenes E-Mail-Programm. Die Übermittlung erfolgt freiwillig direkt an meine E-Mail-Adresse (oberlejan@web.de) und unterliegt den Datenschutzbestimmungen deines E-Mail-Anbieters. Ich nutze die übermittelten Daten ausschließlich, um den Rezeptvorschlag zu bearbeiten.</p>
+    <h2 class="h">Bewertungen (Sterne)</h2>
+    <p>Wenn du ein Rezept mit 1–5 Sternen bewertest, wird dein Rezeptbezug, die Bewertung und eine zufällig erzeugte, anonyme Kennung (keine Zuordnung zu deinem Namen oder deiner IP-Adresse) in einer Datenbank bei Supabase Inc. (970 Toa Payoh North #07-04, Singapur, mit Serverstandort in den USA) gespeichert. Die Kennung wird lokal in deinem Browser abgelegt (localStorage), damit du deine eigene Bewertung später ändern kannst. Rückschlüsse auf deine Identität sind mir damit nicht möglich. Die Durchschnittsbewertung aller Nutzer ist für jeden Besucher öffentlich einsehbar.</p>
+
+    <h2 class="h">Rezeptvorschläge</h2>
+    <p>Über das Formular „Rezept einsenden" kannst du einen Rezeptvorschlag per Text, Link oder Datei-Upload (z.B. Foto oder Video) schicken. Diese Angaben sowie eine optional von dir angegebene E-Mail-Adresse werden ebenfalls bei Supabase (siehe oben) gespeichert, ausschließlich um den Vorschlag zu bearbeiten. Eine hochgeladene Datei liegt in einem privaten Speicherbereich, auf den nur ich zugreifen kann — er ist nicht öffentlich einsehbar. Die Angabe einer E-Mail-Adresse ist freiwillig und nur nötig, falls ich Rückfragen habe.</p>
 
     <h2 class="h">Affiliate-Links</h2>
-    <p>Einzelne als „Anzeige" gekennzeichnete Links führen zu externen Partnerseiten (z.B. Digistore24-Angeboten). Nach dem Klick gelten die Datenschutzbestimmungen des jeweiligen Anbieters; ich habe auf die dortige Datenverarbeitung keinen Einfluss.</p>
+    <p>Einzelne als „Anzeige" gekennzeichnete Links führen zu externen Partnerseiten (z.B. Digistore24- oder Ankerkraut-Angeboten). Nach dem Klick gelten die Datenschutzbestimmungen des jeweiligen Anbieters; ich habe auf die dortige Datenverarbeitung keinen Einfluss.</p>
 
     <h2 class="h">Deine Rechte</h2>
-    <p>Da auf dieser Seite keine personenbezogenen Daten durch mich serverseitig gespeichert oder verarbeitet werden, bestehen aktuell keine entsprechenden Datenbestände bei mir, auf die sich Auskunfts-, Berichtigungs- oder Löschungsrechte beziehen könnten. Bei Fragen kannst du dich jederzeit per E-Mail an mich wenden.</p>
+    <p>Bezüglich der bei Supabase gespeicherten Bewertungen und Rezeptvorschläge hast du jederzeit ein Recht auf Auskunft, Berichtigung oder Löschung deiner Daten. Da Bewertungen nur über eine anonyme, zufällige Kennung gespeichert werden, kann ich sie ohne weitere Angaben von dir (z.B. ungefährer Zeitpunkt und betroffenes Rezept) nicht eindeutig zuordnen. Bei Fragen oder einem Löschwunsch kannst du dich jederzeit per E-Mail an mich wenden.</p>
   </div>
 
   <div class="recipe-footer">Grillbibel</div>
@@ -6323,6 +6364,7 @@
   var SUPABASE_URL = 'https://lecciiekoeprcihwnquy.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_Ci5wrxnimzEsOshQfXVaDA_QM4YRZGq';
   var sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+  window.grillbibelSupabase = sb;
 
   window.grillbibelRatingSummary = {};
 
@@ -6429,6 +6471,94 @@
       if(window.grillbibelRender) window.grillbibelRender();
     }).catch(function(){});
   }
+})();
+</script>
+<script>
+(function(){
+  var MAX_BYTES = 25 * 1024 * 1024;
+  var openBtn = document.getElementById('submitOpenBtn');
+  var cancelBtn = document.getElementById('submitCancelBtn');
+  var card = document.getElementById('submitCard');
+  var form = document.getElementById('submitForm');
+  var sendBtn = document.getElementById('submitSendBtn');
+  var statusEl = document.getElementById('submitStatus');
+  if(!openBtn || !form) return;
+
+  function showStatus(msg, isError){
+    statusEl.textContent = msg;
+    statusEl.hidden = false;
+    statusEl.className = 'submit-form-status ' + (isError ? 'is-error' : 'is-ok');
+  }
+
+  openBtn.addEventListener('click', function(){
+    card.hidden = true;
+    form.hidden = false;
+    document.getElementById('submitDesc').focus();
+  });
+  cancelBtn.addEventListener('click', function(){
+    form.hidden = true;
+    card.hidden = false;
+    statusEl.hidden = true;
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var desc = document.getElementById('submitDesc').value.trim();
+    var link = document.getElementById('submitLink').value.trim();
+    var contact = document.getElementById('submitContact').value.trim();
+    var fileInput = document.getElementById('submitFile');
+    var file = fileInput.files && fileInput.files[0];
+
+    if(!desc && !link && !file){
+      showStatus('Bitte mindestens eine Beschreibung, einen Link oder eine Datei angeben.', true);
+      return;
+    }
+    if(file && file.size > MAX_BYTES){
+      showStatus('Die Datei ist größer als 25 MB. Bitte eine kleinere Datei wählen oder stattdessen einen Link schicken.', true);
+      return;
+    }
+    var sb = window.grillbibelSupabase;
+    if(!sb){
+      showStatus('Senden gerade nicht möglich — bitte später erneut versuchen.', true);
+      return;
+    }
+
+    sendBtn.disabled = true;
+    showStatus('Wird gesendet ...', false);
+
+    var filePathPromise = Promise.resolve(null);
+    if(file){
+      var safeName = file.name.replace(/[^a-zA-Z0-9.\-_]/g, '_');
+      var path = Date.now() + '-' + Math.random().toString(36).slice(2) + '-' + safeName;
+      filePathPromise = sb.storage.from('grillbibel-submissions').upload(path, file).then(function(res){
+        if(res.error) throw res.error;
+        return { path: path, type: file.type || '' };
+      });
+    }
+
+    filePathPromise.then(function(fileInfo){
+      return sb.from('grillbibel_recipe_submissions').insert({
+        description: desc || null,
+        link: link || null,
+        contact: contact || null,
+        file_path: fileInfo ? fileInfo.path : null,
+        file_type: fileInfo ? fileInfo.type : null
+      });
+    }).then(function(res){
+      if(res.error) throw res.error;
+      showStatus('Danke! Dein Rezeptvorschlag ist angekommen.', false);
+      form.reset();
+      sendBtn.disabled = false;
+      setTimeout(function(){
+        form.hidden = true;
+        card.hidden = false;
+        statusEl.hidden = true;
+      }, 2200);
+    }).catch(function(){
+      showStatus('Senden hat leider nicht geklappt. Bitte versuch es nochmal.', true);
+      sendBtn.disabled = false;
+    });
+  });
 })();
 </script>
 
