@@ -6513,16 +6513,22 @@
     statusEl.className = 'submit-form-status ' + (isError ? 'is-error' : 'is-ok');
   }
 
-  openBtn.addEventListener('click', function(){
+  function openSubmitForm(focus){
     card.hidden = true;
     form.hidden = false;
-    document.getElementById('submitDesc').focus();
-  });
+    if(focus){ document.getElementById('submitDesc').focus(); }
+  }
+  openBtn.addEventListener('click', function(){ openSubmitForm(true); });
   cancelBtn.addEventListener('click', function(){
     form.hidden = true;
     card.hidden = false;
     statusEl.hidden = true;
   });
+
+  if(location.hash === '#rezept-einsenden'){
+    openSubmitForm(false);
+    form.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
