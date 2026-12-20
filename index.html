@@ -6292,7 +6292,7 @@
 
   /* ---------- fav-toggle button on each recipe page ---------- */
   document.querySelectorAll('.page[id^="page-"]').forEach(function(page){
-    if(page.id === 'page-home') return;
+    if(page.id === 'page-home' || page.id === 'page-impressum' || page.id === 'page-datenschutz') return;
     var topbar = page.querySelector('.topbar');
     var homeLink = topbar && topbar.querySelector('.home-link');
     if(!topbar || !homeLink) return;
