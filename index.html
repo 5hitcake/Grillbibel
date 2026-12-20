@@ -6251,7 +6251,11 @@
       var rp = document.querySelector('#' + id + ' .recipe-page');
       if(rp){
         var chooser = rp.querySelector('.chooser');
-        if(chooser){ chooser.hidden = false; }
+        if(chooser){
+          chooser.hidden = false;
+          var ratingW = rp.querySelector('.rating-widget');
+          if(ratingW){ ratingW.hidden = true; }
+        }
         rp.querySelectorAll('.method-panel').forEach(function(mp){ mp.hidden = true; });
       }
     }
@@ -6326,6 +6330,8 @@
         var method = card.getAttribute('data-method');
         rp.querySelector('.chooser').hidden = true;
         rp.querySelectorAll('.method-panel').forEach(function(p){ p.hidden = (p.getAttribute('data-method') !== method); });
+        var ratingW = rp.querySelector('.rating-widget');
+        if(ratingW){ ratingW.hidden = false; }
         scrollTopSmooth();
         updateHeroImgParallax();
       });
@@ -6334,6 +6340,8 @@
       btn.addEventListener('click', function(){
         rp.querySelectorAll('.method-panel').forEach(function(p){ p.hidden = true; });
         rp.querySelector('.chooser').hidden = false;
+        var ratingW = rp.querySelector('.rating-widget');
+        if(ratingW){ ratingW.hidden = true; }
         scrollTopSmooth();
         updateHeroImgParallax();
       });
@@ -6470,7 +6478,9 @@
   document.querySelectorAll('.recipe-page[data-recipe]').forEach(function(rp){
     var slug = rp.getAttribute('data-recipe');
     if(rp.querySelector('.rating-widget')) return;
-    rp.insertBefore(buildWidget(slug), rp.firstChild);
+    var widget = buildWidget(slug);
+    if(rp.querySelector('.chooser')){ widget.hidden = true; }
+    rp.insertBefore(widget, rp.firstChild);
   });
 
   if(sb){
