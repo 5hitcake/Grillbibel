@@ -31,19 +31,22 @@
 
   *{box-sizing:border-box;}
   body{
-    margin:0; color:var(--text);
+    margin:0; color:var(--text); background:var(--bg);
     font-family:'Source Serif 4', Georgia, 'Times New Roman', serif;
     -webkit-font-smoothing:antialiased;
-    background: linear-gradient(rgba(255,252,246,.55), rgba(255,252,246,.55)), url('wood-bg-light.jpg') center/cover scroll, var(--bg);
   }
+  .bg-wood{ position:fixed; inset:0; z-index:-1; overflow:hidden; }
+  .bg-wood-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .bg-wood-dark{ display:none; }
+  .bg-wood-tint{ position:absolute; inset:0; background:rgba(255,252,246,.55); }
   @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]) body{
-      background: linear-gradient(rgba(10,6,3,.72), rgba(10,6,3,.72)), url('wood-bg.jpg') center/cover scroll, var(--bg);
-    }
+    :root:not([data-theme="light"]) .bg-wood-light{ display:none; }
+    :root:not([data-theme="light"]) .bg-wood-dark{ display:block; }
+    :root:not([data-theme="light"]) .bg-wood-tint{ background:rgba(10,6,3,.72); }
   }
-  :root[data-theme="dark"] body{
-    background: linear-gradient(rgba(10,6,3,.72), rgba(10,6,3,.72)), url('wood-bg.jpg') center/cover scroll, var(--bg);
-  }
+  :root[data-theme="dark"] .bg-wood-light{ display:none; }
+  :root[data-theme="dark"] .bg-wood-dark{ display:block; }
+  :root[data-theme="dark"] .bg-wood-tint{ background:rgba(10,6,3,.72); }
   .side{padding-inline:16px;}
   .wrap{max-width:1080px;margin:0 auto;}
   .wrap-narrow{max-width:780px;margin:0 auto;}
@@ -287,6 +290,12 @@
   #theme-toggle svg{ width:20px; height:20px; }
 </style>
 <script>(function(){try{var t=localStorage.getItem('grillbibel-theme'); if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+
+<div class="bg-wood" aria-hidden="true">
+  <img class="bg-wood-img bg-wood-light" src="wood-bg-light.jpg" alt="" loading="eager">
+  <img class="bg-wood-img bg-wood-dark" src="wood-bg.jpg" alt="" loading="eager">
+  <div class="bg-wood-tint"></div>
+</div>
 
 <!-- ============================================================ -->
 <!-- HOME PAGE -->
