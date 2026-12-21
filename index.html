@@ -1,7 +1,19 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grillbibel</title>
+<title>Grillbibel — Grillrezepte für Gas, Kohle und Dutch Oven</title>
+<meta name="description" content="Grillrezepte mit exakten Zeiten und Temperaturen für Gasgrill, Holzkohle und Dutch Oven. Nachgrillen, bewerten und eigene Rezepte einreichen.">
+<link rel="canonical" href="https://5hitcake.github.io/Grillbibel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grillbibel">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Grillbibel — Grillrezepte für Gas, Kohle und Dutch Oven">
+<meta property="og:description" content="Rezepte mit exakten Zeiten und Temperaturen. Nachgrillen, bewerten, eigenes Rezept einreichen.">
+<meta property="og:url" content="https://5hitcake.github.io/Grillbibel/">
+<meta property="og:image" content="https://5hitcake.github.io/Grillbibel/og-vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@500;600&display=swap');
 
@@ -67,11 +79,6 @@
     background:none; border:none; cursor:pointer; color:var(--text); padding:0;
   }
   .brand .flame{color:var(--accent);}
-  .proto-tag{
-    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.1em;
-    text-transform:uppercase; color:var(--muted); border:1px solid var(--line);
-    padding:4px 9px; border-radius:999px; white-space:nowrap;
-  }
   .home-link{
     display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
     font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.03em;
@@ -265,6 +272,27 @@
   .submit-form-status.is-error{ color:#c1440e; }
   .submit-form-status.is-ok{ color:var(--accent-2); }
   .tip-box strong{color:var(--text);}
+  .topbar-cta{ font-size:12.5px; padding:9px 16px; }
+  .cat-tile-soon{ position:absolute; top:9px; left:9px; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; color:#2b1d10; background:#fff8ec; padding:3px 9px; border-radius:999px; }
+  .empty-state .submit-card-cta{ display:inline-block; margin-top:16px; }
+  .empty-state p{ margin:0; }
+  .submit-form h2{ margin:0; }
+  .submit-form-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:560px){ .submit-form-row{ grid-template-columns:1fr; } }
+  .submit-form fieldset{ border:0; margin:0; padding:0; }
+  .submit-form legend{ font-size:13.5px; font-weight:600; padding:0; margin-bottom:8px; }
+  .submit-form-checks{ display:flex; flex-wrap:wrap; gap:10px 20px; }
+  .submit-form-check{ display:flex; align-items:flex-start; gap:9px; font-size:14px; cursor:pointer; }
+  .submit-form-check input{ width:18px; height:18px; margin:2px 0 0; flex:none; accent-color:var(--accent); }
+  .recipe-credit{ font-size:14.5px; color:var(--muted); margin:0 0 18px; }
+  .recipe-credit a{ color:var(--accent); }
+  .cook-section{ margin-top:40px; }
+  .cook-section > p{ margin:0 0 14px; font-size:14.5px; color:var(--muted); }
+  .cook-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 16px; }
+  @media (max-width:560px){ .cook-grid{ grid-template-columns:repeat(2,1fr); } }
+  .cook-grid figure{ margin:0; }
+  .cook-grid img{ width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:8px; display:block; }
+  .cook-grid figcaption{ font-size:13px; line-height:1.35; margin-top:6px; overflow-wrap:anywhere; }
 
   .table-card{ border:1px solid var(--line); border-radius:8px; overflow:hidden; margin:14px 0 0; background:var(--surface); }
   .table-card-label{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); padding:10px 14px 0; }
@@ -306,7 +334,7 @@
 
   <div class="topbar">
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
-    <span class="proto-tag">Prototyp — Grundgerüst</span>
+    <button type="button" class="submit-card-cta topbar-cta" data-open-submit>Rezept einreichen</button>
   </div>
 
   <div class="hero">
@@ -321,7 +349,7 @@
 
   <div class="search-card">
     <div class="search-row">
-      <input id="searchInput" type="search" placeholder="Rezept oder Fleischart suchen, z. B. „Pulled Pork“ …" aria-label="Rezeptsuche">
+      <input id="searchInput" type="search" placeholder="Name oder Nr. 052" aria-label="Rezeptsuche">
       <button id="searchBtn" type="button">Suchen</button>
     </div>
     <div class="filter-groups">
@@ -423,33 +451,58 @@
   <section>
     <div class="submit-card" id="submitCard">
       <div class="submit-card-text">
-        <h2 class="h">Rezept vorschlagen</h2>
-        <p>Kennst du ein gutes Grillrezept, das hier noch fehlt? Schick uns ein Foto, ein Video, eine Datei, einen Link oder einfach eine kurze Beschreibung — wir schauen es uns an und bereiten es ggf. als eigenes Rezept für die Grillbibel auf.</p>
+        <h2 class="h">Dein Rezept in der Grillbibel</h2>
+        <p>Was kommt bei dir auf den Rost? Schick uns dein Lieblingsrezept mit Fotos, einem Link oder ein paar Zeilen. Wir bereiten es auf und nennen dich auf Wunsch als Urheber.</p>
       </div>
-      <button type="button" class="submit-card-cta" id="submitOpenBtn">Rezept einsenden →</button>
+      <button type="button" class="submit-card-cta" id="submitOpenBtn">Rezept einreichen</button>
     </div>
     <form class="submit-form" id="submitForm" hidden>
+      <h2 class="h">Rezept einreichen</h2>
       <div class="submit-form-field">
-        <label for="submitDesc">Dein Rezeptvorschlag</label>
-        <textarea id="submitDesc" rows="4" placeholder="Name des Rezepts, kurze Beschreibung, besondere Tipps ..."></textarea>
+        <label for="submitTitle">Name des Rezepts</label>
+        <input type="text" id="submitTitle" maxlength="150" required placeholder="z. B. Omas Gulasch aus dem Dutch Oven">
+      </div>
+      <fieldset>
+        <legend>Zubereitung</legend>
+        <div class="submit-form-checks" id="submitMethods">
+          <label class="submit-form-check"><input type="checkbox" value="gas"> Gasgrill</label>
+          <label class="submit-form-check"><input type="checkbox" value="kohle"> Kohlegrill</label>
+          <label class="submit-form-check"><input type="checkbox" value="dutch"> Dutch Oven</label>
+          <label class="submit-form-check"><input type="checkbox" value="ohne"> Ohne Grill</label>
+        </div>
+      </fieldset>
+      <div class="submit-form-field">
+        <label for="submitIngredients">Zutaten <span class="submit-form-hint">mit Mengen, am besten eine pro Zeile</span></label>
+        <textarea id="submitIngredients" rows="5" maxlength="5000"></textarea>
       </div>
       <div class="submit-form-field">
-        <label for="submitLink">Link <span class="submit-form-hint">optional — YouTube, Instagram, Webseite ...</span></label>
-        <input type="url" id="submitLink" placeholder="https://...">
+        <label for="submitSteps">Schritte <span class="submit-form-hint">mit Zeiten und Temperaturen, falls bekannt</span></label>
+        <textarea id="submitSteps" rows="6" maxlength="10000"></textarea>
       </div>
       <div class="submit-form-field">
-        <label for="submitFile">Foto, Video oder Datei <span class="submit-form-hint">optional, max. 25 MB</span></label>
-        <input type="file" id="submitFile" accept="image/*,video/*,.pdf,.doc,.docx">
+        <label for="submitLink">Link <span class="submit-form-hint">optional, z. B. YouTube oder Instagram</span></label>
+        <input type="url" id="submitLink" maxlength="1000" placeholder="https://...">
       </div>
       <div class="submit-form-field">
-        <label for="submitContact">Deine E-Mail <span class="submit-form-hint">optional, falls wir Rückfragen haben</span></label>
-        <input type="email" id="submitContact" placeholder="du@beispiel.de">
+        <label for="submitFile">Fotos, Video oder Dokument <span class="submit-form-hint">optional, bis zu 5 Dateien mit je max. 25 MB</span></label>
+        <input type="file" id="submitFile" multiple accept="image/*,video/*,.pdf,.doc,.docx">
       </div>
+      <div class="submit-form-row">
+        <div class="submit-form-field">
+          <label for="submitAuthor">Name oder Instagram <span class="submit-form-hint">optional, wird veröffentlicht</span></label>
+          <input type="text" id="submitAuthor" maxlength="80" placeholder="@deinname">
+        </div>
+        <div class="submit-form-field">
+          <label for="submitContact">E-Mail <span class="submit-form-hint">optional, nur für Rückfragen</span></label>
+          <input type="email" id="submitContact" maxlength="200" placeholder="du@beispiel.de">
+        </div>
+      </div>
+      <label class="submit-form-check"><input type="checkbox" id="submitConsent" required><span>Text und Fotos sind von mir. Die Grillbibel darf sie bearbeiten und auf der Website und auf Instagram veröffentlichen, zusammen mit meinem Namen, falls angegeben.</span></label>
       <div class="submit-form-actions">
         <button type="submit" class="submit-card-cta" id="submitSendBtn">Absenden</button>
         <button type="button" class="submit-form-cancel" id="submitCancelBtn">Abbrechen</button>
       </div>
-      <p class="submit-form-status" id="submitStatus" hidden></p>
+      <p class="submit-form-status" id="submitStatus" role="status" hidden></p>
     </form>
   </section>
 
@@ -459,11 +512,11 @@
       <span class="section-sub" id="resultCount">5 Rezepte</span>
     </div>
     <div class="recipe-grid" id="recipeGrid"></div>
-    <div class="empty-state" id="emptyState" hidden>Keine Rezepte gefunden — Filter zurücksetzen und noch mal versuchen.</div>
+    <div class="empty-state" id="emptyState" hidden><p id="emptyText"></p><button type="button" class="submit-card-cta" id="emptyCta" data-open-submit>Rezept einreichen</button></div>
   </section>
 
   <footer>
-    <span>Grillbibel — Grundgerüst-Prototyp. Suche &amp; Filter sind funktional, weitere Rezepte folgen laufend.</span>
+    <span>Grillbibel — neue Rezepte kommen laufend dazu, auch von euch.</span>
     <div class="footer-links">
       <button type="button" onclick="showPage('page-impressum')">Impressum</button>
       <button type="button" onclick="showPage('page-datenschutz')">Datenschutz</button>
@@ -556,13 +609,17 @@
     <p>Wenn du ein Rezept mit 1–5 Sternen bewertest, wird dein Rezeptbezug, die Bewertung und eine zufällig erzeugte, anonyme Kennung (keine Zuordnung zu deinem Namen oder deiner IP-Adresse) in einer Datenbank bei Supabase Inc. (970 Toa Payoh North #07-04, Singapur, mit Serverstandort in den USA) gespeichert. Die Kennung wird lokal in deinem Browser abgelegt (localStorage), damit du deine eigene Bewertung später ändern kannst. Rückschlüsse auf deine Identität sind mir damit nicht möglich. Die Durchschnittsbewertung aller Nutzer ist für jeden Besucher öffentlich einsehbar.</p>
 
     <h2 class="h">Rezeptvorschläge</h2>
-    <p>Über das Formular „Rezept einsenden" kannst du einen Rezeptvorschlag per Text, Link oder Datei-Upload (z.B. Foto oder Video) schicken. Diese Angaben sowie eine optional von dir angegebene E-Mail-Adresse werden ebenfalls bei Supabase (siehe oben) gespeichert, ausschließlich um den Vorschlag zu bearbeiten. Eine hochgeladene Datei liegt in einem privaten Speicherbereich, auf den nur ich zugreifen kann — er ist nicht öffentlich einsehbar. Die Angabe einer E-Mail-Adresse ist freiwillig und nur nötig, falls ich Rückfragen habe.</p>
+    <p>Über das Formular „Rezept einreichen“ kannst du ein Rezept mit Text, Link und Dateien (z.B. Fotos oder Video) schicken. Diese Angaben werden bei Supabase (siehe oben) gespeichert, um den Vorschlag zu bearbeiten. Hochgeladene Dateien liegen in einem privaten Speicherbereich, der nicht öffentlich einsehbar ist. Mit deiner Einwilligung können Rezept, Fotos und dein angegebener Name bzw. Instagram-Name auf dieser Website und auf Instagram veröffentlicht werden. Die E-Mail-Adresse ist freiwillig, dient nur für Rückfragen und wird nicht veröffentlicht.</p>
+
+    <h2 class="h">Nachgegrillt-Fotos</h2>
+    <p>Auf jeder Rezeptseite kannst du ein Foto deines Ergebnisses schicken, auf Wunsch mit Name und Kommentar. Das Foto wird vor dem Hochladen in deinem Browser verkleinert, dabei werden Metadaten wie der Aufnahmeort entfernt. Gespeichert wird es bei Supabase (siehe oben). Öffentlich sichtbar ist es erst nach meiner Freigabe.</p>
+    <p>Deine Einwilligung zur Veröffentlichung kannst du jederzeit per E-Mail für die Zukunft widerrufen. Ich entferne die Inhalte dann.</p>
 
     <h2 class="h">Affiliate-Links</h2>
     <p>Einzelne als „Anzeige" gekennzeichnete Links führen zu externen Partnerseiten (z.B. Digistore24- oder Ankerkraut-Angeboten). Nach dem Klick gelten die Datenschutzbestimmungen des jeweiligen Anbieters; ich habe auf die dortige Datenverarbeitung keinen Einfluss.</p>
 
     <h2 class="h">Deine Rechte</h2>
-    <p>Bezüglich der bei Supabase gespeicherten Bewertungen und Rezeptvorschläge hast du jederzeit ein Recht auf Auskunft, Berichtigung oder Löschung deiner Daten. Da Bewertungen nur über eine anonyme, zufällige Kennung gespeichert werden, kann ich sie ohne weitere Angaben von dir (z.B. ungefährer Zeitpunkt und betroffenes Rezept) nicht eindeutig zuordnen. Bei Fragen oder einem Löschwunsch kannst du dich jederzeit per E-Mail an mich wenden.</p>
+    <p>Bezüglich der bei Supabase gespeicherten Bewertungen, Rezeptvorschläge und Fotos hast du jederzeit ein Recht auf Auskunft, Berichtigung oder Löschung deiner Daten. Da Bewertungen nur über eine anonyme, zufällige Kennung gespeichert werden, kann ich sie ohne weitere Angaben von dir (z.B. ungefährer Zeitpunkt und betroffenes Rezept) nicht eindeutig zuordnen. Bei Fragen oder einem Löschwunsch kannst du dich jederzeit per E-Mail an mich wenden.</p>
   </div>
 
   <div class="recipe-footer">Grillbibel</div>
@@ -2729,7 +2786,7 @@
           <li>Salz</li>
           <li>Frische Minze und Rosmarin, zum Servieren</li>
         </ul>
-        <div class="tip-box"><strong>Knoblauchöl zum Bepinseln:</strong> 1 Knoblauchzehe in Olivenöl pressen, mit etwas Salz verrühren, mindestens 2 Std ziehen lassen.</div>
+        <div class="tip-box"><strong>Knoblauchöl zum Bepinseln:</strong> 1 Knoblauchzehe in Olivenöl pressen, mit etwas Salz verrühren, mindestens 2 Std im Kühlschrank ziehen lassen.</div>
       </section>
 
       <section>
@@ -2746,7 +2803,7 @@
         <h2 class="h">Zubereitung</h2>
         <ol class="steps">
           <li><p class="step-title">Marinieren — über Nacht</p><div class="step-body"><p>Lammlachse in Olivenöl mit zerdrücktem schwarzem Knoblauch und etwas Salz ca. 12–14 Std im Kühlschrank marinieren.</p></div></li>
-          <li><p class="step-title">Knoblauchöl ansetzen</p><div class="step-body"><p>Eine Knoblauchzehe in Olivenöl pressen, mit etwas Salz verrühren und mindestens 2 Std ziehen lassen.</p></div></li>
+          <li><p class="step-title">Knoblauchöl ansetzen</p><div class="step-body"><p>Eine Knoblauchzehe in Olivenöl pressen, mit etwas Salz verrühren und mindestens 2 Std im Kühlschrank ziehen lassen.</p></div></li>
           <li><p class="step-title">Grill vorbereiten</p><div class="step-body"><p>Kohle- oder Kamadogrill mit reichlich Kohle auf volle Hitze bringen, Plancha-Aufsatz mit aufheizen. Die Platte ist zur Mitte hin am heißesten und wird nach außen kühler — für scharfes Anbraten näher zur Mitte arbeiten, für sanfteres Garen weiter außen.</p></div></li>
           <li><p class="step-title">Fleisch zuschneiden</p><div class="step-body"><p>Lammlachse diagonal in Scheiben schneiden — das ergibt mehr Fläche für Röstaromen und macht daraus perfekte Häppchen.</p></div></li>
           <li><p class="step-title">Auflegen</p><div class="step-body"><p>Scheiben mit der Marinade auf die Plancha geben, dabei nicht in die allerheißeste Zone, sondern etwas außerhalb platzieren, damit sie nicht sofort verbrennen und innen schön rosa bleiben.</p></div></li>
@@ -3637,7 +3694,7 @@
       <div class="meta-item"><p class="meta-label">Menge</p><p class="meta-value">50–70 g Feta / Person</p></div>
     </div>
 
-    <div class="tip-box"><strong>Gut zu wissen:</strong> Selbstgemachtes Knoblauchöl lohnt sich für dieses Rezept und viele andere: geschälte Knoblauchzehen in ein Glas geben, mit Olivenöl auffüllen, luftdicht verschließen — hält sich im Kühlschrank und ist immer griffbereit.</div>
+    <div class="tip-box"><strong>Gut zu wissen:</strong> Selbstgemachtes Knoblauchöl lohnt sich für dieses Rezept und viele andere: geschälte Knoblauchzehen in ein Glas geben, mit Olivenöl auffüllen, verschließen und sofort in den Kühlschrank stellen. <strong>Wichtig:</strong> nie bei Zimmertemperatur lagern und innerhalb weniger Tage aufbrauchen, weil sich in Knoblauchöl Botulismus-Bakterien vermehren können. Am besten nur kleine Mengen frisch ansetzen.</div>
 
     <section>
       <h2 class="h">Zutaten <span class="h-sub">— pro Person</span></h2>
@@ -6126,6 +6183,17 @@
     return out;
   }
 
+  function recipeNumber(r){
+    if(r.nr === undefined){
+      var eb = document.querySelector('#' + r.page + ' .recipe-eyebrow');
+      var m = eb && eb.textContent.match(/Rezept\s+(\d+)/);
+      r.nr = m ? m[1] : '';
+    }
+    return r.nr;
+  }
+  /* Kategorien, für die es noch kein Rezept gibt */
+  function isEmptyCategory(a){ return !recipes.some(function(r){ return r.animal === a; }); }
+
   function matches(r){
     if(state.animal.size && !state.animal.has(r.animal)) return false;
     if(state.method.size && !r.methods.some(function(m){return state.method.has(m);})) return false;
@@ -6133,6 +6201,8 @@
     if(state.difficulty.size && !state.difficulty.has(r.difficulty)) return false;
     if(state.favOnly && !favorites.has(r.page)) return false;
     if(state.q){
+      var num = state.q.match(/^(?:rezept|nr\.?|nummer|#)?\s*0*(\d{1,3})$/i);
+      if(num) return Number(recipeNumber(r)) === Number(num[1]);
       var hay = (r.name + " " + r.animalLabel).toLowerCase();
       if(hay.indexOf(state.q.toLowerCase()) === -1) return false;
     }
@@ -6160,7 +6230,7 @@
         '</div>' +
         '<div class="recipe-body">' +
           '<p class="recipe-title">'+r.name+'</p>' +
-          '<div class="recipe-meta"><span>'+r.animalLabel+'</span><span>·</span><span>'+r.methods.map(methodLabel).join(" / ")+'</span><span>·</span><span>'+r.durationLabel+'</span><span>·</span><span>'+r.difficultyLabel+'</span></div>' +
+          '<div class="recipe-meta"><span>Nr. '+recipeNumber(r)+'</span><span>·</span><span>'+r.animalLabel+'</span><span>·</span><span>'+r.methods.map(methodLabel).join(" / ")+'</span><span>·</span><span>'+r.durationLabel+'</span><span>·</span><span>'+r.difficultyLabel+'</span></div>' +
           ratingHtml +
         '</div>';
       if(isLive){ el.addEventListener('click', function(){ showPage(r.page); }); }
@@ -6175,6 +6245,12 @@
     });
     count.textContent = visible.length + (visible.length === 1 ? " Rezept" : " Rezepte");
     empty.hidden = visible.length !== 0;
+    var chosen = Array.from(state.animal);
+    var soon = chosen.length > 0 && chosen.every(isEmptyCategory);
+    document.getElementById('emptyText').textContent = soon
+      ? 'Hier kommen bald die ersten Rezepte. Hast du eins? Dann reich es ein.'
+      : 'Keine Rezepte gefunden. Setz die Filter zurück und versuch es noch mal.';
+    document.getElementById('emptyCta').hidden = !soon;
   }
   window.grillbibelRender = render;
 
@@ -6214,6 +6290,32 @@
       tile.classList.toggle('is-active', state.animal.has(a));
     });
   }
+
+  catGrid.querySelectorAll('.cat-tile[data-animal]').forEach(function(tile){
+    if(!isEmptyCategory(tile.getAttribute('data-animal'))) return;
+    var tag = document.createElement('span');
+    tag.className = 'cat-tile-soon';
+    tag.textContent = 'Kommt bald';
+    tile.appendChild(tag);
+  });
+
+  /* Eingesandte Rezepte: im Rezept-Eintrag credit:"@name" ergänzen */
+  recipes.forEach(function(r){
+    if(!r.credit) return;
+    var dek = document.querySelector('#' + r.page + ' .recipe-dek');
+    if(!dek) return;
+    var p = document.createElement('p');
+    p.className = 'recipe-credit';
+    p.appendChild(document.createTextNode('Rezept von '));
+    if(/^@[A-Za-z0-9._]+$/.test(r.credit)){
+      var link = document.createElement('a');
+      link.href = 'https://www.instagram.com/' + r.credit.slice(1) + '/';
+      link.target = '_blank'; link.rel = 'noopener';
+      link.textContent = r.credit;
+      p.appendChild(link);
+    } else { p.appendChild(document.createTextNode(r.credit)); }
+    dek.insertAdjacentElement('afterend', p);
+  });
 
   catGrid.querySelectorAll('.cat-tile').forEach(function(tile){
     tile.addEventListener('click', function(e){
@@ -6271,6 +6373,7 @@
       scrollTopNow();
     }
     updateHeroImgParallax();
+    if(window.grillbibelLoadPhotos) window.grillbibelLoadPhotos(id);
   }
   window.showPage = showPage;
 
@@ -6398,7 +6501,7 @@
         localStorage.setItem(key, id);
       }
       return id;
-    }catch(e){ return 'anon-' + Math.random().toString(36).slice(2); }
+    }catch(e){ return 'anon-' + Date.now() + '-' + Math.random().toString(36).slice(2); }
   }
   var visitorId = getVisitorId();
 
@@ -6434,8 +6537,7 @@
     setMyRating(slug, val);
     updateWidget(slug);
     if(!sb) return;
-    sb.from('grillbibel_ratings')
-      .upsert({ recipe_slug: slug, visitor_id: visitorId, rating: val, updated_at: new Date().toISOString() }, { onConflict: 'recipe_slug,visitor_id' })
+    sb.rpc('grillbibel_rate', { p_slug: slug, p_visitor: visitorId, p_rating: val })
       .then(function(){ return sb.from('grillbibel_rating_summary').select('*').eq('recipe_slug', slug).maybeSingle(); })
       .then(function(res){
         if(res && res.data){
@@ -6516,78 +6618,204 @@
   function openSubmitForm(focus){
     card.hidden = true;
     form.hidden = false;
-    if(focus){ document.getElementById('submitDesc').focus(); }
+    if(focus){ document.getElementById('submitTitle').focus({ preventScroll:true }); }
   }
   openBtn.addEventListener('click', function(){ openSubmitForm(true); });
+  document.querySelectorAll('[data-open-submit]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openSubmitForm(true);
+      form.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+  });
   cancelBtn.addEventListener('click', function(){
     form.hidden = true;
     card.hidden = false;
     statusEl.hidden = true;
   });
 
-  if(location.hash === '#rezept-einsenden'){
+  if(location.hash === '#rezept-einsenden' || location.hash === '#rezept-einreichen'){
     openSubmitForm(false);
     form.scrollIntoView({ behavior:'smooth', block:'start' });
   }
 
+  function val(id){ return document.getElementById(id).value.trim(); }
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var desc = document.getElementById('submitDesc').value.trim();
-    var link = document.getElementById('submitLink').value.trim();
-    var contact = document.getElementById('submitContact').value.trim();
-    var fileInput = document.getElementById('submitFile');
-    var file = fileInput.files && fileInput.files[0];
+    var files = Array.from(document.getElementById('submitFile').files || []);
+    var link = val('submitLink'), ingredients = val('submitIngredients'), steps = val('submitSteps');
 
-    if(!desc && !link && !file){
-      showStatus('Bitte mindestens eine Beschreibung, einen Link oder eine Datei angeben.', true);
+    if(!ingredients && !steps && !link && !files.length){
+      showStatus('Bitte gib Zutaten, Schritte, einen Link oder eine Datei an.', true);
       return;
     }
-    if(file && file.size > MAX_BYTES){
-      showStatus('Die Datei ist größer als 25 MB. Bitte eine kleinere Datei wählen oder stattdessen einen Link schicken.', true);
+    if(files.length > 5){
+      showStatus('Bitte höchstens 5 Dateien auswählen.', true);
+      return;
+    }
+    if(files.some(function(f){ return f.size > MAX_BYTES; })){
+      showStatus('Eine Datei ist größer als 25 MB. Bitte wähle eine kleinere oder schick stattdessen einen Link.', true);
       return;
     }
     var sb = window.grillbibelSupabase;
     if(!sb){
-      showStatus('Senden gerade nicht möglich — bitte später erneut versuchen.', true);
+      showStatus('Senden ist gerade nicht möglich. Bitte versuch es später noch mal.', true);
       return;
     }
 
     sendBtn.disabled = true;
     showStatus('Wird gesendet ...', false);
 
-    var filePathPromise = Promise.resolve(null);
-    if(file){
-      var safeName = file.name.replace(/[^a-zA-Z0-9.\-_]/g, '_');
+    Promise.all(files.map(function(file){
+      var safeName = file.name.replace(/[^a-zA-Z0-9.\-_]/g, '_').slice(-80);
       var path = Date.now() + '-' + Math.random().toString(36).slice(2) + '-' + safeName;
-      filePathPromise = sb.storage.from('grillbibel-submissions').upload(path, file).then(function(res){
+      return sb.storage.from('grillbibel-submissions').upload(path, file).then(function(res){
         if(res.error) throw res.error;
-        return { path: path, type: file.type || '' };
+        return path;
       });
-    }
-
-    filePathPromise.then(function(fileInfo){
+    })).then(function(paths){
+      var methods = Array.from(document.querySelectorAll('#submitMethods input:checked')).map(function(i){ return i.value; });
       return sb.from('grillbibel_recipe_submissions').insert({
-        description: desc || null,
+        title: val('submitTitle'),
+        methods: methods.length ? methods : null,
+        ingredients: ingredients || null,
+        steps: steps || null,
         link: link || null,
-        contact: contact || null,
-        file_path: fileInfo ? fileInfo.path : null,
-        file_type: fileInfo ? fileInfo.type : null
+        author_name: val('submitAuthor') || null,
+        contact: val('submitContact') || null,
+        file_paths: paths.length ? paths : null,
+        publish_consent: document.getElementById('submitConsent').checked
       });
     }).then(function(res){
       if(res.error) throw res.error;
-      showStatus('Danke! Dein Rezeptvorschlag ist angekommen.', false);
       form.reset();
+      showStatus('Danke! Dein Rezept ist angekommen. Wir schauen es uns an.', false);
       sendBtn.disabled = false;
       setTimeout(function(){
         form.hidden = true;
         card.hidden = false;
         statusEl.hidden = true;
-      }, 2200);
+      }, 4000);
     }).catch(function(){
-      showStatus('Senden hat leider nicht geklappt. Bitte versuch es nochmal.', true);
+      showStatus('Senden hat leider nicht geklappt. Bitte versuch es noch mal.', true);
       sendBtn.disabled = false;
     });
   });
+})();
+</script>
+<script>
+/* ---------- Nachgegrillt: Fotos aus der Community (sichtbar erst nach Freigabe) ---------- */
+(function(){
+  var sb = window.grillbibelSupabase;
+  if(!sb) return;
+  var BUCKET = 'grillbibel-nachgegrillt';
+  var loaded = {};
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text) n.textContent = text;
+    return n;
+  }
+  /* Verkleinert das Foto und entfernt dabei Metadaten wie den Aufnahmeort */
+  function shrink(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        var f = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * f);
+        c.height = Math.round(img.naturalHeight * f);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function(b){ b ? resolve(b) : reject(new Error('Bild')); }, 'image/jpeg', 0.85);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('Bild')); };
+      img.src = url;
+    });
+  }
+
+  function build(rp){
+    var slug = rp.getAttribute('data-recipe');
+    var sec = el('section', 'cook-section');
+    sec.appendChild(el('h2', 'h', 'Nachgegrillt'));
+    sec.appendChild(el('p', '', 'Ausprobiert? Zeig dein Ergebnis. Dein Foto erscheint hier, sobald wir es freigegeben haben.'));
+    var grid = el('div', 'cook-grid'); grid.hidden = true;
+    var open = el('button', 'submit-card-cta', 'Foto zeigen'); open.type = 'button';
+    var form = el('form', 'submit-form'); form.hidden = true;
+    form.innerHTML =
+      '<div class="submit-form-field"><label for="cookFile-'+slug+'">Dein Foto</label><input type="file" id="cookFile-'+slug+'" accept="image/*" required></div>' +
+      '<div class="submit-form-row">' +
+        '<div class="submit-form-field"><label for="cookName-'+slug+'">Name oder Instagram <span class="submit-form-hint">optional, wird veröffentlicht</span></label><input type="text" id="cookName-'+slug+'" maxlength="80" placeholder="@deinname"></div>' +
+        '<div class="submit-form-field"><label for="cookText-'+slug+'">Kommentar <span class="submit-form-hint">optional</span></label><input type="text" id="cookText-'+slug+'" maxlength="300" placeholder="Wie ist es geworden?"></div>' +
+      '</div>' +
+      '<label class="submit-form-check"><input type="checkbox" required><span>Das Foto ist von mir. Die Grillbibel darf es auf der Website und auf Instagram veröffentlichen, zusammen mit Name und Kommentar.</span></label>' +
+      '<div class="submit-form-actions"><button type="submit" class="submit-card-cta">Foto senden</button><button type="button" class="submit-form-cancel">Abbrechen</button></div>';
+    var status = el('p', 'submit-form-status'); status.hidden = true; status.setAttribute('role', 'status');
+    [grid, open, form, status].forEach(function(n){ sec.appendChild(n); });
+    rp.appendChild(sec);
+
+    function say(msg, bad){ status.textContent = msg; status.hidden = false; status.className = 'submit-form-status ' + (bad ? 'is-error' : 'is-ok'); }
+    function close(){ form.hidden = true; open.hidden = false; }
+    open.addEventListener('click', function(){ open.hidden = true; form.hidden = false; status.hidden = true; });
+    form.querySelector('.submit-form-cancel').addEventListener('click', function(){ close(); status.hidden = true; });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var file = form.querySelector('input[type=file]').files[0];
+      var send = form.querySelector('[type=submit]');
+      if(!file) return;
+      var path = slug + '/' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg';
+      send.disabled = true;
+      say('Wird gesendet ...', false);
+      shrink(file).then(function(blob){
+        return sb.storage.from(BUCKET).upload(path, blob, { contentType:'image/jpeg' });
+      }).then(function(res){
+        if(res.error) throw res.error;
+        return sb.from('grillbibel_cook_photos').insert({
+          recipe_slug: slug,
+          author_name: document.getElementById('cookName-' + slug).value.trim() || null,
+          comment: document.getElementById('cookText-' + slug).value.trim() || null,
+          file_path: path,
+          publish_consent: true
+        });
+      }).then(function(res){
+        if(res.error) throw res.error;
+        form.reset(); close();
+        say('Danke! Dein Foto ist angekommen und erscheint nach der Freigabe.', false);
+      }).catch(function(err){
+        say(err && err.message === 'Bild' ? 'Dieses Bildformat lässt sich nicht lesen. Bitte nimm ein JPG oder PNG.' : 'Senden hat leider nicht geklappt. Bitte versuch es noch mal.', true);
+      }).then(function(){ send.disabled = false; });
+    });
+    return grid;
+  }
+
+  window.grillbibelLoadPhotos = function(pageId){
+    var rp = document.querySelector('#' + pageId + ' .recipe-page[data-recipe]');
+    if(!rp || loaded[pageId]) return;
+    loaded[pageId] = true;
+    var grid = build(rp);
+    sb.from('grillbibel_cook_photos').select('author_name,comment,file_path').eq('recipe_slug', rp.getAttribute('data-recipe')).order('created_at', { ascending:false }).limit(24).then(function(res){
+      var rows = (res && res.data) || [];
+      if(!rows.length) return;
+      return sb.storage.from(BUCKET).createSignedUrls(rows.map(function(r){ return r.file_path; }), 3600).then(function(signed){
+        ((signed && signed.data) || []).forEach(function(u, i){
+          if(!u.signedUrl) return;
+          var r = rows[i], fig = el('figure'), img = el('img');
+          img.src = u.signedUrl; img.loading = 'lazy';
+          img.alt = 'Nachgegrillt' + (r.author_name ? ' von ' + r.author_name : '');
+          fig.appendChild(img);
+          var cap = [r.author_name, r.comment].filter(Boolean).join(': ');
+          if(cap) fig.appendChild(el('figcaption', '', cap));
+          grid.appendChild(fig);
+          grid.hidden = false;
+        });
+      });
+    }).catch(function(){});
+  };
+
+  var current = document.querySelector('.page:not([hidden])');
+  if(current) window.grillbibelLoadPhotos(current.id);
 })();
 </script>
 
