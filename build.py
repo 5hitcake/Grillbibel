@@ -7,7 +7,7 @@ index.html bleibt die einzige Quelle: Rezepte werden nur dort bearbeitet.
 Läuft bei jedem Push automatisch (.github/workflows/seiten-bauen.yml), lokal mit: python3 build.py
 Eine eigene Domain wird übernommen, sobald die Datei CNAME im Repo liegt.
 """
-import datetime, hashlib, html, json, pathlib, re, shutil, sys
+import datetime, hashlib, html, json, pathlib, re, shutil, sys, urllib.parse
 from PIL import Image
 from pins import pins
 
@@ -236,6 +236,14 @@ for r in recipes:
             c = '<a href="https://www.instagram.com/%s/" target="_blank" rel="noopener">%s</a>' % (r['credit'][1:], c)
         body = body.replace(dek_m.group(0), dek_m.group(0) + '\n  <p class="recipe-credit">Rezept von ' + c + '</p>', 1)
 
+    if r['image'] and dek_m:
+        ziel = 'https://www.pinterest.com/pin/create/button/?' + urllib.parse.urlencode({
+            'url': BASE + 'rezepte/' + r['url'] + '/', 'media': BASE + 'pins/' + r['url'] + '.jpg',
+            'description': r['name'] + ' vom Grill: ganzes Rezept auf diegrillbibel.de' if r['animal'] not in ('sossen', 'beilagen')
+            else r['name'] + ': ganzes Rezept auf diegrillbibel.de'}, quote_via=urllib.parse.quote)
+        body = body.replace(dek_m.group(0), dek_m.group(0) + '\n  <p class="pin-zeile"><a class="pin-knopf" href="' + attr(ziel)
+                            + '" target="_blank" rel="noopener noreferrer">📌 Auf Pinterest merken</a></p>', 1)
+
     i = recipes.index(r)
     order = recipes[i + 1:] + recipes[:i]
     more = ([x for x in order if x['animal'] == r['animal']] + [x for x in order if x['animal'] != r['animal']])[:4]
@@ -297,6 +305,7 @@ stand = pins(recipes, {x['url']: x['beschreibung'] for x in export},
 for x in export:
     x['pin'] = stand.get(x['url'], '')
 (ROOT / 'rezepte.json').write_text(json.dumps({'basis': BASE, 'rezepte': export}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+(ROOT / 'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: ' + BASE + 'sitemap.xml\n', encoding='utf-8')
 (ROOT / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join('  <url><loc>%s</loc></url>\n' % u for u in [BASE] + [BASE + 'rezepte/' + r['url'] + '/' for r in recipes])

@@ -223,6 +223,9 @@
   .product-card-placeholder{ opacity:.55; border-style:dashed; }
   .produkt-list{ display:flex; flex-direction:column; gap:14px; margin-top:16px; }
   .shop-section{ margin-top:30px; }
+  .pin-zeile{ margin:-14px 0 24px; }
+  .pin-knopf{ display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:8px 14px; text-decoration:none; }
+  .pin-knopf:hover{ border-color:var(--accent); }
   .rezept-video{ margin:34px 0 0; }
   .rezept-video video{ display:block; width:min(100%,320px); aspect-ratio:9/16; margin-top:16px; border-radius:12px; background:#140b05; box-shadow:var(--shadow); }
   @media (min-width:760px){ .shop-section .produkt-list{ display:grid; grid-template-columns:1fr 1fr; } }

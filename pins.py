@@ -1,4 +1,5 @@
-"""Pinterest: Hochkantbild je Rezept (pins/<url>.jpg, 1000x1500) und Feed (pinterest.xml) mit zwei neuen Rezepten am Tag.
+"""Pinterest: Hochkantbild je Rezept (pins/<url>.jpg, 1000x1500) und ein Feed je Pinnwand
+(pinterest-fleisch.xml, -fisch, -beilagen, -sossen), der jeden Tag um ein Rezept wächst.
 
 Wird von build.py aufgerufen. Vorhandene Bilder bleiben; zum Neuerzeugen die Datei in pins/ löschen.
 """
@@ -11,7 +12,10 @@ import re
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = pathlib.Path(__file__).parent
-PRO_TAG = 2
+PRO_TAG, ZUM_START = 1, 2  # neue Rezepte je Pinnwand und Tag; Mindestzahl am Anfang
+PINNWAENDE = {'fleisch': ('Fleisch vom Grill', None),  # None = alles Übrige
+              'fisch': ('Fisch vom Grill', {'fisch'}), 'beilagen': ('Grillbeilagen', {'beilagen'}),
+              'sossen': ('Grillsoßen', {'sossen'})}
 BRAUN, ROT, CREME = (43, 29, 16), (143, 44, 5), (255, 248, 236)
 
 
@@ -69,31 +73,38 @@ def reihenfolge(rezepte):
     return aus
 
 
+def pinnwand(r):
+    return next((k for k, (_, arten) in PINNWAENDE.items() if arten and r['animal'] in arten), 'fleisch')
+
+
 def pins(rezepte, texte, stand, basis):
-    """stand: {url: Datum, seit wann im Feed}. Gibt den neuen Stand zurück und schreibt pinterest.xml."""
+    """stand: {url: Datum, seit wann im Feed}. Gibt den neuen Stand zurück und schreibt die Feeds."""
     for r in rezepte:
         ziel = ROOT / 'pins' / (r['url'] + '.jpg')
         if r['image'] and not ziel.exists():
             pin_bild(r, ziel)
     heute = datetime.date.today().isoformat()
-    frei = [r for r in reihenfolge(rezepte) if r['url'] not in stand]
-    for r in frei[:max(0, PRO_TAG - list(stand.values()).count(heute))]:
-        stand[r['url']] = heute
     e = html.escape
     # Sätze, die nur auf der Website Sinn ergeben ("Grillmethode wählen"), nicht in den Pin übernehmen
     texte = {u: ' '.join(x for x in re.split(r'(?<=[.!?])\s+', t) if 'Grillmethode' not in x) for u, t in texte.items()}
-    eintraege = []
-    for r in sorted((r for r in rezepte if r['image'] and stand.get(r['url'], 'manuell') != 'manuell'),
-                    key=lambda r: stand[r['url']], reverse=True)[:60]:
-        link, bild = basis + 'rezepte/' + r['url'] + '/', ROOT / 'pins' / (r['url'] + '.jpg')
-        zeit = datetime.datetime.fromisoformat(stand[r['url']] + 'T12:00:00+00:00')
-        eintraege.append(
-            f"<item><title>{e(r['name'])}</title><link>{link}</link><guid isPermaLink=\"true\">{link}</guid>"
-            f"<pubDate>{email.utils.format_datetime(zeit)}</pubDate>"
-            f"<description>{e((texte[r['url']] + ' Ganzes Rezept mit Mengen, Zeiten und Temperaturen auf diegrillbibel.de.').strip())}</description>"
-            f'<enclosure url="{basis}pins/{r["url"]}.jpg" length="{bild.stat().st_size}" type="image/jpeg"/></item>')
-    (ROOT / 'pinterest.xml').write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Grillbibel</title>'
-        f'<link>{basis}</link><description>Grillrezepte für Gas, Kohle und Dutch Oven</description><language>de</language>\n'
-        + '\n'.join(eintraege) + '\n</channel></rss>\n', encoding='utf-8')
+    for wand, (name, _) in PINNWAENDE.items():
+        meine = [r for r in rezepte if r['image'] and pinnwand(r) == wand]
+        schon = [stand[r['url']] for r in meine if stand.get(r['url'], 'manuell') != 'manuell']
+        anzahl = max(PRO_TAG - schon.count(heute), ZUM_START - len(schon), 0)
+        for r in [r for r in reihenfolge(meine) if r['url'] not in stand][:anzahl]:
+            stand[r['url']] = heute
+        eintraege = []
+        for r in sorted((r for r in meine if stand.get(r['url'], 'manuell') != 'manuell'),
+                        key=lambda r: stand[r['url']], reverse=True)[:60]:
+            link, bild = basis + 'rezepte/' + r['url'] + '/', ROOT / 'pins' / (r['url'] + '.jpg')
+            zeit = datetime.datetime.fromisoformat(stand[r['url']] + 'T12:00:00+00:00')
+            text = (texte[r['url']] + ' Ganzes Rezept mit Mengen, Zeiten und Temperaturen auf diegrillbibel.de.').strip()
+            eintraege.append(
+                f'<item><title>{e(r["name"])}</title><link>{link}</link><guid isPermaLink="true">{link}</guid>'
+                f'<pubDate>{email.utils.format_datetime(zeit)}</pubDate><description>{e(text)}</description>'
+                f'<enclosure url="{basis}pins/{r["url"]}.jpg" length="{bild.stat().st_size}" type="image/jpeg"/></item>')
+        (ROOT / f'pinterest-{wand}.xml').write_text(
+            f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Grillbibel: {name}</title>'
+            f'<link>{basis}</link><description>{name}, Rezepte von diegrillbibel.de</description><language>de</language>\n'
+            + '\n'.join(eintraege) + '\n</channel></rss>\n', encoding='utf-8')
     return stand

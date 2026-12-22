@@ -29,7 +29,7 @@ In Supabase in der Tabelle `grillbibel_cook_photos` beim Foto `approved` auf `tr
 
 ## Pinterest
 
-`pins.py` erzeugt beim Bauen je Rezept ein Hochkantbild (`pins/`) und den Feed `pinterest.xml`, der jeden Tag um zwei Rezepte wächst. Pinterest macht daraus automatisch Pins (Unternehmenskonto, bestätigte Website, „Auto-publish“).
+`pins.py` erzeugt beim Bauen je Rezept ein Hochkantbild (`pins/`) und je Pinnwand einen Feed (`pinterest-fleisch.xml`, `-fisch`, `-beilagen`, `-sossen`), der jeden Tag um ein Rezept wächst. Pinterest macht daraus automatisch Pins (Unternehmenskonto, bestätigte Website, „Auto-publish“).
 
 ## Besucherzähler
 
