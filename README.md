@@ -2,7 +2,7 @@
 
 Ein digitales Grill-Kochbuch mit eigens aufbereiteten Rezepten für Gasgrill, Holzkohle und Dutch Oven.
 
-Live: https://5hitcake.github.io/Grillbibel/
+Live: https://diegrillbibel.de/
 
 ## Aufbau
 
