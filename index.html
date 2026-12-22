@@ -14,314 +14,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@500;600&display=swap');
-
-  :root{
-    --bg:#e9dcc7; --surface:#fff8ec; --surface-2:#f1e4c9;
-    --text:#2b1d10; --muted:#7a6650;
-    --accent:#c1440e; --accent-ink:#ffffff;
-    --accent-2:#4c7a5e; --accent-2-ink:#ffffff;
-    --line:#d3bd94; --shadow: 0 10px 28px rgba(43,29,16,.16);
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#1c140d; --surface:#241a10; --surface-2:#20160b;
-      --text:#f1e4d0; --muted:#b39a7d;
-      --accent:#ff6b35; --accent-ink:#1a0f06;
-      --accent-2:#7cbf9c; --accent-2-ink:#0e1c15;
-      --line:#3d2c1c; --shadow: 0 10px 28px rgba(0,0,0,.45);
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#1c140d; --surface:#241a10; --surface-2:#20160b;
-    --text:#f1e4d0; --muted:#b39a7d;
-    --accent:#ff6b35; --accent-ink:#1a0f06;
-    --accent-2:#7cbf9c; --accent-2-ink:#0e1c15;
-    --line:#3d2c1c; --shadow: 0 10px 28px rgba(0,0,0,.45);
-  }
-
-  *{box-sizing:border-box;}
-  body{
-    margin:0; color:var(--text); background:var(--bg);
-    font-family:'Source Serif 4', Georgia, 'Times New Roman', serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .bg-wood{ position:fixed; inset:0; z-index:-1; overflow:hidden; }
-  .bg-wood-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
-  .bg-wood-dark{ display:none; }
-  .bg-wood-tint{ position:absolute; inset:0; background:rgba(255,252,246,.55); }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]) .bg-wood-light{ display:none; }
-    :root:not([data-theme="light"]) .bg-wood-dark{ display:block; }
-    :root:not([data-theme="light"]) .bg-wood-tint{ background:rgba(10,6,3,.72); }
-  }
-  :root[data-theme="dark"] .bg-wood-light{ display:none; }
-  :root[data-theme="dark"] .bg-wood-dark{ display:block; }
-  :root[data-theme="dark"] .bg-wood-tint{ background:rgba(10,6,3,.72); }
-  .side{padding-inline:16px;}
-  .wrap{max-width:1080px;margin:0 auto;}
-  .wrap-narrow{max-width:780px;margin:0 auto;}
-  a{color:inherit;}
-  [hidden]{display:none!important;}
-  button{font-family:inherit;}
-
-  /* shared top bar */
-  .topbar{
-    display:flex; align-items:center; justify-content:space-between;
-    flex-wrap:wrap; row-gap:10px;
-    padding:12px 14px; margin-bottom:16px;
-    background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow);
-  }
-  .brand{
-    font-family:'Bebas Neue','Arial Narrow',sans-serif; font-size:24px; white-space:nowrap;
-    letter-spacing:.02em; display:flex; align-items:baseline; gap:8px;
-    background:none; border:none; cursor:pointer; color:var(--text); padding:0;
-  }
-  .brand .flame{color:var(--accent);}
-  .home-link{
-    display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
-    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.03em;
-    color:var(--muted); cursor:pointer; background:none; border:none; padding:0;
-  }
-  .home-link:hover{color:var(--accent);}
-
-  /* ============ HOME PAGE ============ */
-  .hero{ position:relative; margin-top:20px; border-radius:14px; overflow:hidden; box-shadow:var(--shadow); }
-  .hero img{ display:block; width:100%; aspect-ratio:16/8; object-fit:cover; transform-origin:center; will-change:transform; }
-  @media (max-width:640px){ .hero img{ aspect-ratio:3/4; } }
-  @media (max-width:420px){ .hero img{ aspect-ratio:1/1; } }
-  .hero-scrim{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,13,7,.05) 0%, rgba(20,13,7,.55) 75%, rgba(20,13,7,.75) 100%); }
-  .hero-copy{ position:absolute; left:0; right:0; bottom:0; padding:28px 24px 84px; color:#fdf6ea; }
-  .hero-eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#ffb98f; margin:0 0 8px; }
-  .hero h1{ font-family:'Bebas Neue','Arial Narrow',sans-serif; font-size:clamp(36px,7vw,58px); line-height:1.0; margin:0 0 10px; text-wrap:balance; }
-  .hero p{ font-size:16px; max-width:46ch; margin:0; color:#e8d9c4; }
-
-  .search-card{ position:relative; margin:-56px 16px 0; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; box-shadow:var(--shadow); z-index:2; }
-  .search-row{ display:flex; gap:10px; margin-bottom:14px; }
-  .search-row input{ flex:1; min-width:0; font-family:'Source Serif 4',serif; font-size:15px; padding:11px 14px; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); color:var(--text); }
-  .search-row input:focus{outline:2px solid var(--accent);outline-offset:1px;}
-  .search-row button{ font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px; letter-spacing:.03em; padding:0 18px; border:none; border-radius:8px; background:var(--accent); color:var(--accent-ink); cursor:pointer; }
-  .filter-groups{ display:flex; flex-wrap:wrap; gap:18px; }
-  .filter-group{ display:flex; flex-direction:column; gap:6px; }
-  .filter-group-label{ font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
-  .chip-row{display:flex;flex-wrap:wrap;gap:6px;}
-  .chip{ font-family:'IBM Plex Mono',monospace; font-size:12px; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface-2); color:var(--text); cursor:pointer; user-select:none; }
-  .chip:hover{border-color:var(--accent);}
-  .chip.active{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
-
-  section{margin:0 0 40px;}
-  .section-head{ display:flex; align-items:baseline; justify-content:space-between; margin:0 0 16px; }
-  h2.h{ font-family:'Bebas Neue','Arial Narrow',sans-serif; font-size:26px; letter-spacing:.02em; margin:0; }
-  .h-sub{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); text-transform:none; letter-spacing:0; }
-  .section-sub{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); }
-  section h2.h{ border-bottom:2px solid var(--text); padding-bottom:8px; }
-
-  .cat-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
-  @media (max-width:800px){ .cat-grid{grid-template-columns:repeat(3,1fr);} }
-  @media (max-width:480px){ .cat-grid{grid-template-columns:repeat(2,1fr);} }
-  .cat-tile{ position:relative; aspect-ratio:1/1; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:var(--surface-2); cursor:pointer; display:block; text-decoration:none; }
-  .cat-tile img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .25s; }
-  .cat-tile:hover img{transform:scale(1.05);}
-  .cat-tile-scrim{ position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(20,13,7,.75) 100%); }
-  .cat-tile-icon{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--accent); opacity:.55; }
-  .cat-tile-icon svg{width:38%;height:38%;}
-  .cat-tile-label{ position:absolute; left:10px; bottom:9px; right:10px; font-family:'Bebas Neue','Arial Narrow',sans-serif; font-size:16px; color:#fdf6ea; letter-spacing:.01em; }
-  .cat-tile.is-active{ outline:2px solid var(--accent); outline-offset:2px; }
-
-  .recipe-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  @media (max-width:760px){ .recipe-grid{grid-template-columns:repeat(2,1fr);} }
-  @media (max-width:480px){ .recipe-grid{grid-template-columns:1fr;} }
-  .recipe-card{ display:block; width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; text-decoration:none; color:var(--text); transition:box-shadow .15s, transform .15s; padding:0; font-family:inherit; cursor:default; }
-  .recipe-card.is-live{cursor:pointer;}
-  .recipe-card.is-live:hover{box-shadow:var(--shadow); transform:translateY(-2px);}
-  .recipe-thumb{ position:relative; aspect-ratio:4/3; background:var(--surface-2); overflow:hidden; }
-  .recipe-thumb img{ position:absolute;inset:0; width:100%;height:100%; object-fit:cover; }
-  .recipe-thumb-icon{ position:absolute;inset:0; display:flex;align-items:center;justify-content:center; color:var(--muted); opacity:.5; }
-  .recipe-thumb-icon svg{width:30%;height:30%;}
-  .status-badge{ position:absolute; top:9px; right:9px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; padding:4px 9px; border-radius:999px; }
-  .status-badge.live{background:var(--accent-2);color:var(--accent-2-ink);}
-  .status-badge.soon{background:var(--surface);color:var(--muted);border:1px solid var(--line);}
-
-  .fav-btn{ position:absolute; top:8px; left:8px; z-index:2; width:30px; height:30px; border-radius:999px; border:none; background:rgba(20,13,7,.45); color:#fdf6ea; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; transition:background .15s,transform .15s; }
-  .fav-btn:hover{ background:rgba(20,13,7,.65); transform:scale(1.06); }
-  .fav-btn svg{ width:16px; height:16px; }
-  .fav-btn.is-fav{ color:#ff8a5c; }
-  .fav-btn.is-fav svg{ fill:#ff8a5c; }
-  .fav-toggle{ display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--surface); color:var(--muted); padding:7px 12px; border-radius:999px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.03em; cursor:pointer; }
-  .fav-toggle:hover{ border-color:var(--accent); color:var(--accent); }
-  .fav-toggle svg{ width:14px; height:14px; }
-  .fav-toggle.is-fav{ border-color:var(--accent); color:var(--accent); }
-  .fav-toggle.is-fav svg{ fill:var(--accent); }
-  .fav-filter-row .chip.active{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
-  .recipe-body{padding:14px 14px 16px;}
-  .recipe-title{ font-family:'Bebas Neue','Arial Narrow',sans-serif; font-size:19px; letter-spacing:.01em; margin:0 0 8px; }
-  .recipe-meta{ display:flex; gap:10px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--muted); }
-  .recipe-card.is-soon{opacity:.6;cursor:default;}
-  .recipe-card.is-soon .recipe-title{color:var(--muted);}
-
-  .empty-state{ padding:32px 16px; text-align:center; color:var(--muted); font-family:'IBM Plex Mono',monospace; font-size:13px; border:1px dashed var(--line); border-radius:12px; }
-
-  footer{ padding-block:22px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); font-family:'IBM Plex Mono',monospace; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-  footer .footer-links{ display:flex; gap:14px; }
-  footer .footer-links button{ font:inherit; color:var(--muted); background:none; border:none; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
-  footer .footer-links button:hover{ color:var(--text); }
-  .legal-page p{ font-size:14.5px; line-height:1.6; }
-  .legal-page h2{ margin-top:28px; }
-
-  /* ============ RECIPE PAGES ============ */
-  .recipe-eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; margin:20px 0 6px; }
-  .recipe-title-h1{ font-family:'Bebas Neue', 'Arial Narrow', sans-serif; font-size:clamp(42px, 10vw, 68px); line-height:.95; letter-spacing:.01em; margin:0 0 14px; text-wrap:balance; }
-  .recipe-dek{ font-size:17px; color:var(--muted); max-width:56ch; margin:12px 0 30px; }
-
-  .chooser-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:8px; }
-  .chooser-grid.cols-2{ grid-template-columns:repeat(2,1fr); }
-  @media (max-width:640px){ .chooser-grid{grid-template-columns:1fr;} }
-
-  .method-card{ display:block; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; cursor:pointer; padding:0; font-family:inherit; color:var(--text); transition:box-shadow .15s, transform .15s, border-color .15s; width:100%; }
-  .method-card:hover{box-shadow:var(--shadow); transform:translateY(-2px); border-color:var(--accent);}
-  .method-card-thumb{ position:relative; aspect-ratio:4/3; background:var(--surface-2); overflow:hidden; }
-  .method-card-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-  .method-card-thumb-icon{ position:absolute;inset:0; display:flex;align-items:center;justify-content:center; color:var(--accent); opacity:.5; }
-  .method-card-thumb-icon svg{width:36%;height:36%;}
-  .method-card-body{padding:14px 15px 16px;}
-  .method-card-title{ font-family:'Bebas Neue','Arial Narrow',sans-serif; font-size:21px; margin:0 0 8px; }
-  .method-card-meta{ display:flex; gap:8px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); }
-
-  .back-link{ display:inline-flex; align-items:center; gap:6px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.03em; color:var(--muted); text-decoration:none; margin-bottom:18px; cursor:pointer; background:none; border:none; padding:0; }
-  .back-link:hover{color:var(--accent);}
-
-  .hero-img-wrap{ border-radius:6px; overflow:hidden; box-shadow:var(--shadow); }
-  .hero-img{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block; transform-origin:center; will-change:transform; }
-  .hero-icon-box{ width:100%; aspect-ratio:4/3; border-radius:6px; background:var(--surface-2); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--accent); opacity:.5; }
-  .hero-icon-box svg{width:26%;height:26%;}
-
-  .meta-bar{ display:flex; flex-wrap:wrap; gap:0; background:var(--surface); border:1px solid var(--line); border-radius:8px; overflow:hidden; margin:20px 0 28px; }
-  .meta-item{ flex:1 1 130px; padding:14px 16px; border-right:1px solid var(--line); }
-  .meta-item:last-child{border-right:none;}
-  .meta-label{ font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:0 0 4px; }
-  .meta-value{ font-family:'IBM Plex Mono', monospace; font-size:16px; font-weight:600; font-variant-numeric: tabular-nums; }
-
-  ul.plain{list-style:none;margin:0;padding:0;}
-  ul.plain li{ padding:9px 0; border-bottom:1px solid var(--line); display:flex; gap:10px; font-size:15.5px; }
-  ul.plain li:last-child{border-bottom:none;}
-  ul.plain li::before{content:"—"; color:var(--accent); flex:0 0 auto;}
-
-  .badge{ display:inline-flex; align-items:center; font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; padding:3px 8px; border-radius:4px; background:var(--accent-2); color:var(--accent-2-ink); margin-left:10px; vertical-align:middle; }
-
-  .tools-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;}
-  @media (max-width:520px){ .tools-list{grid-template-columns:1fr;} }
-  .tools-list li{border-bottom:none;padding:5px 0;font-size:15px;}
-
-  .tip-box{ font-size:14px; color:var(--muted); margin:14px 0 0; padding:10px 14px; background:var(--surface-2); border-left:3px solid var(--accent-2); border-radius:0 6px 6px 0; }
-  .card-rating{ margin-top:6px; font-size:13px; color:var(--muted); display:flex; align-items:center; gap:5px; }
-  .card-rating span.filled{ color:var(--accent); }
-  .card-rating .rating-count{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; }
-  .rating-widget{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:4px 0 24px; }
-  .rating-stars{ display:inline-flex; flex-direction:row-reverse; gap:1px; }
-  .rating-star{ background:none; border:none; cursor:pointer; padding:2px; font-size:24px; line-height:1; color:var(--line); font-family:inherit; }
-  .rating-star.is-filled{ color:var(--accent); }
-  .rating-stars:hover .rating-star{ color:var(--line); }
-  .rating-stars .rating-star:hover, .rating-stars .rating-star:hover ~ .rating-star{ color:var(--accent); }
-  .rating-summary{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--muted); }
-  .product-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
-  .product-card{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:6px; }
-  .product-card-badge{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); background:var(--surface-2); border:1px solid var(--line); border-radius:999px; padding:2px 8px; width:fit-content; margin:0 0 4px; }
-  .product-card-title{ font-weight:600; margin:0; }
-  .product-card-desc{ font-size:14px; color:var(--muted); margin:0; flex:1; }
-  .product-card-cta{ margin-top:8px; align-self:flex-start; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--accent); text-decoration:none; border-bottom:1px solid var(--accent); }
-  .product-card-cta:hover{ opacity:.8; }
-  .product-card-placeholder{ opacity:.55; border-style:dashed; }
-  .produkt-list{ display:flex; flex-direction:column; gap:14px; margin-top:16px; }
-  .produkt-item{ display:flex; gap:16px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px; align-items:flex-start; }
-  .produkt-item-thumb{ width:72px; aspect-ratio:3/4; flex:0 0 72px; border-radius:8px; overflow:hidden; background:var(--surface-2); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--accent); }
-  .produkt-item-thumb img{ width:100%; height:100%; object-fit:contain; }
-  .produkt-item-thumb svg{ width:34%; height:34%; opacity:.5; }
-  .produkt-item-body{ flex:1; display:flex; flex-direction:column; gap:4px; min-width:0; }
-  .produkt-item-title{ font-weight:600; margin:0; }
-  .produkt-item-desc{ font-size:14px; color:var(--muted); margin:0; }
-  .produkt-item-footer{ display:flex; align-items:center; gap:12px; margin-top:8px; flex-wrap:wrap; }
-  .produkt-item-cta{ font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--accent-ink); background:var(--accent); padding:6px 14px; border-radius:999px; text-decoration:none; white-space:nowrap; }
-  .produkt-item-cta:hover{ opacity:.85; }
-  .produkt-empty{ font-size:14px; color:var(--muted); margin-top:16px; padding:14px; background:var(--surface-2); border:1px dashed var(--line); border-radius:12px; }
-  @media (max-width:480px){ .produkt-item-thumb{ width:56px; flex:0 0 56px; } }
-  .promo-banner{ display:block; width:100%; border-radius:12px; overflow:hidden; margin:16px 0; box-shadow:var(--shadow); }
-  .promo-banner img{ display:block; width:100%; height:auto; }
-  .voucher-box{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:14px; color:var(--text); margin:0 0 16px; padding:10px 14px; background:var(--surface-2); border-left:3px solid var(--accent-2); border-radius:0 6px 6px 0; }
-  .voucher-code{ font-family:'IBM Plex Mono',monospace; font-size:13px; background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:2px 8px; }
-
-  .submit-card{ display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; box-shadow:var(--shadow); }
-  .submit-card-text{ flex:1; min-width:220px; }
-  .submit-card-text h2{ margin:0 0 6px; }
-  .submit-card-text p{ margin:0; font-size:14.5px; color:var(--muted); }
-  .submit-card-cta{ font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px; color:var(--accent-ink); background:var(--accent); padding:10px 20px; border-radius:999px; text-decoration:none; white-space:nowrap; border:none; cursor:pointer; }
-  .submit-card-cta:hover{ opacity:.85; }
-  .submit-card-cta:disabled{ opacity:.5; cursor:default; }
-  .submit-form{ margin-top:14px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:14px; }
-  .submit-form-field{ display:flex; flex-direction:column; gap:6px; }
-  .submit-form-field label{ font-size:13.5px; font-weight:600; }
-  .submit-form-field .submit-form-hint{ font-weight:400; color:var(--muted); font-size:12.5px; }
-  .submit-form-field textarea, .submit-form-field input[type="text"], .submit-form-field input[type="url"], .submit-form-field input[type="email"]{
-    font-family:'Source Serif 4',serif; font-size:15px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); color:var(--text); resize:vertical;
-  }
-  .submit-form-field input[type="file"]{ font-size:13.5px; color:var(--muted); }
-  .submit-form-actions{ display:flex; align-items:center; gap:14px; }
-  .submit-form-cancel{ background:none; border:none; color:var(--muted); font-family:'IBM Plex Mono',monospace; font-size:13px; cursor:pointer; padding:0; }
-  .submit-form-cancel:hover{ color:var(--text); }
-  .submit-form-status{ margin:0; font-size:13.5px; }
-  .submit-form-status.is-error{ color:#c1440e; }
-  .submit-form-status.is-ok{ color:var(--accent-2); }
-  .tip-box strong{color:var(--text);}
-  .topbar-cta{ font-size:12.5px; padding:9px 16px; }
-  .cat-tile-soon{ position:absolute; top:9px; left:9px; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:11px; color:#2b1d10; background:#fff8ec; padding:3px 9px; border-radius:999px; }
-  .empty-state .submit-card-cta{ display:inline-block; margin-top:16px; }
-  .empty-state p{ margin:0; }
-  .submit-form h2{ margin:0; }
-  .submit-form-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  @media (max-width:560px){ .submit-form-row{ grid-template-columns:1fr; } }
-  .submit-form fieldset{ border:0; margin:0; padding:0; }
-  .submit-form legend{ font-size:13.5px; font-weight:600; padding:0; margin-bottom:8px; }
-  .submit-form-checks{ display:flex; flex-wrap:wrap; gap:10px 20px; }
-  .submit-form-check{ display:flex; align-items:flex-start; gap:9px; font-size:14px; cursor:pointer; }
-  .submit-form-check input{ width:18px; height:18px; margin:2px 0 0; flex:none; accent-color:var(--accent); }
-  .recipe-credit{ font-size:14.5px; color:var(--muted); margin:0 0 18px; }
-  .recipe-credit a{ color:var(--accent); }
-  .cook-section{ margin-top:40px; }
-  .cook-section > p{ margin:0 0 14px; font-size:14.5px; color:var(--muted); }
-  .cook-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 16px; }
-  @media (max-width:560px){ .cook-grid{ grid-template-columns:repeat(2,1fr); } }
-  .cook-grid figure{ margin:0; }
-  .cook-grid img{ width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:8px; display:block; }
-  .cook-grid figcaption{ font-size:13px; line-height:1.35; margin-top:6px; overflow-wrap:anywhere; }
-
-  .table-card{ border:1px solid var(--line); border-radius:8px; overflow:hidden; margin:14px 0 0; background:var(--surface); }
-  .table-card-label{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); padding:10px 14px 0; }
-  .donetable{ width:100%; border-collapse:collapse; font-size:14.5px; }
-  .donetable th{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); text-align:left; padding:8px 14px 8px; }
-  .donetable td{ padding:8px 14px; border-top:1px solid var(--line); }
-  .donetable td.temp{ font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; text-align:right; }
-  .donetable tr.is-default td{ background:var(--surface-2); }
-
-  ol.steps{list-style:none;margin:0;padding:0;counter-reset:step;}
-  ol.steps > li{ counter-increment:step; position:relative; padding:0 0 22px 44px; margin-bottom:6px; border-left:2px solid var(--line); }
-  ol.steps > li:last-child{border-left-color:transparent;}
-  ol.steps > li::before{ content:counter(step); position:absolute; left:-17px; top:0; width:32px; height:32px; border-radius:50%; background:var(--surface); border:2px solid var(--text); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:13px; }
-  .step-title{ font-family:'Bebas Neue', 'Arial Narrow', sans-serif; font-size:19px; letter-spacing:.01em; margin:2px 0 6px; }
-  .step-body{font-size:15.5px;line-height:1.55;}
-  .step-body p{margin:0 0 8px;}
-  .step-body p:last-child{margin-bottom:0;}
-
-  .temp-tag{ display:inline-block; font-family:'IBM Plex Mono', monospace; font-weight:600; font-variant-numeric:tabular-nums; background:var(--surface-2); border:1px solid var(--line); padding:1px 7px; border-radius:4px; font-size:13.5px; }
-
-  .recipe-footer{ margin-top:40px; padding-top:16px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); font-family:'IBM Plex Mono', monospace; }
-  #theme-toggle{ position:fixed; right:16px; bottom:16px; z-index:50; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--text); box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
-  #theme-toggle svg{ width:20px; height:20px; }
-</style>
+<link rel="stylesheet" href="css/style.css">
 <script>(function(){try{var t=localStorage.getItem('grillbibel-theme'); if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 
 <div class="bg-wood" aria-hidden="true">
-  <img class="bg-wood-img bg-wood-light" src="wood-bg-light.jpg" alt="" loading="eager">
-  <img class="bg-wood-img bg-wood-dark" src="wood-bg.jpg" alt="" loading="eager">
+  <img class="bg-wood-img bg-wood-light" src="wood-bg-light.jpg" alt="" loading="lazy">
+  <img class="bg-wood-img bg-wood-dark" src="wood-bg.jpg" alt="" loading="lazy">
   <div class="bg-wood-tint"></div>
 </div>
 
@@ -409,6 +107,22 @@
 
   <div style="height:32px"></div>
 
+  <!-- Rezept des Tages: wechselt täglich zwischen allen Rezepten mit reel-Eintrag -->
+  <section class="daily" id="daily" hidden>
+    <div class="daily-video">
+      <video id="dailyVideo" muted loop playsinline preload="none"></video>
+      <button type="button" class="daily-btn daily-play" id="dailyPlay" aria-label="Video abspielen" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <button type="button" class="daily-btn daily-sound" id="dailySound" aria-pressed="false" aria-label="Ton einschalten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="snd-off" d="M17 9.5l5 5M22 9.5l-5 5"/><path class="snd-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+    </div>
+    <div class="daily-text">
+      <h2 class="h">Rezept des Tages</h2>
+      <p class="daily-title" id="dailyTitle"></p>
+      <p class="daily-dek" id="dailyDek"></p>
+      <p class="daily-meta" id="dailyMeta"></p>
+      <a class="submit-card-cta" id="dailyLink" href="#rezepte">Zum Rezept</a>
+    </div>
+  </section>
+
   <section>
     <div class="section-head">
       <h2 class="h">Nach Tierart</h2>
@@ -416,34 +130,34 @@
     </div>
     <div class="cat-grid" id="catGrid">
       <a class="cat-tile" data-animal="rind" href="#rezepte">
-        <img src="cat-rind.jpg" alt="Rind"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Rind</div>
+        <img loading="lazy" src="thumbs/cat-rind.webp" alt="Rind"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Rind</div>
       </a>
       <a class="cat-tile" data-animal="schwein" href="#rezepte">
-        <img src="cat-schwein.jpg" alt="Schwein"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Schwein</div>
+        <img loading="lazy" src="thumbs/cat-schwein.webp" alt="Schwein"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Schwein</div>
       </a>
       <a class="cat-tile" data-animal="gefluegel" href="#rezepte">
-        <img src="cat-gefluegel.jpg" alt="Geflügel"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Geflügel</div>
+        <img loading="lazy" src="thumbs/cat-gefluegel.webp" alt="Geflügel"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Geflügel</div>
       </a>
       <a class="cat-tile" data-animal="fisch" href="#rezepte">
-        <img src="cat-fisch.jpg" alt="Fisch &amp; Meeresfrüchte"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Fisch &amp; Meer</div>
+        <img loading="lazy" src="thumbs/cat-fisch.webp" alt="Fisch &amp; Meeresfrüchte"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Fisch &amp; Meer</div>
       </a>
       <a class="cat-tile" data-animal="sonstiges" href="#rezepte">
-        <img src="cat-lamm.jpg" alt="Lamm"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Sonstiges</div>
+        <img loading="lazy" src="thumbs/cat-lamm.webp" alt="Lamm"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Sonstiges</div>
       </a>
       <a class="cat-tile" data-animal="wild" href="#rezepte">
-        <img src="cat-wild.jpg" alt="Wild"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Wild</div>
+        <img loading="lazy" src="thumbs/cat-wild.webp" alt="Wild"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Wild</div>
       </a>
       <a class="cat-tile" data-animal="beilagen" href="#rezepte">
-        <img src="cat-beilagen.jpg" alt="Beilagen"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Beilagen</div>
+        <img loading="lazy" src="thumbs/cat-beilagen.webp" alt="Beilagen"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Beilagen</div>
       </a>
       <a class="cat-tile" data-animal="sossen" href="#rezepte">
-        <img src="cat-sossen.jpg" alt="Soßen"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Soßen</div>
+        <img loading="lazy" src="thumbs/cat-sossen.webp" alt="Soßen"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Soßen</div>
       </a>
       <a class="cat-tile" data-animal="suppen" href="#rezepte">
-        <img src="cat-suppen.jpg" alt="Suppen &amp; Eintöpfe"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Suppen &amp; Eintöpfe</div>
+        <img loading="lazy" src="thumbs/cat-suppen.webp" alt="Suppen &amp; Eintöpfe"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Suppen &amp; Eintöpfe</div>
       </a>
       <a class="cat-tile" href="javascript:void(0)" onclick="showPage('page-produkte')">
-        <img src="cat-empfehlungen.jpg" alt="Empfehlungen"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Empfehlungen</div>
+        <img loading="lazy" src="thumbs/cat-empfehlungen.webp" alt="Empfehlungen"><div class="cat-tile-scrim"></div><div class="cat-tile-label">Empfehlungen</div>
       </a>
     </div>
   </section>
@@ -597,7 +311,7 @@
     </p>
 
     <h2 class="h">Hosting</h2>
-    <p>Diese Website wird über GitHub Pages gehostet (GitHub, Inc., 88 Colin P. Kelly Jr. St, San Francisco, CA 94107, USA). Beim Aufruf der Seite verarbeitet GitHub automatisch technische Daten (u.a. IP-Adresse, Zeitpunkt des Zugriffs) in Server-Logs, um die Seite auszuliefern. Dies geschieht unabhängig von meinem Einfluss; weitere Informationen findest du in der <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>.</p>
+    <p>Schriften und Skripte liegen auf demselben Server wie die Website, es werden keine Google Fonts nachgeladen. Diese Website wird über GitHub Pages gehostet (GitHub, Inc., 88 Colin P. Kelly Jr. St, San Francisco, CA 94107, USA). Beim Aufruf der Seite verarbeitet GitHub automatisch technische Daten (u.a. IP-Adresse, Zeitpunkt des Zugriffs) in Server-Logs, um die Seite auszuliefern. Dies geschieht unabhängig von meinem Einfluss; weitere Informationen findest du in der <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>.</p>
 
     <h2 class="h">Lokale Speicherung (Favoriten)</h2>
     <p>Wenn du Rezepte als Favorit markierst, wird diese Auswahl ausschließlich lokal in deinem Browser gespeichert (localStorage). Diese Daten verlassen deinen Browser nicht und werden nicht an mich oder Dritte übermittelt. Du kannst sie jederzeit über die Browser-Einstellungen löschen.</p>
@@ -606,7 +320,7 @@
     <p>Diese Seite setzt keine Cookies und keine Analyse- oder Tracking-Tools (z.B. Google Analytics) ein.</p>
 
     <h2 class="h">Bewertungen (Sterne)</h2>
-    <p>Wenn du ein Rezept mit 1–5 Sternen bewertest, wird dein Rezeptbezug, die Bewertung und eine zufällig erzeugte, anonyme Kennung (keine Zuordnung zu deinem Namen oder deiner IP-Adresse) in einer Datenbank bei Supabase Inc. (970 Toa Payoh North #07-04, Singapur, mit Serverstandort in den USA) gespeichert. Die Kennung wird lokal in deinem Browser abgelegt (localStorage), damit du deine eigene Bewertung später ändern kannst. Rückschlüsse auf deine Identität sind mir damit nicht möglich. Die Durchschnittsbewertung aller Nutzer ist für jeden Besucher öffentlich einsehbar.</p>
+    <p>Wenn du ein Rezept mit 1–5 Sternen bewertest, wird dein Rezeptbezug, die Bewertung und eine zufällig erzeugte, anonyme Kennung (keine Zuordnung zu deinem Namen oder deiner IP-Adresse) in einer Datenbank bei Supabase Inc. (970 Toa Payoh North #07-04, Singapur, mit Serverstandort in den USA) gespeichert. Die Kennung wird lokal in deinem Browser abgelegt (localStorage), damit du deine eigene Bewertung später ändern kannst. Rückschlüsse auf deine Identität sind mir damit nicht möglich. Die Durchschnittsbewertung aller Nutzer ist für jeden Besucher öffentlich einsehbar. Um Bewertungen und Nachgegrillt-Fotos anzuzeigen, verbindet sich dein Browser beim Öffnen der Seite mit Supabase und überträgt dabei technisch bedingt deine IP-Adresse.</p>
 
     <h2 class="h">Rezeptvorschläge</h2>
     <p>Über das Formular „Rezept einreichen“ kannst du ein Rezept mit Text, Link und Dateien (z.B. Fotos oder Video) schicken. Diese Angaben werden bei Supabase (siehe oben) gespeichert, um den Vorschlag zu bearbeiten. Hochgeladene Dateien liegen in einem privaten Speicherbereich, der nicht öffentlich einsehbar ist. Mit deiner Einwilligung können Rezept, Fotos und dein angegebener Name bzw. Instagram-Name auf dieser Website und auf Instagram veröffentlicht werden. Die E-Mail-Adresse ist freiwillig, dient nur für Rückfragen und wird nicht veröffentlicht.</p>
@@ -647,19 +361,19 @@
 
     <div class="chooser">
       <div class="chooser-grid">
-        <button class="method-card" data-method="weber">
+        <button class="method-card" data-method="weber" hidden>
           <div class="method-card-thumb"><div class="method-card-thumb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8c2-2 5-3 8-3s6 1 8 3c0 4-2 9-8 11-6-2-8-7-8-11z"/><path d="M8 9c2 1 6 1 8 0"/></svg></div></div>
           <div class="method-card-body"><p class="method-card-title">Weber Grills</p><div class="method-card-meta"><span>in Kürze</span></div></div>
         </button>
-        <button class="method-card" data-method="zubehoer">
+        <button class="method-card" data-method="zubehoer" hidden>
           <div class="method-card-thumb"><div class="method-card-thumb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3l3 3L7 20H4v-3L14.7 6.3z"/><path d="M13 8l3-3 2 2-3 3"/></svg></div></div>
           <div class="method-card-body"><p class="method-card-title">Zubehör &amp; Werkzeuge</p><div class="method-card-meta"><span>in Kürze</span></div></div>
         </button>
         <button class="method-card" data-method="ankerkraut">
           <div class="method-card-thumb"><div class="method-card-thumb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9h12l-1.5 9a2 2 0 0 1-2 1.7H9.5a2 2 0 0 1-2-1.7L6 9z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></div></div>
-          <div class="method-card-body"><p class="method-card-title">Ankerkraut</p><div class="method-card-meta"><span>in Kürze</span></div></div>
+          <div class="method-card-body"><p class="method-card-title">Ankerkraut</p><div class="method-card-meta"><span>9 Produkte</span></div></div>
         </button>
-        <button class="method-card" data-method="fleischshop">
+        <button class="method-card" data-method="fleischshop" hidden>
           <div class="method-card-thumb"><div class="method-card-thumb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="14" r="7"/><path d="M12 3v3M8 5l1.5 2M16 5l-1.5 2"/></svg></div></div>
           <div class="method-card-body"><p class="method-card-title">Online-Shop für Fleisch</p><div class="method-card-meta"><span>in Kürze</span></div></div>
         </button>
@@ -674,14 +388,14 @@
     <div class="method-panel" data-method="weber" hidden>
       <button class="back-link" data-back>← Andere Kategorie wählen</button>
       <h2 class="h">Weber Grills</h2>
-      <p class="produkt-empty">Noch keine Produkte in dieser Kategorie — Weber führt gleich mehrere Partnerprogramme (u. a. über Awin), Bewerbung steht noch aus.</p>
+      <p class="produkt-empty">Hier findest du bald Empfehlungen.</p>
     </div>
 
     <!-- ZUBEHÖR -->
     <div class="method-panel" data-method="zubehoer" hidden>
       <button class="back-link" data-back>← Andere Kategorie wählen</button>
       <h2 class="h">Zubehör &amp; Werkzeuge</h2>
-      <p class="produkt-empty">Noch keine Produkte in dieser Kategorie — z. B. grillshop.at oder Grill-Profi-Shop, Bewerbung steht noch aus.</p>
+      <p class="produkt-empty">Hier findest du bald Empfehlungen.</p>
     </div>
 
     <!-- ANKERKRAUT -->
@@ -797,7 +511,7 @@
     <div class="method-panel" data-method="fleischshop" hidden>
       <button class="back-link" data-back>← Andere Kategorie wählen</button>
       <h2 class="h">Online-Shop für Fleisch</h2>
-      <p class="produkt-empty">Noch keine Produkte in dieser Kategorie — Kandidaten sind Gourmetfleisch.de, YourBeef und Albers Food Shop (je bis zu 10% pro Sale), Bewerbung steht noch aus.</p>
+      <p class="produkt-empty">Hier findest du bald Empfehlungen.</p>
     </div>
 
     <!-- RATGEBER -->
@@ -847,15 +561,15 @@
     <div class="chooser">
       <div class="chooser-grid">
         <button class="method-card" data-method="gas">
-          <div class="method-card-thumb"><img src="pulled-pork.jpg" alt="Pulled Pork vom Gasgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="pulled-pork.jpg" alt="Pulled Pork vom Gasgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Gasgrill</p><div class="method-card-meta"><span>5–8 Std</span><span>·</span><span>Mittel</span></div></div>
         </button>
         <button class="method-card" data-method="kohle">
-          <div class="method-card-thumb"><img src="pulledpork-kohle.jpg" alt="Pulled Pork vom Kugelgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="pulledpork-kohle.jpg" alt="Pulled Pork vom Kugelgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Holzkohle</p><div class="method-card-meta"><span>~16–18 Std</span><span>·</span><span>Mittel</span></div></div>
         </button>
         <button class="method-card" data-method="dutch">
-          <div class="method-card-thumb"><img src="pulledpork-dutch.jpg" alt="Pulled Pork aus dem Dutch Oven"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="pulledpork-dutch.jpg" alt="Pulled Pork aus dem Dutch Oven"></div>
           <div class="method-card-body"><p class="method-card-title">Dutch Oven</p><div class="method-card-meta"><span>~3,5 Std</span><span>·</span><span>Mittel</span></div></div>
         </button>
       </div>
@@ -864,7 +578,7 @@
     <!-- GAS -->
     <div class="method-panel" data-method="gas" hidden>
       <button class="back-link" data-back>← Andere Methode wählen</button>
-      <img class="hero-img" src="pulled-pork.jpg" alt="Zerpflücktes, saftiges Pulled Pork mit rauchiger Kruste auf einem Holzbrett">
+      <img loading="lazy" class="hero-img" src="pulled-pork.jpg" alt="Zerpflücktes, saftiges Pulled Pork mit rauchiger Kruste auf einem Holzbrett">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">5–8 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~30 Min</p></div>
@@ -911,7 +625,7 @@
     <!-- KOHLE -->
     <div class="method-panel" data-method="kohle" hidden>
       <button class="back-link" data-back>← Andere Methode wählen</button>
-      <img class="hero-img" src="pulledpork-kohle.jpg" alt="Pulled Pork vom Kugelgrill mit rauchiger Kruste">
+      <img loading="lazy" class="hero-img" src="pulledpork-kohle.jpg" alt="Pulled Pork vom Kugelgrill mit rauchiger Kruste">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">16–18 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -958,7 +672,7 @@
     <!-- DUTCH -->
     <div class="method-panel" data-method="dutch" hidden>
       <button class="back-link" data-back>← Andere Methode wählen</button>
-      <img class="hero-img" src="pulledpork-dutch.jpg" alt="Pulled Pork aus dem Dutch Oven">
+      <img loading="lazy" class="hero-img" src="pulledpork-dutch.jpg" alt="Pulled Pork aus dem Dutch Oven">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~3,5 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -1031,15 +745,15 @@
     <div class="chooser">
       <div class="chooser-grid">
         <button class="method-card" data-method="gas">
-          <div class="method-card-thumb"><img src="brisket-gas.jpg" alt="Beef Brisket vom Gasgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="brisket-gas.jpg" alt="Beef Brisket vom Gasgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Gasgrill</p><div class="method-card-meta"><span>8–11 Std</span><span>·</span><span>Schwer</span></div></div>
         </button>
         <button class="method-card" data-method="kohle">
-          <div class="method-card-thumb"><img src="brisket-kohle.jpg" alt="Beef Brisket vom Kugelgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="brisket-kohle.jpg" alt="Beef Brisket vom Kugelgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Kugelgrill</p><div class="method-card-meta"><span>~8–9 Std</span><span>·</span><span>Schwer</span></div></div>
         </button>
         <button class="method-card" data-method="dutch">
-          <div class="method-card-thumb"><img src="brisket-dutch.jpg" alt="Beef Brisket aus dem Dutch Oven"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="brisket-dutch.jpg" alt="Beef Brisket aus dem Dutch Oven"></div>
           <div class="method-card-body"><p class="method-card-title">Dutch Oven</p><div class="method-card-meta"><span>~5–6 Std</span><span>·</span><span>Mittel</span></div></div>
         </button>
       </div>
@@ -1048,7 +762,7 @@
     <!-- GAS -->
     <div class="method-panel" data-method="gas" hidden>
       <button class="back-link" data-back>← Andere Methode wählen</button>
-      <img class="hero-img" src="brisket-gas.jpg" alt="In Scheiben geschnittenes Beef Brisket mit Rauchring">
+      <img loading="lazy" class="hero-img" src="brisket-gas.jpg" alt="In Scheiben geschnittenes Beef Brisket mit Rauchring">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">8–11 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~40 Min</p></div>
@@ -1098,7 +812,7 @@
     <!-- KOHLE -->
     <div class="method-panel" data-method="kohle" hidden>
       <button class="back-link" data-back>← Andere Methode wählen</button>
-      <img class="hero-img" src="brisket-kohle.jpg" alt="Beef Brisket vom Kugelgrill mit Rauchring">
+      <img loading="lazy" class="hero-img" src="brisket-kohle.jpg" alt="Beef Brisket vom Kugelgrill mit Rauchring">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~8–9 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~30 Min</p></div>
@@ -1146,7 +860,7 @@
     <!-- DUTCH -->
     <div class="method-panel" data-method="dutch" hidden>
       <button class="back-link" data-back>← Andere Methode wählen</button>
-      <img class="hero-img" src="brisket-dutch.jpg" alt="Beef Brisket aus dem Dutch Oven mit Gemüse">
+      <img loading="lazy" class="hero-img" src="brisket-dutch.jpg" alt="Beef Brisket aus dem Dutch Oven mit Gemüse">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~5–6 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~30 Min</p></div>
@@ -1217,11 +931,11 @@
     <div class="chooser">
       <div class="chooser-grid cols-2">
         <button class="method-card" data-method="gas">
-          <div class="method-card-thumb"><img src="steak-gas.jpg" alt="Steak vom Gasgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="steak-gas.jpg" alt="Steak vom Gasgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Gasgrill</p><div class="method-card-meta"><span>~2 Std</span><span>·</span><span>Mittel</span></div></div>
         </button>
         <button class="method-card" data-method="kohle">
-          <div class="method-card-thumb"><img src="steak-kohle.jpg" alt="Steak vom Kugelgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="steak-kohle.jpg" alt="Steak vom Kugelgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Kugelgrill</p><div class="method-card-meta"><span>~1,5 Std</span><span>·</span><span>Mittel</span></div></div>
         </button>
       </div>
@@ -1230,7 +944,7 @@
     <!-- GAS -->
     <div class="method-panel" data-method="gas" hidden>
       <button class="back-link" data-back>← Andere Methode wählen</button>
-      <img class="hero-img" src="steak-gas.jpg" alt="Medium Rare Steak vom Gasgrill, aufgeschnitten">
+      <img loading="lazy" class="hero-img" src="steak-gas.jpg" alt="Medium Rare Steak vom Gasgrill, aufgeschnitten">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~2 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -1287,7 +1001,7 @@
     <!-- KOHLE -->
     <div class="method-panel" data-method="kohle" hidden>
       <button class="back-link" data-back>← Andere Methode wählen</button>
-      <img class="hero-img" src="steak-kohle.jpg" alt="Steak vom Kugelgrill, aufgeschnitten">
+      <img loading="lazy" class="hero-img" src="steak-kohle.jpg" alt="Steak vom Kugelgrill, aufgeschnitten">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1,5 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -1370,15 +1084,15 @@
     <div class="chooser">
       <div class="chooser-grid">
         <button class="method-card" data-method="gas">
-          <div class="method-card-thumb"><img src="ribs.jpg" alt="Spare Ribs vom Gasgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="ribs.jpg" alt="Spare Ribs vom Gasgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Gasgrill</p><div class="method-card-meta"><span>max. 4 Std</span><span>·</span><span>Mittel</span></div></div>
         </button>
         <button class="method-card" data-method="kohle">
-          <div class="method-card-thumb"><img src="ribs-kohle.jpg" alt="Spare Ribs vom Kugelgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="ribs-kohle.jpg" alt="Spare Ribs vom Kugelgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Kugelgrill</p><div class="method-card-meta"><span>~6 Std</span><span>·</span><span>Mittel</span></div></div>
         </button>
         <button class="method-card" data-method="dutch">
-          <div class="method-card-thumb"><img src="ribs-dutch.jpg" alt="Spare Ribs aus dem Dutch Oven"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="ribs-dutch.jpg" alt="Spare Ribs aus dem Dutch Oven"></div>
           <div class="method-card-body"><p class="method-card-title">Dutch Oven</p><div class="method-card-meta"><span>~3,5 Std</span><span>·</span><span>Leicht</span></div></div>
         </button>
       </div>
@@ -1387,7 +1101,7 @@
     <!-- GAS -->
     <div class="method-panel" data-method="gas" hidden>
       <button class="back-link" data-back>← Andere Methode wählen</button>
-      <img class="hero-img" src="ribs.jpg" alt="Spare Ribs">
+      <img loading="lazy" class="hero-img" src="ribs.jpg" alt="Spare Ribs">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">max. 4 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -1435,7 +1149,7 @@
     <!-- KOHLE -->
     <div class="method-panel" data-method="kohle" hidden>
       <button class="back-link" data-back>← Andere Methode wählen</button>
-      <img class="hero-img" src="ribs-kohle.jpg" alt="Spare Ribs vom Kugelgrill mit Rauchring">
+      <img loading="lazy" class="hero-img" src="ribs-kohle.jpg" alt="Spare Ribs vom Kugelgrill mit Rauchring">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~6 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~30 Min</p></div>
@@ -1483,7 +1197,7 @@
     <!-- DUTCH -->
     <div class="method-panel" data-method="dutch" hidden>
       <button class="back-link" data-back>← Andere Methode wählen</button>
-      <img class="hero-img" src="ribs-dutch.jpg" alt="Spare Ribs aus dem Dutch Oven, aufrecht mit Zwiebeln">
+      <img loading="lazy" class="hero-img" src="ribs-dutch.jpg" alt="Spare Ribs aus dem Dutch Oven, aufrecht mit Zwiebeln">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~3,5 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~25 Min</p></div>
@@ -1553,11 +1267,11 @@
     <div class="chooser">
       <div class="chooser-grid cols-2">
         <button class="method-card" data-method="gas">
-          <div class="method-card-thumb"><img src="nackensteaks-gas.jpg" alt="Nackensteak vom Gasgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="nackensteaks-gas.jpg" alt="Nackensteak vom Gasgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Gasgrill</p><div class="method-card-meta"><span>~2 Std</span><span>·</span><span>Leicht</span></div></div>
         </button>
         <button class="method-card" data-method="kohle">
-          <div class="method-card-thumb"><img src="nackensteaks-kohle.jpg" alt="Nackensteak vom Kugelgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="nackensteaks-kohle.jpg" alt="Nackensteak vom Kugelgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Kugelgrill</p><div class="method-card-meta"><span>~1,5 Std</span><span>·</span><span>Leicht</span></div></div>
         </button>
       </div>
@@ -1566,7 +1280,7 @@
     <!-- GAS -->
     <div class="method-panel" data-method="gas" hidden>
       <button class="back-link" data-back>← Andere Methode wählen</button>
-      <img class="hero-img" src="nackensteaks-gas.jpg" alt="Gegrilltes Nackensteak mit Grillmarken">
+      <img loading="lazy" class="hero-img" src="nackensteaks-gas.jpg" alt="Gegrilltes Nackensteak mit Grillmarken">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">mind. 2 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -1620,7 +1334,7 @@
     <!-- KOHLE -->
     <div class="method-panel" data-method="kohle" hidden>
       <button class="back-link" data-back>← Andere Methode wählen</button>
-      <img class="hero-img" src="nackensteaks-kohle.jpg" alt="Nackensteak vom Kugelgrill">
+      <img loading="lazy" class="hero-img" src="nackensteaks-kohle.jpg" alt="Nackensteak vom Kugelgrill">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1,5 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~25 Min</p></div>
@@ -1694,7 +1408,7 @@
 
   <div class="recipe-page" data-recipe="schichtfleisch">
 
-    <img class="hero-img" src="schichtfleisch.jpg" alt="Schichtfleisch">
+    <img loading="lazy" class="hero-img" src="schichtfleisch.jpg" alt="Schichtfleisch">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~3,5–4 Std</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~40 Min</p></div>
@@ -1770,7 +1484,7 @@
 
   <div class="recipe-page" data-recipe="patties">
 
-    <img class="hero-img" src="patty.jpg" alt="Saftiges gegrilltes Burger Patty mit Grillmarken">
+    <img loading="lazy" class="hero-img" src="patty.jpg" alt="Saftiges gegrilltes Burger Patty mit Grillmarken">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~40 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~30 Min</p></div>
@@ -1778,7 +1492,7 @@
       <div class="meta-item"><p class="meta-label">Menge</p><p class="meta-value">200 g / Patty</p></div>
     </div>
 
-    <div class="tip-box"><strong>Gut zu wissen:</strong> Grillzeit und Kerntemperatur kamen im Ursprungsvideo nicht vor (reines Patty-Tutorial) — hier ergänzt: Anders als ein Steak aus einem Stück sollte Hackfleisch aus Lebensmittelsicherheitsgründen komplett durchgegart werden, mindestens 70 °C Kerntemperatur, da beim Wolfen eventuelle Oberflächenbakterien im ganzen Fleisch verteilt werden. Niedrigere Garstufen (Tabelle unten) nur mit sehr frischem Fleisch vom Metzger deines Vertrauens, nie mit abgepacktem Hack vom Discounter.</div>
+    <div class="tip-box"><strong>Gut zu wissen:</strong> Anders als ein Steak aus einem Stück sollte Hackfleisch aus Lebensmittelsicherheitsgründen komplett durchgegart werden, mindestens 70 °C Kerntemperatur, da beim Wolfen eventuelle Oberflächenbakterien im ganzen Fleisch verteilt werden. Niedrigere Garstufen (Tabelle unten) nur mit sehr frischem Fleisch vom Metzger deines Vertrauens, nie mit abgepacktem Hack vom Discounter.</div>
     <div class="table-card">
       <p class="table-card-label">Garstufen — Kerntemperatur beim Herausnehmen</p>
       <table class="donetable">
@@ -1854,11 +1568,11 @@
     <div class="chooser">
       <div class="chooser-grid">
         <button class="method-card" data-method="gas">
-          <div class="method-card-thumb"><img src="wings.jpg" alt="Chicken Wings vom Gasgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="wings.jpg" alt="Chicken Wings vom Gasgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Gasgrill</p><div class="method-card-meta"><span>~1,5 Std</span><span>·</span><span>Leicht</span></div></div>
         </button>
         <button class="method-card" data-method="kohle">
-          <div class="method-card-thumb"><img src="wings-kohle.jpg" alt="Chicken Wings vom Holzkohlegrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="wings-kohle.jpg" alt="Chicken Wings vom Holzkohlegrill"></div>
           <div class="method-card-body"><p class="method-card-title">Holzkohlegrill</p><div class="method-card-meta"><span>~1 Std</span><span>·</span><span>Leicht</span></div></div>
         </button>
       </div>
@@ -1867,7 +1581,7 @@
     <!-- GAS -->
     <div class="method-panel" data-method="gas" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="wings.jpg" alt="Chicken Wings">
+      <img loading="lazy" class="hero-img" src="wings.jpg" alt="Chicken Wings">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1,5 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~30 Min</p></div>
@@ -1924,7 +1638,7 @@
     <!-- KOHLE -->
     <div class="method-panel" data-method="kohle" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="wings-kohle.jpg" alt="Chicken Wings vom Holzkohlegrill mit Glasur">
+      <img loading="lazy" class="hero-img" src="wings-kohle.jpg" alt="Chicken Wings vom Holzkohlegrill mit Glasur">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~30 Min</p></div>
@@ -1999,19 +1713,19 @@
     <div class="chooser">
       <div class="chooser-grid">
         <button class="method-card" data-method="spiess">
-          <div class="method-card-thumb"><img src="haehnchen.jpg" alt="Hähnchen vom Drehspieß"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="haehnchen.jpg" alt="Hähnchen vom Drehspieß"></div>
           <div class="method-card-body"><p class="method-card-title">Drehspieß (Gas)</p><div class="method-card-meta"><span>~1,5 Std</span><span>·</span><span>Mittel</span></div></div>
         </button>
         <button class="method-card" data-method="biercan">
-          <div class="method-card-thumb"><img src="haehnchen-biercan.jpg" alt="Bier-Can-Hähnchen vom Gasgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="haehnchen-biercan.jpg" alt="Bier-Can-Hähnchen vom Gasgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Bier Can (Gas)</p><div class="method-card-meta"><span>~1,5 Std</span><span>·</span><span>Leicht</span></div></div>
         </button>
         <button class="method-card" data-method="biercan-kohle">
-          <div class="method-card-thumb"><img src="haehnchen-biercan-kohle.jpg" alt="Bier-Can-Hähnchen vom Kohlegrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="haehnchen-biercan-kohle.jpg" alt="Bier-Can-Hähnchen vom Kohlegrill"></div>
           <div class="method-card-body"><p class="method-card-title">Bier Can (Kohle)</p><div class="method-card-meta"><span>~1–1,5 Std</span><span>·</span><span>Leicht</span></div></div>
         </button>
         <button class="method-card" data-method="butterfly">
-          <div class="method-card-thumb"><img src="haehnchen-butterfly.jpg" alt="Butterfly-Hähnchen vom Gasgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="haehnchen-butterfly.jpg" alt="Butterfly-Hähnchen vom Gasgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Butterfly (Gas)</p><div class="method-card-meta"><span>~1,25 Std</span><span>·</span><span>Leicht</span></div></div>
         </button>
       </div>
@@ -2020,7 +1734,7 @@
     <!-- DREHSPIESS -->
     <div class="method-panel" data-method="spiess" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="haehnchen.jpg" alt="Ganzes Hähnchen">
+      <img loading="lazy" class="hero-img" src="haehnchen.jpg" alt="Ganzes Hähnchen">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1,5 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~25 Min</p></div>
@@ -2062,7 +1776,7 @@
     <!-- BIER CAN -->
     <div class="method-panel" data-method="biercan" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="haehnchen-biercan.jpg" alt="Bier-Can-Hähnchen vom Gasgrill">
+      <img loading="lazy" class="hero-img" src="haehnchen-biercan.jpg" alt="Bier-Can-Hähnchen vom Gasgrill">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1,5 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -2105,7 +1819,7 @@
     <!-- BIER CAN KOHLE -->
     <div class="method-panel" data-method="biercan-kohle" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="haehnchen-biercan-kohle.jpg" alt="Bier-Can-Hähnchen vom Kohlegrill">
+      <img loading="lazy" class="hero-img" src="haehnchen-biercan-kohle.jpg" alt="Bier-Can-Hähnchen vom Kohlegrill">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1–1,5 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -2148,7 +1862,7 @@
     <!-- BUTTERFLY -->
     <div class="method-panel" data-method="butterfly" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="haehnchen-butterfly.jpg" alt="Butterfly-Hähnchen vom Gasgrill">
+      <img loading="lazy" class="hero-img" src="haehnchen-butterfly.jpg" alt="Butterfly-Hähnchen vom Gasgrill">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1,25 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -2211,7 +1925,7 @@
 
   <div class="recipe-page" data-recipe="pulledchicken">
 
-    <img class="hero-img" src="pulledchicken.jpg" alt="Pulled Chicken">
+    <img loading="lazy" class="hero-img" src="pulledchicken.jpg" alt="Pulled Chicken">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~2,5–3 Std</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~30 Min</p></div>
@@ -2289,15 +2003,15 @@
     <div class="chooser">
       <div class="chooser-grid">
         <button class="method-card" data-method="gas">
-          <div class="method-card-thumb"><img src="putenbrust.jpg" alt="Putenbrust vom Gasgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="putenbrust.jpg" alt="Putenbrust vom Gasgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Gasgrill</p><div class="method-card-meta"><span>~30–40 Min</span><span>·</span><span>Leicht</span></div></div>
         </button>
         <button class="method-card" data-method="kohle">
-          <div class="method-card-thumb"><img src="putenbrust-kohle.jpg" alt="Putenbrust vom Holzkohlegrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="putenbrust-kohle.jpg" alt="Putenbrust vom Holzkohlegrill"></div>
           <div class="method-card-body"><p class="method-card-title">Holzkohlegrill</p><div class="method-card-meta"><span>~1,5 Std</span><span>·</span><span>Leicht</span></div></div>
         </button>
         <button class="method-card" data-method="dutch">
-          <div class="method-card-thumb"><img src="putenbrust-dutch.jpg" alt="Putenbrust aus dem Dutch Oven"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="putenbrust-dutch.jpg" alt="Putenbrust aus dem Dutch Oven"></div>
           <div class="method-card-body"><p class="method-card-title">Dutch Oven</p><div class="method-card-meta"><span>~2,5 Std</span><span>·</span><span>Mittel</span></div></div>
         </button>
       </div>
@@ -2306,7 +2020,7 @@
     <!-- GAS -->
     <div class="method-panel" data-method="gas" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="putenbrust.jpg" alt="Putenbrust">
+      <img loading="lazy" class="hero-img" src="putenbrust.jpg" alt="Putenbrust">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~30–40 Min</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -2354,7 +2068,7 @@
     <!-- KOHLE -->
     <div class="method-panel" data-method="kohle" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="putenbrust-kohle.jpg" alt="Geräucherte Putenbrust vom Holzkohlegrill">
+      <img loading="lazy" class="hero-img" src="putenbrust-kohle.jpg" alt="Geräucherte Putenbrust vom Holzkohlegrill">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1,5 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~30 Min</p></div>
@@ -2405,7 +2119,7 @@
     <!-- DUTCH OVEN -->
     <div class="method-panel" data-method="dutch" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="putenbrust-dutch.jpg" alt="Puteneintopf aus dem Dutch Oven">
+      <img loading="lazy" class="hero-img" src="putenbrust-dutch.jpg" alt="Puteneintopf aus dem Dutch Oven">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~2,5 Std <span style="font-weight:400">(zzgl. Marinade über Nacht)</span></p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~40 Min</p></div>
@@ -2491,15 +2205,15 @@
     <div class="chooser">
       <div class="chooser-grid">
         <button class="method-card" data-method="method53">
-          <div class="method-card-thumb"><img src="lachs.jpg" alt="Lachs nach der 5-3-Methode"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="lachs.jpg" alt="Lachs nach der 5-3-Methode"></div>
           <div class="method-card-body"><p class="method-card-title">5-3-Methode (Gas)</p><div class="method-card-meta"><span>~45 Min</span><span>·</span><span>Leicht</span></div></div>
         </button>
         <button class="method-card" data-method="method4211">
-          <div class="method-card-thumb"><img src="lachs-4211.jpg" alt="Lachs nach der 4-2-1-1-Methode"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="lachs-4211.jpg" alt="Lachs nach der 4-2-1-1-Methode"></div>
           <div class="method-card-body"><p class="method-card-title">4-2-1-1-Methode (Gas)</p><div class="method-card-meta"><span>~45 Min</span><span>·</span><span>Leicht</span></div></div>
         </button>
         <button class="method-card" data-method="kohle">
-          <div class="method-card-thumb"><img src="lachs-kohle.jpg" alt="Lachs vom Holzkohlegrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="lachs-kohle.jpg" alt="Lachs vom Holzkohlegrill"></div>
           <div class="method-card-body"><p class="method-card-title">Holzkohlegrill</p><div class="method-card-meta"><span>~25 Min</span><span>·</span><span>Leicht</span></div></div>
         </button>
       </div>
@@ -2508,7 +2222,7 @@
     <!-- 5-3 METHODE -->
     <div class="method-panel" data-method="method53" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="lachs.jpg" alt="Lachs vom Grill">
+      <img loading="lazy" class="hero-img" src="lachs.jpg" alt="Lachs vom Grill">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~45 Min</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~25 Min</p></div>
@@ -2562,7 +2276,7 @@
     <!-- 4-2-1-1 METHODE -->
     <div class="method-panel" data-method="method4211" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="lachs-4211.jpg" alt="Lachswürfel nach der 4-2-1-1-Methode auf der Plancha">
+      <img loading="lazy" class="hero-img" src="lachs-4211.jpg" alt="Lachswürfel nach der 4-2-1-1-Methode auf der Plancha">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~45 Min</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~25 Min</p></div>
@@ -2617,7 +2331,7 @@
     <!-- KOHLE -->
     <div class="method-panel" data-method="kohle" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="lachs-kohle.jpg" alt="Lachs vom Holzkohlegrill mit Kräutern">
+      <img loading="lazy" class="hero-img" src="lachs-kohle.jpg" alt="Lachs vom Holzkohlegrill mit Kräutern">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~25 Min</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -2693,11 +2407,11 @@
     <div class="chooser">
       <div class="chooser-grid cols-2">
         <button class="method-card" data-method="gas">
-          <div class="method-card-thumb"><img src="lammlachs.jpg" alt="Lammlachs vom Gasgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="lammlachs.jpg" alt="Lammlachs vom Gasgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Gasgrill</p><div class="method-card-meta"><span>~15 Min</span><span>·</span><span>Leicht</span></div></div>
         </button>
         <button class="method-card" data-method="kohle">
-          <div class="method-card-thumb"><img src="lammlachs-kohle.jpg" alt="Lammlachs vom Kohle-/Kamadogrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="lammlachs-kohle.jpg" alt="Lammlachs vom Kohle-/Kamadogrill"></div>
           <div class="method-card-body"><p class="method-card-title">Kohle-/Kamadogrill</p><div class="method-card-meta"><span>~10 Min</span><span>·</span><span>Leicht</span></div></div>
         </button>
       </div>
@@ -2706,7 +2420,7 @@
     <!-- GAS -->
     <div class="method-panel" data-method="gas" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="lammlachs.jpg" alt="Lammlachs">
+      <img loading="lazy" class="hero-img" src="lammlachs.jpg" alt="Lammlachs">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~15 Min <span style="font-weight:400">(zzgl. Marinade)</span></p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -2767,7 +2481,7 @@
     <!-- KOHLE -->
     <div class="method-panel" data-method="kohle" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="lammlachs-kohle.jpg" alt="Lammlachs-Scheiben vom Kohle-/Kamadogrill">
+      <img loading="lazy" class="hero-img" src="lammlachs-kohle.jpg" alt="Lammlachs-Scheiben vom Kohle-/Kamadogrill">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~10 Min <span style="font-weight:400">(zzgl. Marinade über Nacht)</span></p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -2843,11 +2557,11 @@
     <div class="chooser">
       <div class="chooser-grid cols-2">
         <button class="method-card" data-method="gas">
-          <div class="method-card-thumb"><img src="lammkarree.jpg" alt="Lammkarree vom Gasgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="lammkarree.jpg" alt="Lammkarree vom Gasgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Gasgrill</p><div class="method-card-meta"><span>~30 Min</span><span>·</span><span>Mittel</span></div></div>
         </button>
         <button class="method-card" data-method="kohle">
-          <div class="method-card-thumb"><img src="lammkarree-kohle.jpg" alt="Lammkarree vom Holzkohlegrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="lammkarree-kohle.jpg" alt="Lammkarree vom Holzkohlegrill"></div>
           <div class="method-card-body"><p class="method-card-title">Holzkohlegrill</p><div class="method-card-meta"><span>~20 Min</span><span>·</span><span>Mittel</span></div></div>
         </button>
       </div>
@@ -2856,7 +2570,7 @@
     <!-- GAS -->
     <div class="method-panel" data-method="gas" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="lammkarree.jpg" alt="Lammkarree">
+      <img loading="lazy" class="hero-img" src="lammkarree.jpg" alt="Lammkarree">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~30 Min <span style="font-weight:400">(zzgl. Marinade)</span></p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -2923,7 +2637,7 @@
     <!-- KOHLE -->
     <div class="method-panel" data-method="kohle" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="lammkarree-kohle.jpg" alt="Lammkarree vom Holzkohlegrill mit Honig-Glasur">
+      <img loading="lazy" class="hero-img" src="lammkarree-kohle.jpg" alt="Lammkarree vom Holzkohlegrill mit Honig-Glasur">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~20 Min <span style="font-weight:400">(zzgl. Marinade 4–7 Std)</span></p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -2997,11 +2711,11 @@
     <div class="chooser">
       <div class="chooser-grid cols-2">
         <button class="method-card" data-method="gas">
-          <div class="method-card-thumb"><img src="lammkeule.jpg" alt="Lammkeule vom Gasgrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="lammkeule.jpg" alt="Lammkeule vom Gasgrill"></div>
           <div class="method-card-body"><p class="method-card-title">Gasgrill</p><div class="method-card-meta"><span>~2,5 Std</span><span>·</span><span>Mittel</span></div></div>
         </button>
         <button class="method-card" data-method="kohle">
-          <div class="method-card-thumb"><img src="lammkeule-kohle.jpg" alt="Lammkeule vom Holzkohlegrill"></div>
+          <div class="method-card-thumb"><img loading="lazy" src="lammkeule-kohle.jpg" alt="Lammkeule vom Holzkohlegrill"></div>
           <div class="method-card-body"><p class="method-card-title">Holzkohlegrill</p><div class="method-card-meta"><span>~4–5 Std</span><span>·</span><span>Mittel</span></div></div>
         </button>
       </div>
@@ -3010,7 +2724,7 @@
     <!-- GAS -->
     <div class="method-panel" data-method="gas" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="lammkeule.jpg" alt="Lammkeule">
+      <img loading="lazy" class="hero-img" src="lammkeule.jpg" alt="Lammkeule">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~2,5 Std</p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~30 Min</p></div>
@@ -3068,7 +2782,7 @@
     <!-- KOHLE -->
     <div class="method-panel" data-method="kohle" hidden>
       <button class="back-link" data-back>← Andere Zubereitungsart wählen</button>
-      <img class="hero-img" src="lammkeule-kohle.jpg" alt="Lammkeule vom Holzkohlegrill mit Kräuter-Honig-Kruste">
+      <img loading="lazy" class="hero-img" src="lammkeule-kohle.jpg" alt="Lammkeule vom Holzkohlegrill mit Kräuter-Honig-Kruste">
       <div class="meta-bar">
         <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~4–5 Std <span style="font-weight:400">(zzgl. Marinade 4 Std)</span></p></div>
         <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~30 Min</p></div>
@@ -3143,7 +2857,7 @@
 
   <div class="recipe-page" data-recipe="garnelen">
 
-    <img class="hero-img" src="garnelen.jpg" alt="Garnelen-Spieße">
+    <img loading="lazy" class="hero-img" src="garnelen.jpg" alt="Garnelen-Spieße">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~15 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -3217,7 +2931,7 @@
 
   <div class="recipe-page" data-recipe="garnelenpfanne">
 
-    <img class="hero-img" src="garnelenpfanne.jpg" alt="Garnelen-Pfännchen">
+    <img loading="lazy" class="hero-img" src="garnelenpfanne.jpg" alt="Garnelen-Pfännchen">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~30 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -3291,7 +3005,7 @@
 
   <div class="recipe-page" data-recipe="bratwurst">
 
-    <img class="hero-img" src="bratwurst.jpg" alt="Bratwurst-Klassiker">
+    <img loading="lazy" class="hero-img" src="bratwurst.jpg" alt="Bratwurst-Klassiker">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~15 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -3358,7 +3072,7 @@
 
   <div class="recipe-page" data-recipe="macandcheese">
 
-    <img class="hero-img" src="macandcheese.jpg" alt="Mac and Cheese">
+    <img loading="lazy" class="hero-img" src="macandcheese.jpg" alt="Mac and Cheese">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~30 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -3427,7 +3141,7 @@
 
   <div class="recipe-page" data-recipe="salatherzen">
 
-    <img class="hero-img" src="salatherzen.jpg" alt="Gegrillte Salatherzen">
+    <img loading="lazy" class="hero-img" src="salatherzen.jpg" alt="Gegrillte Salatherzen">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~15 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -3489,7 +3203,7 @@
 
   <div class="recipe-page" data-recipe="rosmarinkartoffeln">
 
-    <img class="hero-img" src="rosmarinkartoffeln.jpg" alt="Rosmarinkartoffeln">
+    <img loading="lazy" class="hero-img" src="rosmarinkartoffeln.jpg" alt="Rosmarinkartoffeln">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~30 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -3551,7 +3265,7 @@
 
   <div class="recipe-page" data-recipe="mais">
 
-    <img class="hero-img" src="mais.jpg" alt="Gegrillter Mais">
+    <img loading="lazy" class="hero-img" src="mais.jpg" alt="Gegrillter Mais">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~30 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -3615,7 +3329,7 @@
 
   <div class="recipe-page" data-recipe="backkartoffeln">
 
-    <img class="hero-img" src="backkartoffeln.jpg" alt="Gefüllte Backkartoffeln">
+    <img loading="lazy" class="hero-img" src="backkartoffeln.jpg" alt="Gefüllte Backkartoffeln">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~40 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~25 Min</p></div>
@@ -3686,7 +3400,7 @@
 
   <div class="recipe-page" data-recipe="ofenfeta">
 
-    <img class="hero-img" src="ofenfeta.jpg" alt="Ofenfeta">
+    <img loading="lazy" class="hero-img" src="ofenfeta.jpg" alt="Ofenfeta">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~20 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -3750,7 +3464,7 @@
 
   <div class="recipe-page" data-recipe="grillgemuese">
 
-    <img class="hero-img" src="grillgemuese.jpg" alt="Grillgemüse aus dem Lochwok">
+    <img loading="lazy" class="hero-img" src="grillgemuese.jpg" alt="Grillgemüse aus dem Lochwok">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~50 Min <span style="font-weight:400">(zzgl. Marinade)</span></p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -3815,7 +3529,7 @@
 
   <div class="recipe-page" data-recipe="knoblauchbaguette">
 
-    <img class="hero-img" src="knoblauchbaguette.jpg" alt="Knoblauchbutter-Baguette">
+    <img loading="lazy" class="hero-img" src="knoblauchbaguette.jpg" alt="Knoblauchbutter-Baguette">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1,25 Std</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -3884,7 +3598,7 @@
 
   <div class="recipe-page" data-recipe="tornadokartoffeln">
 
-    <img class="hero-img" src="tornadokartoffeln.jpg" alt="Tornado-Kartoffeln">
+    <img loading="lazy" class="hero-img" src="tornadokartoffeln.jpg" alt="Tornado-Kartoffeln">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1,25 Std</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -3950,7 +3664,7 @@
 
   <div class="recipe-page" data-recipe="moehren">
 
-    <img class="hero-img" src="moehren.jpg" alt="Karamellisierte Möhren">
+    <img loading="lazy" class="hero-img" src="moehren.jpg" alt="Karamellisierte Möhren">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~35 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -4016,7 +3730,7 @@
 
   <div class="recipe-page" data-recipe="fetapfaennchen">
 
-    <img class="hero-img" src="fetapfaennchen.jpg" alt="Feta-Pfännchen">
+    <img loading="lazy" class="hero-img" src="fetapfaennchen.jpg" alt="Feta-Pfännchen">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~25 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -4082,7 +3796,7 @@
 
   <div class="recipe-page" data-recipe="burratabrot">
 
-    <img class="hero-img" src="burratabrot.jpg" alt="Gegrilltes Brot mit Burrata">
+    <img loading="lazy" class="hero-img" src="burratabrot.jpg" alt="Gegrilltes Brot mit Burrata">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~30 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -4152,7 +3866,7 @@
 
   <div class="recipe-page" data-recipe="zucchinifetaspiesse">
 
-    <img class="hero-img" src="zucchinifetaspiesse.jpg" alt="Zucchini-Feta-Spieße">
+    <img loading="lazy" class="hero-img" src="zucchinifetaspiesse.jpg" alt="Zucchini-Feta-Spieße">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~30 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -4218,7 +3932,7 @@
 
   <div class="recipe-page" data-recipe="maisbrot">
 
-    <img class="hero-img" src="maisbrot.jpg" alt="Maisbrot">
+    <img loading="lazy" class="hero-img" src="maisbrot.jpg" alt="Maisbrot">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~40 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -4292,7 +4006,7 @@
 
   <div class="recipe-page" data-recipe="mangochilimayo">
 
-    <img class="hero-img" src="mangochilimayo.jpg" alt="Mango-Chili-Mayo">
+    <img loading="lazy" class="hero-img" src="mangochilimayo.jpg" alt="Mango-Chili-Mayo">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~5 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~5 Min</p></div>
@@ -4361,7 +4075,7 @@
 
   <div class="recipe-page" data-recipe="kentuckybourbonsauce">
 
-    <img class="hero-img" src="kentuckybourbonsauce.jpg" alt="Kentucky-Bourbon-Bacon-BBQ-Sauce">
+    <img loading="lazy" class="hero-img" src="kentuckybourbonsauce.jpg" alt="Kentucky-Bourbon-Bacon-BBQ-Sauce">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~2,25 Std</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -4434,7 +4148,7 @@
 
   <div class="recipe-page" data-recipe="kaesesalat">
 
-    <img class="hero-img" src="kaesesalat.jpg" alt="Bunter Käsesalat">
+    <img loading="lazy" class="hero-img" src="kaesesalat.jpg" alt="Bunter Käsesalat">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~25 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~25 Min</p></div>
@@ -4508,7 +4222,7 @@
 
   <div class="recipe-page" data-recipe="gurkensalat">
 
-    <img class="hero-img" src="gurkensalat.jpg" alt="BBQ-Gurkensalat">
+    <img loading="lazy" class="hero-img" src="gurkensalat.jpg" alt="BBQ-Gurkensalat">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1 Std</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -4576,7 +4290,7 @@
   <h1 class="recipe-title-h1">Mayo-Zitronen-Kräuter-Soße</h1>
   <p class="recipe-dek">Selbstgemachte Mayonnaise, aufgefrischt mit Zitrone, Quark und frischen Kräutern — leicht und cremig zugleich.</p>
   <div class="recipe-page" data-recipe="mayozitronensauce">
-    <img class="hero-img" src="mayozitronensauce.jpg" alt="Mayo-Zitronen-Kräuter-Soße">
+    <img loading="lazy" class="hero-img" src="mayozitronensauce.jpg" alt="Mayo-Zitronen-Kräuter-Soße">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~10 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -4633,7 +4347,7 @@
   <h1 class="recipe-title-h1">Gekochte Tomaten-BBQ-Soße</h1>
   <p class="recipe-dek">Karamellisierte Zwiebeln, Tomatenmark und ein Schuss Cognac — eine klassische, sämige Grillsoße zum Selberkochen.</p>
   <div class="recipe-page" data-recipe="gekochtebbqsauce">
-    <img class="hero-img" src="gekochtebbqsauce.jpg" alt="Gekochte Tomaten-BBQ-Soße">
+    <img loading="lazy" class="hero-img" src="gekochtebbqsauce.jpg" alt="Gekochte Tomaten-BBQ-Soße">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~30 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -4694,7 +4408,7 @@
   <h1 class="recipe-title-h1">Honig-Senf-Soße</h1>
   <p class="recipe-dek">Grobkörniger Senf, flüssiger Honig und frische Kräuter — in fünf Minuten angerührt, mit ordentlich Kick.</p>
   <div class="recipe-page" data-recipe="honigsenfsauce">
-    <img class="hero-img" src="honigsenfsauce.jpg" alt="Honig-Senf-Soße">
+    <img loading="lazy" class="hero-img" src="honigsenfsauce.jpg" alt="Honig-Senf-Soße">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~10 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -4747,7 +4461,7 @@
   <h1 class="recipe-title-h1">Frischkäse-Cognac-Dip</h1>
   <p class="recipe-dek">Frischkäse und Crème fraîche mit einem Spritzer Ketchup und Cognac — leicht säuerlich und schnell gemacht.</p>
   <div class="recipe-page" data-recipe="frischkaesecognacdip">
-    <img class="hero-img" src="frischkaesecognacdip.jpg" alt="Frischkäse-Cognac-Dip">
+    <img loading="lazy" class="hero-img" src="frischkaesecognacdip.jpg" alt="Frischkäse-Cognac-Dip">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~10 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -4797,7 +4511,7 @@
   <h1 class="recipe-title-h1">Kräuter-Joghurt-Dip</h1>
   <p class="recipe-dek">Naturjoghurt, saure Sahne und eine große Portion frischer Kräuter — erfrischend leicht zu jedem Grillgut.</p>
   <div class="recipe-page" data-recipe="kraueterjoghurtdip">
-    <img class="hero-img" src="kraueterjoghurtdip.jpg" alt="Kräuter-Joghurt-Dip">
+    <img loading="lazy" class="hero-img" src="kraueterjoghurtdip.jpg" alt="Kräuter-Joghurt-Dip">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~10 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -4848,7 +4562,7 @@
   <h1 class="recipe-title-h1">Orangen-Senf-Soße (vegan)</h1>
   <p class="recipe-dek">Eingekochter Orangensaft trifft auf zwei Senfsorten und Marmelade — eine fruchtig-würzige, komplett pflanzliche Soße.</p>
   <div class="recipe-page" data-recipe="orangensenfsauce">
-    <img class="hero-img" src="orangensenfsosse.jpg" alt="Orangen-Senf-Soße">
+    <img loading="lazy" class="hero-img" src="orangensenfsosse.jpg" alt="Orangen-Senf-Soße">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~40 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -4902,7 +4616,7 @@
   <h1 class="recipe-title-h1">Rauchige Cocktail-Soße (vegan)</h1>
   <p class="recipe-dek">Vegane Mayonnaise, Ketchup und geräuchertes Paprikapulver — der klassische Cocktail-Sauce-Geschmack, komplett pflanzlich.</p>
   <div class="recipe-page" data-recipe="rauchigecocktailsauce">
-    <img class="hero-img" src="rauchigecocktailsauce.jpg" alt="Rauchige Cocktail-Soße">
+    <img loading="lazy" class="hero-img" src="rauchigecocktailsauce.jpg" alt="Rauchige Cocktail-Soße">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~10 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -4954,7 +4668,7 @@
   <h1 class="recipe-title-h1">Curry-Ananas-Soße (vegan)</h1>
   <p class="recipe-dek">Cremig durch vegane Frischkäse- und Sahne-Alternativen, fruchtig durch frische Ananas — mild-süß mit Currywürze.</p>
   <div class="recipe-page" data-recipe="curryananassauce">
-    <img class="hero-img" src="curryananassauce.jpg" alt="Curry-Ananas-Soße">
+    <img loading="lazy" class="hero-img" src="curryananassauce.jpg" alt="Curry-Ananas-Soße">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~15 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -5009,7 +4723,7 @@
   <h1 class="recipe-title-h1">Texas-BBQ-Kartoffelsalat mit Bacon</h1>
   <p class="recipe-dek">Salzkartoffeln in würzigem BBQ-Dressing, grüne Bohnen, rote Zwiebelringe und ordentlich knuspriger Bacon obenauf.</p>
   <div class="recipe-page" data-recipe="texasbbqkartoffelsalat">
-    <img class="hero-img" src="texasbbqkartoffelsalat.jpg" alt="Texas-BBQ-Kartoffelsalat mit Bacon">
+    <img loading="lazy" class="hero-img" src="texasbbqkartoffelsalat.jpg" alt="Texas-BBQ-Kartoffelsalat mit Bacon">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1,5 Std</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~25 Min</p></div>
@@ -5073,7 +4787,7 @@
   <h1 class="recipe-title-h1">Cheeseburger-Kartoffelsalat</h1>
   <p class="recipe-dek">Krosses Hackfleisch, Cheddar, Essiggurken und ein Big-Mac-inspiriertes Dressing — der Kartoffelsalat für Burger-Fans.</p>
   <div class="recipe-page" data-recipe="cheeseburgerkartoffelsalat">
-    <img class="hero-img" src="cheeseburgerkartoffelsalat.jpg" alt="Cheeseburger-Kartoffelsalat">
+    <img loading="lazy" class="hero-img" src="cheeseburgerkartoffelsalat.jpg" alt="Cheeseburger-Kartoffelsalat">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1,5 Std</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~30 Min</p></div>
@@ -5138,14 +4852,14 @@
   <h1 class="recipe-title-h1">Mexikanischer Hackfleisch-Salat</h1>
   <p class="recipe-dek">Krosses Hackfleisch, Kidneybohnen, Mais und ein cremiges Avocado-Dressing — mit Tortilla-Chips für den Crunch.</p>
   <div class="recipe-page" data-recipe="mexikanischerhackfleischsalat">
-    <img class="hero-img" src="mexikanischerhackfleischsalat.jpg" alt="Mexikanischer Hackfleisch-Salat">
+    <img loading="lazy" class="hero-img" src="mexikanischerhackfleischsalat.jpg" alt="Mexikanischer Hackfleisch-Salat">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~45 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~45 Min</p></div>
       <div class="meta-item"><p class="meta-label">Personen</p><p class="meta-value">4</p></div>
       <div class="meta-item"><p class="meta-label">Methode</p><p class="meta-value">ohne Grill</p></div>
     </div>
-    <div class="tip-box"><strong>Gut zu wissen:</strong> Die Tortilla-Chips erst kurz vor dem Servieren untermischen, sonst weichen sie im Dressing auf. Wer mag, gibt noch etwas frischen Koriander dazu — im Originalrezept optional.</div>
+    <div class="tip-box"><strong>Gut zu wissen:</strong> Die Tortilla-Chips erst kurz vor dem Servieren untermischen, sonst weichen sie im Dressing auf. Wer mag, gibt noch etwas frischen Koriander dazu.</div>
     <section>
       <h2 class="h">Zutaten <span class="h-sub">— für 4 Personen</span></h2>
       <ul class="plain">
@@ -5203,7 +4917,7 @@
   <h1 class="recipe-title-h1">Bier-BBQ-Sauce</h1>
   <p class="recipe-dek">Dunkles Bier und ein Schuss Cola geben dieser Tomaten-Sauce Tiefe — abgerundet mit Honig, Limette und einem Spritzer Tabasco.</p>
   <div class="recipe-page" data-recipe="bierbbqsauce">
-    <img class="hero-img" src="bierbbqsauce.jpg" alt="Bier-BBQ-Sauce">
+    <img loading="lazy" class="hero-img" src="bierbbqsauce.jpg" alt="Bier-BBQ-Sauce">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~35 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -5263,7 +4977,7 @@
   <h1 class="recipe-title-h1">Berliner Kartoffelsalat mit Fleischwurst</h1>
   <p class="recipe-dek">Kartoffeln, jede Menge Eier, Fleischwurst und knuspriger Speck in cremiger Mayonnaise — der klassische, herzhafte Berliner Kartoffelsalat.</p>
   <div class="recipe-page" data-recipe="berlinerkartoffelsalat">
-    <img class="hero-img" src="berlinerkartoffelsalat.jpg" alt="Berliner Kartoffelsalat mit Fleischwurst">
+    <img loading="lazy" class="hero-img" src="berlinerkartoffelsalat.jpg" alt="Berliner Kartoffelsalat mit Fleischwurst">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1 Std</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~45 Min</p></div>
@@ -5326,7 +5040,7 @@
   <h1 class="recipe-title-h1">Balkan-Nudelsalat</h1>
   <p class="recipe-dek">Ajvar, Mayonnaise und Crème fraîche machen aus kleinen Nudeln, Paprika und Mais einen würzig-cremigen Nudelsalat mit Kick.</p>
   <div class="recipe-page" data-recipe="balkannudelsalat">
-    <img class="hero-img" src="balkannudelsalat.jpg" alt="Balkan-Nudelsalat">
+    <img loading="lazy" class="hero-img" src="balkannudelsalat.jpg" alt="Balkan-Nudelsalat">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~2,5 Std</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -5387,7 +5101,7 @@
   <h1 class="recipe-title-h1">Schnittbohnensalat mit roten Zwiebeln</h1>
   <p class="recipe-dek">Ein klassischer, schnell gemachter Bohnensalat mit Essig-Zwiebel-Marinade — die frische, säuerliche Beilage zu deftigem Grillgut.</p>
   <div class="recipe-page" data-recipe="bohnensalat">
-    <img class="hero-img" src="bohnensalat.jpg" alt="Schnittbohnensalat mit roten Zwiebeln">
+    <img loading="lazy" class="hero-img" src="bohnensalat.jpg" alt="Schnittbohnensalat mit roten Zwiebeln">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1 Std</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -5441,7 +5155,7 @@
   <h1 class="recipe-title-h1">Shotgun Shells</h1>
   <p class="recipe-dek">Cannelloni-Nudeln, gefüllt mit würzigem Hackfleisch und Cheddar, in Bacon gewickelt — deftiges Fingerfood direkt vom Grill.</p>
   <div class="recipe-page" data-recipe="shotgunshells">
-    <img class="hero-img" src="shotgunshells.jpg" alt="Shotgun Shells">
+    <img loading="lazy" class="hero-img" src="shotgunshells.jpg" alt="Shotgun Shells">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1,5 Std</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~30 Min</p></div>
@@ -5498,7 +5212,7 @@
   <h1 class="recipe-title-h1">Moink Balls</h1>
   <p class="recipe-dek">Hackfleischbällchen mit einem Käsekern, komplett in Bacon eingewickelt — saftiges Fingerfood mit Käseüberraschung.</p>
   <div class="recipe-page" data-recipe="moinkballs">
-    <img class="hero-img" src="moinkballs.jpg" alt="Moink Balls">
+    <img loading="lazy" class="hero-img" src="moinkballs.jpg" alt="Moink Balls">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1,5 Std</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~25 Min</p></div>
@@ -5552,7 +5266,7 @@
   <h1 class="recipe-title-h1">Gegrillter Käse mit Knoblauch und Honig</h1>
   <p class="recipe-dek">Brie oder Camembert wird auf dem Grill cremig-warm und bekommt mit Knoblauch, Honig und Chili den perfekten Dip-Charakter.</p>
   <div class="recipe-page" data-recipe="grillkaese">
-    <img class="hero-img" src="grillkaese.jpg" alt="Gegrillter Käse mit Knoblauch und Honig">
+    <img loading="lazy" class="hero-img" src="grillkaese.jpg" alt="Gegrillter Käse mit Knoblauch und Honig">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~30 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -5604,7 +5318,7 @@
   <h1 class="recipe-title-h1">Butterfly-Hähnchenkeulen</h1>
   <p class="recipe-dek">Aufgeklappte Hähnchenkeulen, innen gewürzt und außen glasiert — so wird auch günstiges Hähnchen schön saftig und knusprig.</p>
   <div class="recipe-page" data-recipe="butterflydrumsticks">
-    <img class="hero-img" src="butterflydrumsticks.jpg" alt="Butterfly-Hähnchenkeulen">
+    <img loading="lazy" class="hero-img" src="butterflydrumsticks.jpg" alt="Butterfly-Hähnchenkeulen">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1 Std</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -5657,7 +5371,7 @@
   <h1 class="recipe-title-h1">Würstchen im Blätterteig-Schlafrock</h1>
   <p class="recipe-dek">Kräftige Grillwurst, in knusprigen Blätterteig gewickelt und direkt auf dem Grill gebacken — einfaches Fingerfood mit großem Effekt.</p>
   <div class="recipe-page" data-recipe="wurstschlafrock">
-    <img class="hero-img" src="wurstschlafrock.jpg" alt="Würstchen im Blätterteig-Schlafrock">
+    <img loading="lazy" class="hero-img" src="wurstschlafrock.jpg" alt="Würstchen im Blätterteig-Schlafrock">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~35 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -5706,7 +5420,7 @@
   <h1 class="recipe-title-h1">Chili-Cheese-Bacon-Rolls</h1>
   <p class="recipe-dek">Würziges Hackfleisch mit Jalapeños und Käse, in Bacon gerollt und mit BBQ-Sauce glasiert — schnelles, würziges Fingerfood vom Gasgrill.</p>
   <div class="recipe-page" data-recipe="chilicheesebaconrolls">
-    <img class="hero-img" src="chilicheesebaconrolls.jpg" alt="Chili-Cheese-Bacon-Rolls">
+    <img loading="lazy" class="hero-img" src="chilicheesebaconrolls.jpg" alt="Chili-Cheese-Bacon-Rolls">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~50 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -5761,7 +5475,7 @@
   <h1 class="recipe-title-h1">Cowboy-Steak vom Holzkohlegrill</h1>
   <p class="recipe-dek">Ein dickes Rib-Eye mit kurzem Knochen, direkt über glühender Kohle gegrillt — ganz ohne Deckel, ganz ohne Angst vor der offenen Flamme.</p>
   <div class="recipe-page" data-recipe="cowboysteak">
-    <img class="hero-img" src="cowboysteak.jpg" alt="Cowboy-Steak vom Holzkohlegrill">
+    <img loading="lazy" class="hero-img" src="cowboysteak.jpg" alt="Cowboy-Steak vom Holzkohlegrill">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~45 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -5829,7 +5543,7 @@
   <h1 class="recipe-title-h1">Flammlachs vom Holzfeuer</h1>
   <p class="recipe-dek">Lachs, auf ein Brett geschraubt und schräg neben ein kleines Buchenholzfeuer gestellt — langsam durchgezogen statt gegrillt, fast wie leicht geräucherter Graved Lachs.</p>
   <div class="recipe-page" data-recipe="flammlachs">
-    <img class="hero-img" src="flammlachs.jpg" alt="Flammlachs vom Holzfeuer">
+    <img loading="lazy" class="hero-img" src="flammlachs.jpg" alt="Flammlachs vom Holzfeuer">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~2,5 Std</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -5885,7 +5599,7 @@
   <h1 class="recipe-title-h1">Kartoffel-Bacon-Spieße</h1>
   <p class="recipe-dek">Dünne Kartoffelscheiben und Bacon im Wechsel aufgespießt, erst direkt angegrillt und dann auf der Plancha fertiggegart — außen knusprig, innen cremig.</p>
   <div class="recipe-page" data-recipe="kartoffelbaconspiesse">
-    <img class="hero-img" src="kartoffelbaconspiesse.jpg" alt="Kartoffel-Bacon-Spieße">
+    <img loading="lazy" class="hero-img" src="kartoffelbaconspiesse.jpg" alt="Kartoffel-Bacon-Spieße">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~45 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~20 Min</p></div>
@@ -5939,7 +5653,7 @@
   <h1 class="recipe-title-h1">Bacon-Grillfackeln mit Ahornsirup-Glasur</h1>
   <p class="recipe-dek">Bacon, um einen Spieß gewickelt und in einer BBQ-Ahornsirup-Glasur gewendet — der selbstgemachte Ersatz für die Grillfackel aus dem Supermarkt.</p>
   <div class="recipe-page" data-recipe="baconfackeln">
-    <img class="hero-img" src="baconfackeln.jpg" alt="Bacon-Grillfackeln mit Ahornsirup-Glasur">
+    <img loading="lazy" class="hero-img" src="baconfackeln.jpg" alt="Bacon-Grillfackeln mit Ahornsirup-Glasur">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~15 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~10 Min</p></div>
@@ -5992,7 +5706,7 @@
   <h1 class="recipe-title-h1">Bacon-Pancakes mit Ahornsirup</h1>
   <p class="recipe-dek">Knuspriger Bacon direkt auf der Plancha mit Pancake-Teig übergossen — fluffig-süß mit herzhaftem Kick, serviert mit Ahornsirup.</p>
   <div class="recipe-page" data-recipe="baconpancakes">
-    <img class="hero-img" src="baconpancakes.jpg" alt="Bacon-Pancakes mit Ahornsirup">
+    <img loading="lazy" class="hero-img" src="baconpancakes.jpg" alt="Bacon-Pancakes mit Ahornsirup">
     <div class="meta-bar">
       <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~15 Min</p></div>
       <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~15 Min</p></div>
@@ -6032,7 +5746,7 @@
 </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
 <script>
 (function(){
   /* ---------- smooth scroll (Lenis) + parallax ---------- */
@@ -6069,68 +5783,68 @@
   function scrollTopSmooth(){ if(lenis){ lenis.scrollTo(0); } else { window.scrollTo({top:0, behavior:'smooth'}); } }
 
   var recipes = [
-    { name:"Pulled Pork", animal:"schwein", animalLabel:"Schwein", methods:["gas","kohle","dutch"], duration:"lang", durationLabel:"5–8 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-pulledpork", image:"pulled-pork.jpg" },
-    { name:"Beef Brisket", animal:"rind", animalLabel:"Rind", methods:["gas","kohle","dutch"], duration:"lang", durationLabel:"8–11 Std", difficulty:"schwer", difficultyLabel:"Schwer", status:"live", page:"page-brisket", image:"brisket-gas.jpg" },
-    { name:"Steak", animal:"rind", animalLabel:"Rind", methods:["gas","kohle"], duration:"mittel", durationLabel:"~1,5–2 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-steak", image:"steak-gas.jpg" },
-    { name:"Burger Patties", animal:"rind", animalLabel:"Rind", methods:["gas","kohle"], duration:"kurz", durationLabel:"~40 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-patties", image:"patty.jpg" },
-    { name:"Spare Ribs", animal:"schwein", animalLabel:"Schwein", methods:["gas","kohle","dutch"], duration:"lang", durationLabel:"3,5–6 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-ribs", image:"ribs.jpg" },
-    { name:"Nackensteaks", animal:"schwein", animalLabel:"Schwein", methods:["gas","kohle"], duration:"mittel", durationLabel:"1,5–2 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-nackensteaks", image:"nackensteaks-gas.jpg" },
-    { name:"Schichtfleisch", animal:"schwein", animalLabel:"Schwein", methods:["dutch"], duration:"mittel", durationLabel:"~3,5–4 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-schichtfleisch", image:"schichtfleisch.jpg" },
-    { name:"Chicken Wings", animal:"gefluegel", animalLabel:"Geflügel", methods:["gas","kohle"], duration:"mittel", durationLabel:"~1–1,5 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-wings", image:"wings.jpg" },
-    { name:"Ganzes Hähnchen", animal:"gefluegel", animalLabel:"Geflügel", methods:["gas","kohle"], duration:"mittel", durationLabel:"~1–1,5 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-haehnchen", image:"haehnchen.jpg" },
-    { name:"Pulled Chicken", animal:"gefluegel", animalLabel:"Geflügel", methods:["gas","dutch"], duration:"lang", durationLabel:"~2,5–3 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-pulledchicken", image:"pulledchicken.jpg" },
-    { name:"Putenbrust", animal:"gefluegel", animalLabel:"Geflügel", methods:["gas","kohle","dutch"], duration:"mittel", durationLabel:"~30 Min–2,5 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-putenbrust", image:"putenbrust.jpg" },
-    { name:"Lachs vom Grill", animal:"fisch", animalLabel:"Fisch & Meer", methods:["gas","kohle"], duration:"kurz", durationLabel:"~25–45 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-lachs", image:"lachs.jpg" },
-    { name:"Garnelen-Spieße", animal:"fisch", animalLabel:"Fisch & Meer", methods:["kohle"], duration:"kurz", durationLabel:"~15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-garnelen", image:"garnelen.jpg" },
-    { name:"Garnelen-Pfännchen", animal:"fisch", animalLabel:"Fisch & Meer", methods:["gas"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-garnelenpfanne", image:"garnelenpfanne.jpg" },
-    { name:"Lammlachs", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas","kohle"], duration:"kurz", durationLabel:"~10–15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-lammlachs", image:"lammlachs.jpg" },
-    { name:"Lammkarree", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas","kohle"], duration:"kurz", durationLabel:"~20–30 Min", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-lammkarree", image:"lammkarree.jpg" },
-    { name:"Lammkeule", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas","kohle"], duration:"lang", durationLabel:"~2,5–5 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-lammkeule", image:"lammkeule.jpg" },
-    { name:"Bratwurst-Klassiker", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas"], duration:"kurz", durationLabel:"~15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-bratwurst", image:"bratwurst.jpg" },
-    { name:"Mac and Cheese", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-macandcheese", image:"macandcheese.jpg" },
-    { name:"Gegrillte Salatherzen", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-salatherzen", image:"salatherzen.jpg" },
-    { name:"Rosmarinkartoffeln", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-rosmarinkartoffeln", image:"rosmarinkartoffeln.jpg" },
-    { name:"Gegrillter Mais", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-mais", image:"mais.jpg" },
-    { name:"Gefüllte Backkartoffeln", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~40 Min", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-backkartoffeln", image:"backkartoffeln.jpg" },
-    { name:"Ofenfeta", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~20 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-ofenfeta", image:"ofenfeta.jpg" },
-    { name:"Grillgemüse aus dem Lochwok", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~50 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-grillgemuese", image:"grillgemuese.jpg" },
-    { name:"Knoblauchbutter-Baguette", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~1,25 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-knoblauchbaguette", image:"knoblauchbaguette.jpg" },
-    { name:"Tornado-Kartoffeln", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~1,25 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-tornadokartoffeln", image:"tornadokartoffeln.jpg" },
-    { name:"Karamellisierte Möhren", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~35 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-moehren", image:"moehren.jpg" },
-    { name:"Feta-Pfännchen", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~25 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-fetapfaennchen", image:"fetapfaennchen.jpg" },
-    { name:"Gegrilltes Brot mit Burrata", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-burratabrot", image:"burratabrot.jpg" },
-    { name:"Zucchini-Feta-Spieße", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-zucchinifetaspiesse", image:"zucchinifetaspiesse.jpg" },
-    { name:"Maisbrot", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~40 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-maisbrot", image:"maisbrot.jpg" },
-    { name:"Mango-Chili-Mayo", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~5 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-mangochilimayo", image:"mangochilimayo.jpg" },
-    { name:"Kentucky-Bourbon-Bacon-BBQ-Sauce", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"lang", durationLabel:"~2,25 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-kentuckybourbonsauce", image:"kentuckybourbonsauce.jpg" },
-    { name:"Bunter Käsesalat", animal:"beilagen", animalLabel:"Beilagen", methods:["ohne"], duration:"kurz", durationLabel:"~25 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-kaesesalat", image:"kaesesalat.jpg" },
-    { name:"BBQ-Gurkensalat", animal:"beilagen", animalLabel:"Beilagen", methods:["ohne"], duration:"kurz", durationLabel:"~1 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-gurkensalat", image:"gurkensalat.jpg" },
-    { name:"Mayo-Zitronen-Kräuter-Soße", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~10 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-mayozitronensauce", image:"mayozitronensauce.jpg" },
-    { name:"Gekochte Tomaten-BBQ-Soße", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-gekochtebbqsauce", image:"gekochtebbqsauce.jpg" },
-    { name:"Honig-Senf-Soße", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~10 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-honigsenfsauce", image:"honigsenfsauce.jpg" },
-    { name:"Frischkäse-Cognac-Dip", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~10 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-frischkaesecognacdip", image:"frischkaesecognacdip.jpg" },
-    { name:"Kräuter-Joghurt-Dip", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~10 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-kraueterjoghurtdip", image:"kraueterjoghurtdip.jpg" },
-    { name:"Orangen-Senf-Soße (vegan)", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~40 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-orangensenfsauce", image:"orangensenfsosse.jpg" },
-    { name:"Rauchige Cocktail-Soße (vegan)", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~10 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-rauchigecocktailsauce", image:"rauchigecocktailsauce.jpg" },
-    { name:"Curry-Ananas-Soße (vegan)", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-curryananassauce", image:"curryananassauce.jpg" },
-    { name:"Texas-BBQ-Kartoffelsalat mit Bacon", animal:"beilagen", animalLabel:"Beilagen", methods:["ohne"], duration:"mittel", durationLabel:"~1,5 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-texasbbqkartoffelsalat", image:"texasbbqkartoffelsalat.jpg" },
-    { name:"Cheeseburger-Kartoffelsalat", animal:"beilagen", animalLabel:"Beilagen", methods:["ohne"], duration:"mittel", durationLabel:"~1,5 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-cheeseburgerkartoffelsalat", image:"cheeseburgerkartoffelsalat.jpg" },
-    { name:"Mexikanischer Hackfleisch-Salat", animal:"beilagen", animalLabel:"Beilagen", methods:["ohne"], duration:"mittel", durationLabel:"~45 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-mexikanischerhackfleischsalat", image:"mexikanischerhackfleischsalat.jpg" },
-    { name:"Bier-BBQ-Sauce", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~35 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-bierbbqsauce", image:"bierbbqsauce.jpg" },
-    { name:"Berliner Kartoffelsalat mit Fleischwurst", animal:"beilagen", animalLabel:"Beilagen", methods:["ohne"], duration:"mittel", durationLabel:"~1 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-berlinerkartoffelsalat", image:"berlinerkartoffelsalat.jpg" },
-    { name:"Balkan-Nudelsalat", animal:"beilagen", animalLabel:"Beilagen", methods:["ohne"], duration:"mittel", durationLabel:"~2,5 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-balkannudelsalat", image:"balkannudelsalat.jpg" },
-    { name:"Schnittbohnensalat mit roten Zwiebeln", animal:"beilagen", animalLabel:"Beilagen", methods:["ohne"], duration:"kurz", durationLabel:"~1 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-bohnensalat", image:"bohnensalat.jpg" },
-    { name:"Shotgun Shells", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas","kohle"], duration:"mittel", durationLabel:"~1,5 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-shotgunshells", image:"shotgunshells.jpg" },
-    { name:"Moink Balls", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas","kohle"], duration:"mittel", durationLabel:"~1,5 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-moinkballs", image:"moinkballs.jpg" },
-    { name:"Gegrillter Käse mit Knoblauch und Honig", animal:"beilagen", animalLabel:"Beilagen", methods:["gas","kohle"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-grillkaese", image:"grillkaese.jpg" },
-    { name:"Butterfly-Hähnchenkeulen", animal:"gefluegel", animalLabel:"Geflügel", methods:["gas","kohle"], duration:"mittel", durationLabel:"~1 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-butterflydrumsticks", image:"butterflydrumsticks.jpg" },
-    { name:"Würstchen im Blätterteig-Schlafrock", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas","kohle"], duration:"kurz", durationLabel:"~35 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-wurstschlafrock", image:"wurstschlafrock.jpg" },
-    { name:"Chili-Cheese-Bacon-Rolls", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas"], duration:"kurz", durationLabel:"~50 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-chilicheesebaconrolls", image:"chilicheesebaconrolls.jpg" },
-    { name:"Cowboy-Steak vom Holzkohlegrill", animal:"rind", animalLabel:"Rind", methods:["kohle"], duration:"kurz", durationLabel:"~45 Min", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-cowboysteak", image:"cowboysteak.jpg" },
-    { name:"Flammlachs vom Holzfeuer", animal:"fisch", animalLabel:"Fisch & Meer", methods:["kohle"], duration:"mittel", durationLabel:"~2,5 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-flammlachs", image:"flammlachs.jpg" },
-    { name:"Kartoffel-Bacon-Spieße", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~45 Min", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-kartoffelbaconspiesse", image:"kartoffelbaconspiesse.jpg" },
-    { name:"Bacon-Grillfackeln mit Ahornsirup-Glasur", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas"], duration:"kurz", durationLabel:"~15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-baconfackeln", image:"baconfackeln.jpg" },
-    { name:"Bacon-Pancakes mit Ahornsirup", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas"], duration:"kurz", durationLabel:"~15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-baconpancakes", image:"baconpancakes.jpg" }
+    { name:"Pulled Pork", url:"pulled-pork", animal:"schwein", animalLabel:"Schwein", methods:["gas","kohle","dutch"], duration:"lang", durationLabel:"5–8 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-pulledpork", image:"pulled-pork.jpg" },
+    { name:"Beef Brisket", url:"beef-brisket", animal:"rind", animalLabel:"Rind", methods:["gas","kohle","dutch"], duration:"lang", durationLabel:"8–11 Std", difficulty:"schwer", difficultyLabel:"Schwer", status:"live", page:"page-brisket", image:"brisket-gas.jpg" },
+    { name:"Steak", url:"steak", animal:"rind", animalLabel:"Rind", methods:["gas","kohle"], duration:"mittel", durationLabel:"~1,5–2 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-steak", image:"steak-gas.jpg" },
+    { name:"Burger Patties", url:"burger-patties", animal:"rind", animalLabel:"Rind", methods:["gas","kohle"], duration:"kurz", durationLabel:"~40 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-patties", image:"patty.jpg" },
+    { name:"Spare Ribs", url:"spare-ribs", animal:"schwein", animalLabel:"Schwein", methods:["gas","kohle","dutch"], duration:"lang", durationLabel:"3,5–6 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-ribs", image:"ribs.jpg" },
+    { name:"Nackensteaks", url:"nackensteaks", animal:"schwein", animalLabel:"Schwein", methods:["gas","kohle"], duration:"mittel", durationLabel:"1,5–2 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-nackensteaks", image:"nackensteaks-gas.jpg" },
+    { name:"Schichtfleisch", url:"schichtfleisch", animal:"schwein", animalLabel:"Schwein", methods:["dutch"], duration:"mittel", durationLabel:"~3,5–4 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-schichtfleisch", image:"schichtfleisch.jpg" },
+    { name:"Chicken Wings", url:"chicken-wings", animal:"gefluegel", animalLabel:"Geflügel", methods:["gas","kohle"], duration:"mittel", durationLabel:"~1–1,5 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-wings", image:"wings.jpg" },
+    { name:"Ganzes Hähnchen", url:"ganzes-haehnchen", animal:"gefluegel", animalLabel:"Geflügel", methods:["gas","kohle"], duration:"mittel", durationLabel:"~1–1,5 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-haehnchen", image:"haehnchen.jpg" },
+    { name:"Pulled Chicken", url:"pulled-chicken", animal:"gefluegel", animalLabel:"Geflügel", methods:["gas","dutch"], duration:"lang", durationLabel:"~2,5–3 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-pulledchicken", image:"pulledchicken.jpg" },
+    { name:"Putenbrust", url:"putenbrust", animal:"gefluegel", animalLabel:"Geflügel", methods:["gas","kohle","dutch"], duration:"mittel", durationLabel:"~30 Min–2,5 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-putenbrust", image:"putenbrust.jpg" },
+    { name:"Lachs vom Grill", url:"lachs-vom-grill", animal:"fisch", animalLabel:"Fisch & Meer", methods:["gas","kohle"], duration:"kurz", durationLabel:"~25–45 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-lachs", image:"lachs.jpg" },
+    { name:"Garnelen-Spieße", url:"garnelen-spiesse", animal:"fisch", animalLabel:"Fisch & Meer", methods:["kohle"], duration:"kurz", durationLabel:"~15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-garnelen", image:"garnelen.jpg" },
+    { name:"Garnelen-Pfännchen", url:"garnelen-pfaennchen", animal:"fisch", animalLabel:"Fisch & Meer", methods:["gas"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-garnelenpfanne", image:"garnelenpfanne.jpg" },
+    { name:"Lammlachs", url:"lammlachs", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas","kohle"], duration:"kurz", durationLabel:"~10–15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-lammlachs", image:"lammlachs.jpg" },
+    { name:"Lammkarree", url:"lammkarree", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas","kohle"], duration:"kurz", durationLabel:"~20–30 Min", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-lammkarree", image:"lammkarree.jpg" },
+    { name:"Lammkeule", url:"lammkeule", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas","kohle"], duration:"lang", durationLabel:"~2,5–5 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-lammkeule", image:"lammkeule.jpg" },
+    { name:"Bratwurst-Klassiker", url:"bratwurst-klassiker", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas"], duration:"kurz", durationLabel:"~15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-bratwurst", image:"bratwurst.jpg" },
+    { name:"Mac and Cheese", url:"mac-and-cheese", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-macandcheese", image:"macandcheese.jpg" },
+    { name:"Gegrillte Salatherzen", url:"gegrillte-salatherzen", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-salatherzen", image:"salatherzen.jpg" },
+    { name:"Rosmarinkartoffeln", url:"rosmarinkartoffeln", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-rosmarinkartoffeln", image:"rosmarinkartoffeln.jpg" },
+    { name:"Gegrillter Mais", url:"gegrillter-mais", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-mais", image:"mais.jpg" },
+    { name:"Gefüllte Backkartoffeln", url:"gefuellte-backkartoffeln", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~40 Min", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-backkartoffeln", image:"backkartoffeln.jpg" },
+    { name:"Ofenfeta", url:"ofenfeta", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~20 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-ofenfeta", image:"ofenfeta.jpg" },
+    { name:"Grillgemüse aus dem Lochwok", url:"grillgemuese-aus-dem-lochwok", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~50 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-grillgemuese", image:"grillgemuese.jpg" },
+    { name:"Knoblauchbutter-Baguette", url:"knoblauchbutter-baguette", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~1,25 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-knoblauchbaguette", image:"knoblauchbaguette.jpg" },
+    { name:"Tornado-Kartoffeln", url:"tornado-kartoffeln", reel:"reels/tornado-kartoffeln.mp4", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~1,25 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-tornadokartoffeln", image:"tornadokartoffeln.jpg" },
+    { name:"Karamellisierte Möhren", url:"karamellisierte-moehren", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~35 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-moehren", image:"moehren.jpg" },
+    { name:"Feta-Pfännchen", url:"feta-pfaennchen", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~25 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-fetapfaennchen", image:"fetapfaennchen.jpg" },
+    { name:"Gegrilltes Brot mit Burrata", url:"gegrilltes-brot-mit-burrata", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-burratabrot", image:"burratabrot.jpg" },
+    { name:"Zucchini-Feta-Spieße", url:"zucchini-feta-spiesse", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-zucchinifetaspiesse", image:"zucchinifetaspiesse.jpg" },
+    { name:"Maisbrot", url:"maisbrot", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~40 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-maisbrot", image:"maisbrot.jpg" },
+    { name:"Mango-Chili-Mayo", url:"mango-chili-mayo", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~5 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-mangochilimayo", image:"mangochilimayo.jpg" },
+    { name:"Kentucky-Bourbon-Bacon-BBQ-Sauce", url:"kentucky-bourbon-bacon-bbq-sauce", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"lang", durationLabel:"~2,25 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-kentuckybourbonsauce", image:"kentuckybourbonsauce.jpg" },
+    { name:"Bunter Käsesalat", url:"bunter-kaesesalat", animal:"beilagen", animalLabel:"Beilagen", methods:["ohne"], duration:"kurz", durationLabel:"~25 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-kaesesalat", image:"kaesesalat.jpg" },
+    { name:"BBQ-Gurkensalat", url:"bbq-gurkensalat", animal:"beilagen", animalLabel:"Beilagen", methods:["ohne"], duration:"kurz", durationLabel:"~1 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-gurkensalat", image:"gurkensalat.jpg" },
+    { name:"Mayo-Zitronen-Kräuter-Soße", url:"mayo-zitronen-kraeuter-sosse", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~10 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-mayozitronensauce", image:"mayozitronensauce.jpg" },
+    { name:"Gekochte Tomaten-BBQ-Soße", url:"gekochte-tomaten-bbq-sosse", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-gekochtebbqsauce", image:"gekochtebbqsauce.jpg" },
+    { name:"Honig-Senf-Soße", url:"honig-senf-sosse", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~10 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-honigsenfsauce", image:"honigsenfsauce.jpg" },
+    { name:"Frischkäse-Cognac-Dip", url:"frischkaese-cognac-dip", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~10 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-frischkaesecognacdip", image:"frischkaesecognacdip.jpg" },
+    { name:"Kräuter-Joghurt-Dip", url:"kraeuter-joghurt-dip", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~10 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-kraueterjoghurtdip", image:"kraueterjoghurtdip.jpg" },
+    { name:"Orangen-Senf-Soße (vegan)", url:"orangen-senf-sosse-vegan", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~40 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-orangensenfsauce", image:"orangensenfsosse.jpg" },
+    { name:"Rauchige Cocktail-Soße (vegan)", url:"rauchige-cocktail-sosse-vegan", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~10 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-rauchigecocktailsauce", image:"rauchigecocktailsauce.jpg" },
+    { name:"Curry-Ananas-Soße (vegan)", url:"curry-ananas-sosse-vegan", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-curryananassauce", image:"curryananassauce.jpg" },
+    { name:"Texas-BBQ-Kartoffelsalat mit Bacon", url:"texas-bbq-kartoffelsalat-mit-bacon", animal:"beilagen", animalLabel:"Beilagen", methods:["ohne"], duration:"mittel", durationLabel:"~1,5 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-texasbbqkartoffelsalat", image:"texasbbqkartoffelsalat.jpg" },
+    { name:"Cheeseburger-Kartoffelsalat", url:"cheeseburger-kartoffelsalat", animal:"beilagen", animalLabel:"Beilagen", methods:["ohne"], duration:"mittel", durationLabel:"~1,5 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-cheeseburgerkartoffelsalat", image:"cheeseburgerkartoffelsalat.jpg" },
+    { name:"Mexikanischer Hackfleisch-Salat", url:"mexikanischer-hackfleisch-salat", animal:"beilagen", animalLabel:"Beilagen", methods:["ohne"], duration:"mittel", durationLabel:"~45 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-mexikanischerhackfleischsalat", image:"mexikanischerhackfleischsalat.jpg" },
+    { name:"Bier-BBQ-Sauce", url:"bier-bbq-sauce", animal:"sossen", animalLabel:"Soßen", methods:["ohne"], duration:"kurz", durationLabel:"~35 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-bierbbqsauce", image:"bierbbqsauce.jpg" },
+    { name:"Berliner Kartoffelsalat mit Fleischwurst", url:"berliner-kartoffelsalat-mit-fleischwurst", animal:"beilagen", animalLabel:"Beilagen", methods:["ohne"], duration:"mittel", durationLabel:"~1 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-berlinerkartoffelsalat", image:"berlinerkartoffelsalat.jpg" },
+    { name:"Balkan-Nudelsalat", url:"balkan-nudelsalat", animal:"beilagen", animalLabel:"Beilagen", methods:["ohne"], duration:"mittel", durationLabel:"~2,5 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-balkannudelsalat", image:"balkannudelsalat.jpg" },
+    { name:"Schnittbohnensalat mit roten Zwiebeln", url:"schnittbohnensalat-mit-roten-zwiebeln", animal:"beilagen", animalLabel:"Beilagen", methods:["ohne"], duration:"kurz", durationLabel:"~1 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-bohnensalat", image:"bohnensalat.jpg" },
+    { name:"Shotgun Shells", url:"shotgun-shells", reel:"reels/shotgun-shells.mp4", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas","kohle"], duration:"mittel", durationLabel:"~1,5 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-shotgunshells", image:"shotgunshells.jpg" },
+    { name:"Moink Balls", url:"moink-balls", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas","kohle"], duration:"mittel", durationLabel:"~1,5 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-moinkballs", image:"moinkballs.jpg" },
+    { name:"Gegrillter Käse mit Knoblauch und Honig", url:"gegrillter-kaese-mit-knoblauch-und-honig", animal:"beilagen", animalLabel:"Beilagen", methods:["gas","kohle"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-grillkaese", image:"grillkaese.jpg" },
+    { name:"Butterfly-Hähnchenkeulen", url:"butterfly-haehnchenkeulen", animal:"gefluegel", animalLabel:"Geflügel", methods:["gas","kohle"], duration:"mittel", durationLabel:"~1 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-butterflydrumsticks", image:"butterflydrumsticks.jpg" },
+    { name:"Würstchen im Blätterteig-Schlafrock", url:"wuerstchen-im-blaetterteig-schlafrock", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas","kohle"], duration:"kurz", durationLabel:"~35 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-wurstschlafrock", image:"wurstschlafrock.jpg" },
+    { name:"Chili-Cheese-Bacon-Rolls", url:"chili-cheese-bacon-rolls", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas"], duration:"kurz", durationLabel:"~50 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-chilicheesebaconrolls", image:"chilicheesebaconrolls.jpg" },
+    { name:"Cowboy-Steak vom Holzkohlegrill", url:"cowboy-steak-vom-holzkohlegrill", animal:"rind", animalLabel:"Rind", methods:["kohle"], duration:"kurz", durationLabel:"~45 Min", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-cowboysteak", image:"cowboysteak.jpg" },
+    { name:"Flammlachs vom Holzfeuer", url:"flammlachs-vom-holzfeuer", animal:"fisch", animalLabel:"Fisch & Meer", methods:["kohle"], duration:"mittel", durationLabel:"~2,5 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-flammlachs", image:"flammlachs.jpg" },
+    { name:"Kartoffel-Bacon-Spieße", url:"kartoffel-bacon-spiesse", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~45 Min", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-kartoffelbaconspiesse", image:"kartoffelbaconspiesse.jpg" },
+    { name:"Bacon-Grillfackeln mit Ahornsirup-Glasur", url:"bacon-grillfackeln-mit-ahornsirup-glasur", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas"], duration:"kurz", durationLabel:"~15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-baconfackeln", image:"baconfackeln.jpg" },
+    { name:"Bacon-Pancakes mit Ahornsirup", url:"bacon-pancakes-mit-ahornsirup", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas"], duration:"kurz", durationLabel:"~15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-baconpancakes", image:"baconpancakes.jpg" }
   ];
 
   var state = { animal:new Set(), method:new Set(), duration:new Set(), difficulty:new Set(), q:"", favOnly:false, sortRating:false };
@@ -6183,6 +5897,12 @@
     return out;
   }
 
+  /* Jedes Rezept hat eine eigene Seite unter rezepte/<url>/, erzeugt von build.py.
+     Beim lokalen Öffnen der Datei wird das Rezept wie bisher direkt hier angezeigt. */
+  var ownPages = location.protocol !== 'file:';
+  function recipeUrl(r){ return 'rezepte/' + (r.url || recipeSlug(r)) + '/'; }
+  function recipeByPage(id){ return recipes.filter(function(r){ return r.page === id; })[0]; }
+
   function recipeNumber(r){
     if(r.nr === undefined){
       var eb = document.querySelector('#' + r.page + ' .recipe-eyebrow');
@@ -6217,15 +5937,15 @@
     grid.innerHTML = "";
     visible.forEach(function(r){
       var isLive = r.status === "live";
-      var el = document.createElement(isLive ? "button" : "div");
+      var el = document.createElement(isLive ? "a" : "div");
       el.className = "recipe-card " + (isLive ? "is-live" : "is-soon");
-      if(isLive){ el.setAttribute('data-goto', r.page); }
+      if(isLive){ el.href = recipeUrl(r); }
       var favBtnHtml = isLive ? '<button type="button" class="fav-btn'+(favorites.has(r.page)?' is-fav':'')+'" data-fav-page="'+r.page+'" aria-label="Merken" aria-pressed="'+(favorites.has(r.page)?'true':'false')+'">'+heartIcon+'</button>' : '';
       var ratingCount = ratingCountOf(r);
       var ratingHtml = ratingCount > 0 ? ('<div class="card-rating">'+starsMarkup(ratingOf(r))+' <span class="rating-count">('+ratingCount+')</span></div>') : '';
       el.innerHTML =
         '<div class="recipe-thumb">' +
-          (r.image ? '<img src="'+r.image+'" alt="'+r.name+'">' : '<div class="recipe-thumb-icon">'+thumbIcon+'</div>') +
+          (r.image ? '<img loading="lazy" src="thumbs/'+r.image.replace(/\.[a-z]+$/, '.webp')+'" data-full="'+r.image+'" alt="'+r.name+'">' : '<div class="recipe-thumb-icon">'+thumbIcon+'</div>') +
           favBtnHtml +
         '</div>' +
         '<div class="recipe-body">' +
@@ -6233,10 +5953,13 @@
           '<div class="recipe-meta"><span>Nr. '+recipeNumber(r)+'</span><span>·</span><span>'+r.animalLabel+'</span><span>·</span><span>'+r.methods.map(methodLabel).join(" / ")+'</span><span>·</span><span>'+r.durationLabel+'</span><span>·</span><span>'+r.difficultyLabel+'</span></div>' +
           ratingHtml +
         '</div>';
-      if(isLive){ el.addEventListener('click', function(){ showPage(r.page); }); }
+      var thumbImg = el.querySelector('img[data-full]');
+      if(thumbImg){ thumbImg.addEventListener('error', function(){ thumbImg.src = thumbImg.getAttribute('data-full'); }, { once:true }); }
+      if(isLive && !ownPages){ el.addEventListener('click', function(e){ e.preventDefault(); showPage(r.page); }); }
       var favBtnEl = el.querySelector('.fav-btn');
       if(favBtnEl){
         favBtnEl.addEventListener('click', function(e){
+          e.preventDefault();
           e.stopPropagation();
           toggleFavorite(r.page);
         });
@@ -6341,8 +6064,60 @@
 
   render();
 
+  /* ---------- Rezept des Tages ---------- */
+  (function(){
+    var pool = recipes.filter(function(r){ return r.reel && r.status === 'live'; });
+    if(!pool.length) return;
+    var now = new Date();
+    var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    var r = pool[day % pool.length];
+    var video = document.getElementById('dailyVideo');
+    var play = document.getElementById('dailyPlay');
+    var sound = document.getElementById('dailySound');
+    var dek = document.querySelector('#' + r.page + ' .recipe-dek');
+    document.getElementById('dailyTitle').textContent = r.name;
+    document.getElementById('dailyDek').textContent = dek ? dek.textContent : '';
+    document.getElementById('dailyMeta').textContent = [r.durationLabel, r.difficultyLabel, r.methods.map(methodLabel).join(' / ')].join(' · ');
+    var link = document.getElementById('dailyLink');
+    link.href = recipeUrl(r);
+    if(!ownPages){ link.addEventListener('click', function(e){ e.preventDefault(); showPage(r.page); }); }
+    video.poster = r.reel.replace(/\.mp4$/, '.jpg');
+    video.src = r.reel;
+    video.setAttribute('aria-label', 'Kurzvideo: ' + r.name);
+    document.getElementById('daily').hidden = false;
+
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var paused = calm;
+    function start(){
+      var p = video.play();
+      if(p && p.catch){ p.catch(function(){ if(video.paused) play.hidden = false; }); }
+    }
+    play.hidden = !paused;
+    video.addEventListener('playing', function(){ play.hidden = true; });
+    play.addEventListener('click', function(){ paused = false; start(); });
+    video.addEventListener('click', function(){
+      if(video.paused){ paused = false; start(); } else { paused = true; video.pause(); play.hidden = false; }
+    });
+    sound.addEventListener('click', function(){
+      video.muted = !video.muted;
+      sound.setAttribute('aria-pressed', video.muted ? 'false' : 'true');
+      sound.setAttribute('aria-label', video.muted ? 'Ton einschalten' : 'Ton ausschalten');
+      if(!video.muted && video.paused){ paused = false; start(); }
+    });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ if(!paused) start(); }
+          else if(!video.paused){ video.pause(); }
+        });
+      }, { threshold: 0.35 }).observe(video);
+    } else { play.hidden = false; }
+  })();
+
   /* ---------- page router ---------- */
   function showPage(id, fromHistory){
+    var ownRecipe = ownPages && recipeByPage(id);
+    if(ownRecipe){ location[fromHistory ? 'replace' : 'assign'](recipeUrl(ownRecipe)); return; }
     var leavingHome = (currentPageId === 'page-home' && id !== 'page-home');
     var enteringHome = (id === 'page-home' && currentPageId !== 'page-home');
     if(leavingHome){
@@ -6452,152 +6227,9 @@
   });
 })();
 </script>
-<script>
-(function(){
-  var btn = document.createElement('button');
-  btn.id = 'theme-toggle';
-  btn.type = 'button';
-  btn.setAttribute('aria-label','Hell-/Dunkelmodus wechseln');
-  btn.innerHTML = '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none"><path d="M21 12.4A9 9 0 1 1 11.6 3 7 7 0 0 0 21 12.4z"/></svg>';
-  document.body.appendChild(btn);
-  var sun = btn.querySelector('.icon-sun');
-  var moon = btn.querySelector('.icon-moon');
-  function currentTheme(){
-    var saved = null;
-    try{ saved = localStorage.getItem('grillbibel-theme'); }catch(e){}
-    if(saved === 'dark' || saved === 'light') return saved;
-    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-  }
-  function updateIcon(){
-    var isDark = currentTheme() === 'dark';
-    sun.style.display = isDark ? 'none' : '';
-    moon.style.display = isDark ? '' : 'none';
-  }
-  updateIcon();
-  btn.addEventListener('click', function(){
-    var next = currentTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try{ localStorage.setItem('grillbibel-theme', next); }catch(e){}
-    updateIcon();
-  });
-})();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script>
-(function(){
-  var SUPABASE_URL = 'https://lecciiekoeprcihwnquy.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_Ci5wrxnimzEsOshQfXVaDA_QM4YRZGq';
-  var sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
-  window.grillbibelSupabase = sb;
-
-  window.grillbibelRatingSummary = {};
-
-  function getVisitorId(){
-    var key = 'grillbibel_visitor_id';
-    try{
-      var id = localStorage.getItem(key);
-      if(!id){
-        id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + '-' + Math.random().toString(36).slice(2));
-        localStorage.setItem(key, id);
-      }
-      return id;
-    }catch(e){ return 'anon-' + Date.now() + '-' + Math.random().toString(36).slice(2); }
-  }
-  var visitorId = getVisitorId();
-
-  function getMyRatings(){
-    try{ return JSON.parse(localStorage.getItem('grillbibel_my_ratings') || '{}'); }catch(e){ return {}; }
-  }
-  function setMyRating(slug, val){
-    try{
-      var r = getMyRatings();
-      r[slug] = val;
-      localStorage.setItem('grillbibel_my_ratings', JSON.stringify(r));
-    }catch(e){}
-  }
-
-  function updateWidget(slug){
-    var s = window.grillbibelRatingSummary[slug];
-    var mine = getMyRatings()[slug] || 0;
-    document.querySelectorAll('.rating-widget[data-recipe="' + slug + '"]').forEach(function(w){
-      w.querySelectorAll('.rating-star').forEach(function(star){
-        var v = parseInt(star.getAttribute('data-star'), 10);
-        star.classList.toggle('is-filled', v <= mine);
-      });
-      var sumEl = w.querySelector('.rating-summary');
-      if(sumEl){
-        sumEl.textContent = (s && s.count > 0)
-          ? (s.avg.toFixed(1) + ' ★ (' + s.count + ' Bewertung' + (s.count === 1 ? '' : 'en') + ')')
-          : 'Noch keine Bewertungen — sei die/der Erste!';
-      }
-    });
-  }
-
-  function submitRating(slug, val){
-    setMyRating(slug, val);
-    updateWidget(slug);
-    if(!sb) return;
-    sb.rpc('grillbibel_rate', { p_slug: slug, p_visitor: visitorId, p_rating: val })
-      .then(function(){ return sb.from('grillbibel_rating_summary').select('*').eq('recipe_slug', slug).maybeSingle(); })
-      .then(function(res){
-        if(res && res.data){
-          window.grillbibelRatingSummary[slug] = { avg: Number(res.data.avg_rating), count: Number(res.data.rating_count) };
-        }
-        updateWidget(slug);
-        if(window.grillbibelRender) window.grillbibelRender();
-      })
-      .catch(function(){});
-  }
-
-  function buildWidget(slug){
-    var wrap = document.createElement('div');
-    wrap.className = 'rating-widget';
-    wrap.setAttribute('data-recipe', slug);
-    var starsRow = document.createElement('div');
-    starsRow.className = 'rating-stars';
-    starsRow.setAttribute('role', 'group');
-    starsRow.setAttribute('aria-label', 'Rezept bewerten');
-    for(var i = 5; i >= 1; i--){
-      (function(i){
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'rating-star';
-        b.setAttribute('data-star', i);
-        b.setAttribute('aria-label', i + ' Stern' + (i === 1 ? '' : 'e'));
-        b.textContent = '★';
-        b.addEventListener('click', function(e){ e.stopPropagation(); submitRating(slug, i); });
-        starsRow.appendChild(b);
-      })(i);
-    }
-    var sumEl = document.createElement('span');
-    sumEl.className = 'rating-summary';
-    sumEl.textContent = 'Noch keine Bewertungen — sei die/der Erste!';
-    wrap.appendChild(starsRow);
-    wrap.appendChild(sumEl);
-    return wrap;
-  }
-
-  document.querySelectorAll('.recipe-page[data-recipe]').forEach(function(rp){
-    var slug = rp.getAttribute('data-recipe');
-    if(rp.querySelector('.rating-widget')) return;
-    var widget = buildWidget(slug);
-    if(rp.querySelector('.chooser')){ widget.hidden = true; }
-    rp.insertBefore(widget, rp.firstChild);
-  });
-
-  if(sb){
-    sb.from('grillbibel_rating_summary').select('*').then(function(res){
-      if(res && res.data){
-        res.data.forEach(function(row){
-          window.grillbibelRatingSummary[row.recipe_slug] = { avg: Number(row.avg_rating), count: Number(row.rating_count) };
-        });
-      }
-      document.querySelectorAll('.rating-widget').forEach(function(w){ updateWidget(w.getAttribute('data-recipe')); });
-      if(window.grillbibelRender) window.grillbibelRender();
-    }).catch(function(){});
-  }
-})();
-</script>
+<script src="js/thema.js"></script>
+<script src="js/vendor/supabase.js"></script>
+<script src="js/bewertungen.js"></script>
 <script>
 (function(){
   var MAX_BYTES = 25 * 1024 * 1024;
@@ -6703,119 +6335,5 @@
   });
 })();
 </script>
-<script>
-/* ---------- Nachgegrillt: Fotos aus der Community (sichtbar erst nach Freigabe) ---------- */
-(function(){
-  var sb = window.grillbibelSupabase;
-  if(!sb) return;
-  var BUCKET = 'grillbibel-nachgegrillt';
-  var loaded = {};
-
-  function el(tag, cls, text){
-    var n = document.createElement(tag);
-    if(cls) n.className = cls;
-    if(text) n.textContent = text;
-    return n;
-  }
-  /* Verkleinert das Foto und entfernt dabei Metadaten wie den Aufnahmeort */
-  function shrink(file){
-    return new Promise(function(resolve, reject){
-      var url = URL.createObjectURL(file);
-      var img = new Image();
-      img.onload = function(){
-        var f = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
-        var c = document.createElement('canvas');
-        c.width = Math.round(img.naturalWidth * f);
-        c.height = Math.round(img.naturalHeight * f);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(url);
-        c.toBlob(function(b){ b ? resolve(b) : reject(new Error('Bild')); }, 'image/jpeg', 0.85);
-      };
-      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('Bild')); };
-      img.src = url;
-    });
-  }
-
-  function build(rp){
-    var slug = rp.getAttribute('data-recipe');
-    var sec = el('section', 'cook-section');
-    sec.appendChild(el('h2', 'h', 'Nachgegrillt'));
-    sec.appendChild(el('p', '', 'Ausprobiert? Zeig dein Ergebnis. Dein Foto erscheint hier, sobald wir es freigegeben haben.'));
-    var grid = el('div', 'cook-grid'); grid.hidden = true;
-    var open = el('button', 'submit-card-cta', 'Foto zeigen'); open.type = 'button';
-    var form = el('form', 'submit-form'); form.hidden = true;
-    form.innerHTML =
-      '<div class="submit-form-field"><label for="cookFile-'+slug+'">Dein Foto</label><input type="file" id="cookFile-'+slug+'" accept="image/*" required></div>' +
-      '<div class="submit-form-row">' +
-        '<div class="submit-form-field"><label for="cookName-'+slug+'">Name oder Instagram <span class="submit-form-hint">optional, wird veröffentlicht</span></label><input type="text" id="cookName-'+slug+'" maxlength="80" placeholder="@deinname"></div>' +
-        '<div class="submit-form-field"><label for="cookText-'+slug+'">Kommentar <span class="submit-form-hint">optional</span></label><input type="text" id="cookText-'+slug+'" maxlength="300" placeholder="Wie ist es geworden?"></div>' +
-      '</div>' +
-      '<label class="submit-form-check"><input type="checkbox" required><span>Das Foto ist von mir. Die Grillbibel darf es auf der Website und auf Instagram veröffentlichen, zusammen mit Name und Kommentar.</span></label>' +
-      '<div class="submit-form-actions"><button type="submit" class="submit-card-cta">Foto senden</button><button type="button" class="submit-form-cancel">Abbrechen</button></div>';
-    var status = el('p', 'submit-form-status'); status.hidden = true; status.setAttribute('role', 'status');
-    [grid, open, form, status].forEach(function(n){ sec.appendChild(n); });
-    rp.appendChild(sec);
-
-    function say(msg, bad){ status.textContent = msg; status.hidden = false; status.className = 'submit-form-status ' + (bad ? 'is-error' : 'is-ok'); }
-    function close(){ form.hidden = true; open.hidden = false; }
-    open.addEventListener('click', function(){ open.hidden = true; form.hidden = false; status.hidden = true; });
-    form.querySelector('.submit-form-cancel').addEventListener('click', function(){ close(); status.hidden = true; });
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      var file = form.querySelector('input[type=file]').files[0];
-      var send = form.querySelector('[type=submit]');
-      if(!file) return;
-      var path = slug + '/' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg';
-      send.disabled = true;
-      say('Wird gesendet ...', false);
-      shrink(file).then(function(blob){
-        return sb.storage.from(BUCKET).upload(path, blob, { contentType:'image/jpeg' });
-      }).then(function(res){
-        if(res.error) throw res.error;
-        return sb.from('grillbibel_cook_photos').insert({
-          recipe_slug: slug,
-          author_name: document.getElementById('cookName-' + slug).value.trim() || null,
-          comment: document.getElementById('cookText-' + slug).value.trim() || null,
-          file_path: path,
-          publish_consent: true
-        });
-      }).then(function(res){
-        if(res.error) throw res.error;
-        form.reset(); close();
-        say('Danke! Dein Foto ist angekommen und erscheint nach der Freigabe.', false);
-      }).catch(function(err){
-        say(err && err.message === 'Bild' ? 'Dieses Bildformat lässt sich nicht lesen. Bitte nimm ein JPG oder PNG.' : 'Senden hat leider nicht geklappt. Bitte versuch es noch mal.', true);
-      }).then(function(){ send.disabled = false; });
-    });
-    return grid;
-  }
-
-  window.grillbibelLoadPhotos = function(pageId){
-    var rp = document.querySelector('#' + pageId + ' .recipe-page[data-recipe]');
-    if(!rp || loaded[pageId]) return;
-    loaded[pageId] = true;
-    var grid = build(rp);
-    sb.from('grillbibel_cook_photos').select('author_name,comment,file_path').eq('recipe_slug', rp.getAttribute('data-recipe')).order('created_at', { ascending:false }).limit(24).then(function(res){
-      var rows = (res && res.data) || [];
-      if(!rows.length) return;
-      return sb.storage.from(BUCKET).createSignedUrls(rows.map(function(r){ return r.file_path; }), 3600).then(function(signed){
-        ((signed && signed.data) || []).forEach(function(u, i){
-          if(!u.signedUrl) return;
-          var r = rows[i], fig = el('figure'), img = el('img');
-          img.src = u.signedUrl; img.loading = 'lazy';
-          img.alt = 'Nachgegrillt' + (r.author_name ? ' von ' + r.author_name : '');
-          fig.appendChild(img);
-          var cap = [r.author_name, r.comment].filter(Boolean).join(': ');
-          if(cap) fig.appendChild(el('figcaption', '', cap));
-          grid.appendChild(fig);
-          grid.hidden = false;
-        });
-      });
-    }).catch(function(){});
-  };
-
-  var current = document.querySelector('.page:not([hidden])');
-  if(current) window.grillbibelLoadPhotos(current.id);
-})();
-</script>
+<script src="js/nachgegrillt.js"></script>
 

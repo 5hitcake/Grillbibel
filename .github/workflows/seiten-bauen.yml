@@ -1,0 +1,28 @@
+name: Rezeptseiten bauen
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', '*.jpg', 'CNAME', 'build.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: seiten-bauen
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install "pillow==11.*"
+      - run: python3 build.py
+      - name: Ergebnis speichern und veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A rezepte thumbs sitemap.xml index.html
+          if git diff --cached --quiet; then echo "Nichts geändert"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rezeptseiten aktualisiert"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

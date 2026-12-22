@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Erzeugt aus index.html die einzelnen Rezeptseiten, Vorschaubilder und die sitemap.xml.
+
+index.html bleibt die einzige Quelle: Rezepte werden nur dort bearbeitet.
+Läuft bei jedem Push automatisch (.github/workflows/seiten-bauen.yml), lokal mit: python3 build.py
+Eine eigene Domain wird übernommen, sobald die Datei CNAME im Repo liegt.
+"""
+import html, json, pathlib, re, shutil, sys
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).parent
+BASE = 'https://5hitcake.github.io/Grillbibel/'
+if (ROOT / 'CNAME').exists():
+    BASE = 'https://' + (ROOT / 'CNAME').read_text().strip() + '/'
+
+src = (ROOT / 'index.html').read_text(encoding='utf-8')
+
+
+def text(fragment):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', fragment))).strip()
+
+
+def attr(value):
+    return html.escape(value, quote=True)
+
+
+def field(obj, key):
+    m = re.search(r'\b' + key + r':\s*"([^"]*)"', obj)
+    return m.group(1) if m else ''
+
+
+# Startseite: Adresse in den Metadaten aktuell halten
+new = re.sub(r'(<link rel="canonical" href=")[^"]*', r'\g<1>' + BASE, src)
+new = re.sub(r'(<meta property="og:url" content=")[^"]*', r'\g<1>' + BASE, new)
+new = re.sub(r'(<meta property="og:image" content=")[^"]*', r'\g<1>' + BASE + 'og-vorschau.jpg', new)
+if new != src:
+    (ROOT / 'index.html').write_text(new, encoding='utf-8')
+    src = new
+
+block = src[src.index('var recipes = ['):]
+block = block[:block.index('];')]
+recipes = []
+for obj in re.findall(r'\{[^{}]*\bpage:\s*"page-[^{}]*\}', block):
+    r = {k: field(obj, k) for k in ('name', 'animal', 'animalLabel', 'durationLabel', 'status', 'page', 'image', 'url', 'credit')}
+    r['url'] = r['url'] or r['page'].replace('page-', '', 1)
+    if r['status'] == 'live':
+        recipes.append(r)
+if not recipes:
+    sys.exit('Keine Rezepte in index.html gefunden')
+urls = [r['url'] for r in recipes]
+if len(set(urls)) != len(urls):
+    sys.exit('Doppelte url: ' + ', '.join(sorted({u for u in urls if urls.count(u) > 1})))
+
+# Kleine Vorschaubilder für Karten und Kategorien
+thumbs = ROOT / 'thumbs'
+thumbs.mkdir(exist_ok=True)
+wanted = {r['image'] for r in recipes if r['image']} | {p.name for p in ROOT.glob('cat-*.jpg')}
+for name in sorted(wanted):
+    source = ROOT / name
+    if not source.exists():
+        print('Bild fehlt:', name)
+        continue
+    im = Image.open(source).convert('RGB')
+    im.thumbnail((640, 640))
+    target = thumbs / (source.stem + '.webp')
+    im.save(target, 'WEBP', quality=74, method=6)
+
+THEME = re.search(r'<script>\(function\(\)\{try\{var t=localStorage.*?</script>', src).group(0)
+HEART = re.search(r"var heartIcon = '(.*?)';", src).group(1)
+WOOD = re.search(r'<div class="bg-wood".*?</div>\s*</div>', src, re.S).group(0)
+
+
+def page_html(page_id):
+    start = src.index('<div class="page" id="%s"' % page_id)
+    depth = 0
+    for m in re.finditer(r'<div\b|</div>', src[start:]):
+        depth += 1 if m.group(0) != '</div>' else -1
+        if depth == 0:
+            return src[start:start + m.end()]
+    raise ValueError(page_id)
+
+
+def local(fragment):
+    """Pfade zu Bildern auf die Lage unter rezepte/<name>/ anpassen"""
+    return re.sub(r'(\ssrc=")(?!https?:|data:|/)', r'\1../../', fragment)
+
+
+def section_items(body, heading, css):
+    m = re.search(r'<h2 class="h">' + heading + r'.*?<(?:ul|ol) class="' + css + r'[^"]*">(.*?)</(?:ul|ol)>', body, re.S)
+    return re.findall(r'<li>(.*?)</li>', m.group(1), re.S) if m else []
+
+
+def structured(r, body, dek):
+    panel = body[body.index('class="method-panel"'):] if 'class="method-panel"' in body else body
+    data = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': r['name'], 'description': dek,
+            'inLanguage': 'de', 'url': BASE + 'rezepte/' + r['url'] + '/',
+            'author': {'@type': 'Person', 'name': r['credit']} if r['credit'] else {'@type': 'Organization', 'name': 'Grillbibel'},
+            'recipeCategory': r['animalLabel']}
+    if r['image']:
+        data['image'] = [BASE + r['image']]
+    data['recipeIngredient'] = [text(i) for i in section_items(panel, 'Zutaten', 'plain')]
+    steps = []
+    for i in section_items(panel, 'Zubereitung', 'steps'):
+        t = re.search(r'<p class="step-title">(.*?)</p>', i, re.S)
+        b = re.search(r'<div class="step-body">(.*)</div>', i, re.S)
+        steps.append({'@type': 'HowToStep', 'name': text(t.group(1)) if t else '', 'text': text(b.group(1)) if b else text(i)})
+    data['recipeInstructions'] = steps
+    meta = {text(a): text(b) for a, b in re.findall(r'<p class="meta-label">(.*?)</p>\s*<p class="meta-value">(.*?)</p>', panel, re.S)[:4]}
+    m = re.fullmatch(r'~?\s*([\d,]+) (Min|Std)', meta.get('Gesamtdauer', ''))
+    if m:
+        minutes = round(float(m.group(1).replace(',', '.')) * (60 if m.group(2) == 'Std' else 1))
+        data['totalTime'] = 'PT%dM' % minutes
+    if meta.get('Personen'):
+        data['recipeYield'] = meta['Personen'] + ' Personen'
+    elif meta.get('Ergibt'):
+        data['recipeYield'] = meta['Ergibt']
+    elif 'Person' in meta.get('Menge', ''):
+        data['recipeYield'] = '1 Person'
+    return data
+
+
+out = ROOT / 'rezepte'
+if out.exists():
+    shutil.rmtree(out)
+warnings = []
+for r in recipes:
+    body = page_html(r['page'])
+    dek_m = re.search(r'<p class="recipe-dek">(.*?)</p>', body, re.S)
+    dek = text(dek_m.group(1)) if dek_m else r['name']
+    data = structured(r, body, dek)
+    if not data['recipeIngredient'] or not data['recipeInstructions']:
+        warnings.append(r['name'])
+
+    topbar = ('<div class="topbar">\n    <a class="brand" href="../../"><span class="flame">🔥</span> Grillbibel</a>\n'
+              '    <div class="topbar-links"><a class="home-link" href="../../">← Alle Rezepte</a>'
+              '<a class="home-link" href="../../#page-produkte">Empfehlungen</a>'
+              '<button type="button" class="fav-toggle" aria-pressed="false">' + HEART + '<span class="fav-toggle-label">Merken</span></button></div>\n  </div>')
+    body = re.sub(r'<div class="topbar">.*?</div>', lambda m: topbar, body, count=1, flags=re.S)
+    body = re.sub(r'(<div class="page" id="[^"]+") hidden', r'\1', body, count=1)
+    body = body.replace('<img loading="lazy" class="hero-img"', '<img class="hero-img"', 1)
+    body = local(body)
+    if r['credit'] and dek_m:
+        c = attr(r['credit'])
+        if re.fullmatch(r'@[A-Za-z0-9._]+', r['credit']):
+            c = '<a href="https://www.instagram.com/%s/" target="_blank" rel="noopener">%s</a>' % (r['credit'][1:], c)
+        body = body.replace(dek_m.group(0), dek_m.group(0) + '\n  <p class="recipe-credit">Rezept von ' + c + '</p>', 1)
+
+    i = recipes.index(r)
+    order = recipes[i + 1:] + recipes[:i]
+    more = ([x for x in order if x['animal'] == r['animal']] + [x for x in order if x['animal'] != r['animal']])[:4]
+    cards = ''.join(
+        '<a class="recipe-card is-live" href="../%s/"><div class="recipe-thumb"><img loading="lazy" src="../../thumbs/%s.webp" alt="%s"></div>'
+        '<div class="recipe-body"><p class="recipe-title">%s</p><div class="recipe-meta"><span>%s</span></div></div></a>'
+        % (x['url'], pathlib.Path(x['image']).stem, attr(x['name']), html.escape(x['name']), html.escape(x['durationLabel'])) for x in more)
+    tail = ('<section class="more-recipes"><h2 class="h">Weitere Rezepte</h2><div class="recipe-grid">' + cards + '</div></section>\n'
+            '<footer><span>Grillbibel</span><div class="footer-links"><a href="../../#rezept-einreichen">Rezept einreichen</a>'
+            '<a href="../../#page-impressum">Impressum</a><a href="../../#page-datenschutz">Datenschutz</a></div></footer>\n')
+    footer = re.search(r'<div class="recipe-footer">.*?</div>\n?', body, re.S)
+    body = body[:footer.end()] + tail + body[footer.end():] if footer else body
+
+    title = r['name'] + ' — Rezept mit Zeiten und Temperaturen | Grillbibel'
+    url = BASE + 'rezepte/' + r['url'] + '/'
+    image = ('<meta property="og:image" content="%s">\n' % (BASE + r['image'])) if r['image'] else ''
+    ld = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    doc = f'''<!DOCTYPE html>
+<html lang="de">
+<head>
+<!-- Automatisch erzeugt von build.py. Änderungen bitte in index.html machen. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{attr(dek)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Grillbibel">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="{attr(r['name'])}">
+<meta property="og:description" content="{attr(dek)}">
+<meta property="og:url" content="{url}">
+{image}<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/style.css">
+<script type="application/ld+json">{ld}</script>
+{THEME}
+</head>
+<body>
+{local(WOOD)}
+{body}
+<script src="../../js/thema.js"></script>
+<script src="../../js/vendor/supabase.js"></script>
+<script src="../../js/bewertungen.js"></script>
+<script src="../../js/nachgegrillt.js"></script>
+<script src="../../js/rezept.js"></script>
+</body>
+</html>
+'''
+    target = out / r['url']
+    target.mkdir(parents=True)
+    (target / 'index.html').write_text(doc, encoding='utf-8')
+
+(ROOT / 'sitemap.xml').write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join('  <url><loc>%s</loc></url>\n' % u for u in [BASE] + [BASE + 'rezepte/' + r['url'] + '/' for r in recipes])
+    + '</urlset>\n', encoding='utf-8')
+print(len(recipes), 'Rezeptseiten erzeugt.', 'Ohne Zutaten oder Schritte: ' + ', '.join(warnings) if warnings else '')
