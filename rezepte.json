@@ -4735,7 +4735,7 @@
       "Gesamtdauer": "~1,5 Std",
       "Aktive Arbeit": "~30 Min",
       "Ergibt": "ca. 12 Stück",
-      "Menge": "Gas- / Kohlegrill"
+      "Grillart": "Gas- / Kohlegrill"
      },
      "zutaten_titel": "Zutaten — ergibt ca. 12 Stück",
      "zutaten": [
@@ -4800,7 +4800,7 @@
       "Gesamtdauer": "~1,5 Std",
       "Aktive Arbeit": "~25 Min",
       "Ergibt": "ca. 12 Stück",
-      "Menge": "Gas- / Kohlegrill"
+      "Grillart": "Gas- / Kohlegrill"
      },
      "zutaten_titel": "Zutaten — ergibt ca. 12 Stück",
      "zutaten": [
@@ -4863,7 +4863,7 @@
       "Gesamtdauer": "~30 Min",
       "Aktive Arbeit": "~10 Min",
       "Personen": "4",
-      "Menge": "Gas- / Kohlegrill"
+      "Grillart": "Gas- / Kohlegrill"
      },
      "zutaten_titel": "Zutaten — für 4 Personen",
      "zutaten": [
@@ -4918,7 +4918,7 @@
       "Gesamtdauer": "~1 Std",
       "Aktive Arbeit": "~20 Min",
       "Personen": "4",
-      "Menge": "Gas- / Kohlegrill"
+      "Grillart": "Gas- / Kohlegrill"
      },
      "zutaten_titel": "Zutaten — für 4 Personen",
      "zutaten": [
@@ -4976,7 +4976,7 @@
       "Gesamtdauer": "~35 Min",
       "Aktive Arbeit": "~10 Min",
       "Personen": "4",
-      "Menge": "Gas- / Kohlegrill"
+      "Grillart": "Gas- / Kohlegrill"
      },
      "zutaten_titel": "Zutaten — für 4 Personen",
      "zutaten": [
