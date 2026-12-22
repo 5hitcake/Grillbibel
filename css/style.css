@@ -223,6 +223,21 @@
   .product-card-placeholder{ opacity:.55; border-style:dashed; }
   .produkt-list{ display:flex; flex-direction:column; gap:14px; margin-top:16px; }
   .shop-section{ margin-top:30px; }
+  .thema-chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .thema-chips-rezept{ margin-top:34px; }
+  .thema-chip{ font-family:'IBM Plex Mono',monospace; font-size:13.5px; color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:10px 16px; text-decoration:none; }
+  .thema-chip:hover{ border-color:var(--accent); }
+  .thema-text{ max-width:760px; margin-top:44px; }
+  .thema-text h2.h{ margin-top:38px; border-bottom:2px solid var(--text); padding-bottom:8px; }
+  .thema-text p{ line-height:1.6; }
+  .thema-text p a{ color:var(--text); }
+  .thema-text h3{ font-size:17px; margin:20px 0 4px; } .thema-text h3 + p{ margin-top:0; }
+  .thema-tabelle{ overflow-x:auto; margin-top:16px; background:var(--surface); border:1px solid var(--line); border-radius:12px; }
+  .thema-tabelle table{ width:100%; border-collapse:collapse; font-size:15px; }
+  .thema-tabelle th,.thema-tabelle td{ text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .thema-tabelle tr:last-child td{ border-bottom:none; }
+  .thema-tabelle th{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .thema-tabelle a{ color:var(--text); } .thema-tabelle td span{ color:var(--muted); font-size:13px; }
   .pin-zeile{ margin:-14px 0 24px; }
   .pin-knopf{ display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:8px 14px; text-decoration:none; }
   .pin-knopf:hover{ border-color:var(--accent); }

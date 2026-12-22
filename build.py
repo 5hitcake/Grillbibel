@@ -11,6 +11,7 @@ Eine eigene Domain wird übernommen, sobald die Datei CNAME im Repo liegt.
 import datetime, hashlib, html, json, pathlib, re, shutil, sys, urllib.parse
 from PIL import Image, ImageOps
 from pins import pins
+import themen
 
 ROOT = pathlib.Path(__file__).parent
 HEUTE = datetime.date.today().isoformat()
@@ -208,6 +209,13 @@ def panel_data(part, method):
             'tipp': text(tip.group(1)) if tip else ''}
 
 
+themen.vorbereiten([{'url': r['url'], 'kategorie': r['animal'], 'methoden': methods_of(r['page'])} for r in recipes])
+ICONS = '''<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="robots" content="max-image-preview:large">
+'''
 out = ROOT / 'rezepte'
 export = []
 if out.exists():
@@ -274,6 +282,8 @@ for r in recipes:
     video = ('<section class="rezept-video"><h2 class="h">Kurzvideo</h2><video controls playsinline preload="none" '
              'poster="../../reels/%s.jpg" src="../../reels/%s.mp4" aria-label="Kurzvideo: %s"></video></section>\n'
              % (r['url'], r['url'], attr(r['name']))) if r['reel_datum'] else ''
+    mehr = ''.join('<a class="thema-chip" href="../../themen/%s/">%s</a>' % (t['url'], html.escape(t['h1'])) for t in themen.fuer_rezept(r['url']))
+    video += '<div class="thema-chips thema-chips-rezept">' + mehr + '</div>\n' if mehr else ''
     tail = (video + '<section class="more-recipes"><h2 class="h">Weitere Rezepte</h2><div class="recipe-grid">' + cards + '</div></section>\n'
             '<footer><span>Grillbibel</span><div class="footer-links"><a href="../../#rezept-einreichen">Rezept einreichen</a>'
             '<a href="../../#page-impressum">Impressum</a><a href="../../#page-datenschutz">Datenschutz</a></div></footer>\n')
@@ -292,12 +302,7 @@ for r in recipes:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{attr(dek)}">
-<link rel="icon" href="../../favicon.ico" sizes="48x48">
-<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../favicon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<meta name="robots" content="max-image-preview:large">
-<link rel="canonical" href="{url}">
+{ICONS}<link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Die Grillbibel">
 <meta property="og:locale" content="de_DE">
@@ -332,12 +337,14 @@ for r in recipes:
 links = ''.join('<a class="recipe-card is-live" href="rezepte/%s/"><div class="recipe-body"><p class="recipe-title">%s</p></div></a>'
                 % (r['url'], html.escape(r['name'])) for r in recipes)
 start = start.replace('id="recipeGrid"></div>', 'id="recipeGrid">' + links + '</div>', 1)
+start = start.replace('<!-- THEMEN -->', ''.join('<a class="thema-chip" href="themen/%s/">%s</a>' % (t['url'], html.escape(t['kurz'])) for t in themen.THEMEN if t['rezepte']), 1)
 start = re.sub(r'(id="resultCount">)[^<]*', r'\g<1>%d Rezepte' % len(recipes), start, count=1)
 dek_reel = {x['url']: x['beschreibung'] for x in export if x['reel_datum']}
 start = start.replace('</head>', '<script>window.grillbibelDek = ' + json.dumps(dek_reel, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n</head>', 1)
 start = start.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n<!-- Automatisch erzeugt von build.py. Änderungen bitte in quelle.html machen. -->\n', 1)
 (ROOT / 'index.html').write_text(start, encoding='utf-8')
 
+themen_urls = themen.seiten(export, BASE, CSS, ICONS, THEME, local(WOOD))
 stand = pins(recipes, {x['url']: x['beschreibung'] for x in export},
              {u: a['pin'] for u, a in ALT.items() if a.get('pin')}, BASE)
 for x in export:
@@ -346,6 +353,6 @@ for x in export:
 (ROOT / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /quelle.html\n\nSitemap: ' + BASE + 'sitemap.xml\n', encoding='utf-8')
 (ROOT / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + ''.join('  <url><loc>%s</loc></url>\n' % u for u in [BASE] + [BASE + 'rezepte/' + r['url'] + '/' for r in recipes])
+    + ''.join('  <url><loc>%s</loc></url>\n' % u for u in [BASE] + themen_urls + [BASE + 'rezepte/' + r['url'] + '/' for r in recipes])
     + '</urlset>\n', encoding='utf-8')
 print(len(recipes), 'Rezeptseiten erzeugt.', 'Ohne Zutaten oder Schritte: ' + ', '.join(warnings) if warnings else '')

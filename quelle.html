@@ -23,7 +23,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/style.css?v=33f4d496">
+<link rel="stylesheet" href="css/style.css?v=49a091ce">
 <script>(function(){try{var t=localStorage.getItem('grillbibel-theme'); if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){} function h(){var a=screen.width,b=screen.height;document.documentElement.style.setProperty('--schirm',(innerWidth>innerHeight?Math.min(a,b):Math.max(a,b))+'px');} h(); addEventListener('orientationchange',function(){setTimeout(h,300);});})();</script>
 
 </head>
@@ -229,6 +229,13 @@
       </div>
       <p class="submit-form-status" id="submitStatus" role="status" hidden></p>
     </form>
+  </section>
+
+  <section id="themen">
+    <div class="section-head">
+      <h2 class="h">Themen</h2>
+    </div>
+    <div class="thema-chips"><!-- THEMEN --></div>
   </section>
 
   <section id="rezepte">
@@ -5855,13 +5862,13 @@
     { name:"Lammkarree", url:"lammkarree", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas","kohle"], duration:"kurz", durationLabel:"~20–30 Min", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-lammkarree", image:"lammkarree.jpg" },
     { name:"Lammkeule", url:"lammkeule", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas","kohle"], duration:"lang", durationLabel:"~2,5–5 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-lammkeule", image:"lammkeule.jpg" },
     { name:"Bratwurst-Klassiker", url:"bratwurst-klassiker", animal:"sonstiges", animalLabel:"Sonstiges", methods:["gas"], duration:"kurz", durationLabel:"~15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-bratwurst", image:"bratwurst.jpg" },
-    { name:"Mac and Cheese", url:"mac-and-cheese", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-macandcheese", image:"macandcheese.jpg" },
-    { name:"Gegrillte Salatherzen", url:"gegrillte-salatherzen", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-salatherzen", image:"salatherzen.jpg" },
-    { name:"Rosmarinkartoffeln", url:"rosmarinkartoffeln", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-rosmarinkartoffeln", image:"rosmarinkartoffeln.jpg" },
-    { name:"Gegrillter Mais", url:"gegrillter-mais", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-mais", image:"mais.jpg" },
-    { name:"Gefüllte Backkartoffeln", url:"gefuellte-backkartoffeln", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~40 Min", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-backkartoffeln", image:"backkartoffeln.jpg" },
-    { name:"Ofenfeta", url:"ofenfeta", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~20 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-ofenfeta", image:"ofenfeta.jpg" },
-    { name:"Grillgemüse aus dem Lochwok", url:"grillgemuese-aus-dem-lochwok", animal:"beilagen", animalLabel:"Beilagen", methods:["dutch"], duration:"kurz", durationLabel:"~50 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-grillgemuese", image:"grillgemuese.jpg" },
+    { name:"Mac and Cheese", url:"mac-and-cheese", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-macandcheese", image:"macandcheese.jpg" },
+    { name:"Gegrillte Salatherzen", url:"gegrillte-salatherzen", animal:"beilagen", animalLabel:"Beilagen", methods:["gas","kohle"], duration:"kurz", durationLabel:"~15 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-salatherzen", image:"salatherzen.jpg" },
+    { name:"Rosmarinkartoffeln", url:"rosmarinkartoffeln", animal:"beilagen", animalLabel:"Beilagen", methods:["gas","kohle"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-rosmarinkartoffeln", image:"rosmarinkartoffeln.jpg" },
+    { name:"Gegrillter Mais", url:"gegrillter-mais", animal:"beilagen", animalLabel:"Beilagen", methods:["gas","kohle"], duration:"kurz", durationLabel:"~30 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-mais", image:"mais.jpg" },
+    { name:"Gefüllte Backkartoffeln", url:"gefuellte-backkartoffeln", animal:"beilagen", animalLabel:"Beilagen", methods:["gas","kohle"], duration:"kurz", durationLabel:"~40 Min", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-backkartoffeln", image:"backkartoffeln.jpg" },
+    { name:"Ofenfeta", url:"ofenfeta", animal:"beilagen", animalLabel:"Beilagen", methods:["gas","kohle"], duration:"kurz", durationLabel:"~20 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-ofenfeta", image:"ofenfeta.jpg" },
+    { name:"Grillgemüse aus dem Lochwok", url:"grillgemuese-aus-dem-lochwok", animal:"beilagen", animalLabel:"Beilagen", methods:["gas","kohle"], duration:"kurz", durationLabel:"~50 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-grillgemuese", image:"grillgemuese.jpg" },
     { name:"Knoblauchbutter-Baguette", url:"knoblauchbutter-baguette", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~1,25 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-knoblauchbaguette", image:"knoblauchbaguette.jpg" },
     { name:"Tornado-Kartoffeln", url:"tornado-kartoffeln", reel:"reels/tornado-kartoffeln.mp4", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~1,25 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-tornadokartoffeln", image:"tornadokartoffeln.jpg" },
     { name:"Karamellisierte Möhren", url:"karamellisierte-moehren", animal:"beilagen", animalLabel:"Beilagen", methods:["gas"], duration:"kurz", durationLabel:"~35 Min", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-moehren", image:"moehren.jpg" },

@@ -35,7 +35,8 @@
   }
 
   var rezept = location.pathname.match(/\/rezepte\/([a-z0-9-]+)\//);
-  zaehle('seite', rezept ? rezept[1] : (location.hash === '#page-produkte' ? 'empfehlungen' : 'start'));
+  var thema = location.pathname.match(/\/themen\/([a-z0-9-]+)\//);
+  zaehle('seite', rezept ? rezept[1] : thema ? 'thema-' + thema[1] : (location.hash === '#page-produkte' ? 'empfehlungen' : 'start'));
   var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
   if(!nav || nav.type === 'navigate') zaehle('besuch', herkunft());
 

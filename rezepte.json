@@ -2680,7 +2680,7 @@
    "credit": "",
    "beschreibung": "Vom Grill statt aus dem Ofen — in der Gusspfanne cremig gerührt und goldbraun überbacken. Perfekt, um den Kühlschrank nach Käseresten zu durchsuchen.",
    "methoden": [
-    "dutch"
+    "gas"
    ],
    "anzeige": null,
    "datum": "2026-10-05",
@@ -2749,7 +2749,8 @@
    "credit": "",
    "beschreibung": "Kurz angegrillt für ein nussiges Röstaroma, dazu ein cremiges Balsamico-Honig-Dressing, das nicht ausflockt.",
    "methoden": [
-    "dutch"
+    "gas",
+    "kohle"
    ],
    "anzeige": null,
    "datum": "2026-10-05",
@@ -2812,7 +2813,8 @@
    "credit": "",
    "beschreibung": "Denkbar einfach: kleine Kartoffeln in der Gusspfanne goldbraun gebraten, mit frischem Rosmarin erst zum Schluss.",
    "methoden": [
-    "dutch"
+    "gas",
+    "kohle"
    ],
    "anzeige": null,
    "datum": "2026-10-05",
@@ -2869,7 +2871,8 @@
    "credit": "",
    "beschreibung": "In Butter geschwenkt, mit Knoblauch, frischen Kräutern und einem Schuss Ahornsirup zum Schluss — deutlich attraktiver als der Klassiker vom Kolben.",
    "methoden": [
-    "dutch"
+    "gas",
+    "kohle"
    ],
    "anzeige": null,
    "datum": "2026-10-05",
@@ -2928,7 +2931,8 @@
    "credit": "",
    "beschreibung": "Die klassische Ofenkartoffel neu gedacht: Quark-Gemüse-Füllung statt Sour-Cream-Klecks, mit Parmesan überbacken.",
    "methoden": [
-    "dutch"
+    "gas",
+    "kohle"
    ],
    "anzeige": null,
    "datum": "2026-10-05",
@@ -3001,7 +3005,8 @@
    "credit": "",
    "beschreibung": "Feta wird auf dem Grill butterweich, umgeben von Tomaten, Kräutern und Knoblauchöl — ein Selbstläufer als Vorspeise.",
    "methoden": [
-    "dutch"
+    "gas",
+    "kohle"
    ],
    "anzeige": null,
    "datum": "2026-10-05",
@@ -3060,7 +3065,8 @@
    "credit": "",
    "beschreibung": "Ölfrei mariniert statt in Öl gegart — dadurch kein Qualmen und kein Anbrennen im Lochwok, dafür würziges Röstaroma auf allen Seiten.",
    "methoden": [
-    "dutch"
+    "gas",
+    "kohle"
    ],
    "anzeige": null,
    "datum": "2026-10-05",

@@ -27,6 +27,10 @@ Die Startseite wechselt täglich zwischen allen Rezepten mit Reel. Neue Instagra
 
 In Supabase in der Tabelle `grillbibel_cook_photos` beim Foto `approved` auf `true` setzen.
 
+## Übersichtsseiten
+
+`themen.py` erzeugt `themen/<name>/`, z. B. „Beilagen zum Grillen“. Rezepte erscheinen dort automatisch nach Kategorie und Grillart, die Texte stehen in `themen.py`.
+
 ## Pinterest
 
 `pins.py` erzeugt beim Bauen je Rezept ein Hochkantbild (`pins/`) und je Pinnwand einen Feed (`pinterest-fleisch.xml`, `-fisch`, `-beilagen`, `-sossen`), der jeden Tag um ein Rezept wächst. Pinterest macht daraus automatisch Pins (Unternehmenskonto, bestätigte Website, „Auto-publish“).
