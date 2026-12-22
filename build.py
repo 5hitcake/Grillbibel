@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Erzeugt aus index.html die einzelnen Rezeptseiten, Vorschaubilder, sitemap.xml und rezepte.json.
+"""Erzeugt aus quelle.html die Startseite (index.html), die einzelnen Rezeptseiten, Vorschaubilder, sitemap.xml und rezepte.json.
 
 rezepte.json ist die Datenquelle für die Instagram-Automatik (Repo IGautomation).
 
-index.html bleibt die einzige Quelle: Rezepte werden nur dort bearbeitet.
+quelle.html ist die einzige Quelle: Alles wird nur dort bearbeitet. index.html ist dieselbe Seite ohne die
+Rezepttexte, damit Google sie nicht doppelt sieht und die Startseite schnell lädt.
 Läuft bei jedem Push automatisch (.github/workflows/seiten-bauen.yml), lokal mit: python3 build.py
 Eine eigene Domain wird übernommen, sobald die Datei CNAME im Repo liegt.
 """
@@ -19,12 +20,12 @@ BASE = 'https://5hitcake.github.io/Grillbibel/'
 if (ROOT / 'CNAME').exists():
     BASE = 'https://' + (ROOT / 'CNAME').read_text().strip() + '/'
 
-src = (ROOT / 'index.html').read_text(encoding='utf-8')
+src = (ROOT / 'quelle.html').read_text(encoding='utf-8')
 # Kennung am Stylesheet, damit Browser nach einer Änderung sofort die neue Fassung laden
 CSS = 'css/style.css?v=' + hashlib.sha1((ROOT / 'css/style.css').read_bytes()).hexdigest()[:8]
 neu = re.sub(r'css/style\.css(\?v=\w+)?', CSS, src, count=1)
 if neu != src:
-    (ROOT / 'index.html').write_text(neu, encoding='utf-8')
+    (ROOT / 'quelle.html').write_text(neu, encoding='utf-8')
     src = neu
 
 
@@ -54,7 +55,7 @@ new = re.sub(r'(<meta property="og:url" content=")[^"]*', r'\g<1>' + BASE, new)
 new = re.sub(r'(<meta property="og:image" content=")[^"]*', r'\g<1>' + BASE + 'og-vorschau.jpg', new)
 new = re.sub(r'(\{ name:"[^"]+", url:"([^"]+)",)(?: reel:"[^"]*",)?', add_reel, new)
 if new != src:
-    (ROOT / 'index.html').write_text(new, encoding='utf-8')
+    (ROOT / 'quelle.html').write_text(new, encoding='utf-8')
     src = new
 
 block = src[src.index('var recipes = ['):]
@@ -66,7 +67,7 @@ for obj in re.findall(r'\{[^{}]*\bpage:\s*"page-[^{}]*\}', block):
     if r['status'] == 'live':
         recipes.append(r)
 if not recipes:
-    sys.exit('Keine Rezepte in index.html gefunden')
+    sys.exit('Keine Rezepte in quelle.html gefunden')
 urls = [r['url'] for r in recipes]
 if len(set(urls)) != len(urls):
     sys.exit('Doppelte url: ' + ', '.join(sorted({u for u in urls if urls.count(u) > 1})))
@@ -286,7 +287,7 @@ for r in recipes:
     doc = f'''<!DOCTYPE html>
 <html lang="de">
 <head>
-<!-- Automatisch erzeugt von build.py. Änderungen bitte in index.html machen. -->
+<!-- Automatisch erzeugt von build.py. Änderungen bitte in quelle.html machen. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
@@ -324,12 +325,24 @@ for r in recipes:
     target.mkdir(parents=True)
     (target / 'index.html').write_text(doc, encoding='utf-8')
 
+# Startseite ohne Rezepttexte; dafür echte Links auf alle Rezepte, die das Skript später durch die Karten ersetzt
+start = src
+for r in recipes:
+    start = re.sub(r'(?:<!-- =+ -->\s*<!-- [^\n]* PAGE -->\s*<!-- =+ -->\s*)?' + re.escape(page_html(r['page'])) + r'\s*', '', start, count=1)
+links = ''.join('<a class="recipe-card is-live" href="rezepte/%s/"><div class="recipe-body"><p class="recipe-title">%s</p></div></a>'
+                % (r['url'], html.escape(r['name'])) for r in recipes)
+start = start.replace('id="recipeGrid"></div>', 'id="recipeGrid">' + links + '</div>', 1)
+dek_reel = {x['url']: x['beschreibung'] for x in export if x['reel_datum']}
+start = start.replace('</head>', '<script>window.grillbibelDek = ' + json.dumps(dek_reel, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n</head>', 1)
+start = start.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n<!-- Automatisch erzeugt von build.py. Änderungen bitte in quelle.html machen. -->\n', 1)
+(ROOT / 'index.html').write_text(start, encoding='utf-8')
+
 stand = pins(recipes, {x['url']: x['beschreibung'] for x in export},
              {u: a['pin'] for u, a in ALT.items() if a.get('pin')}, BASE)
 for x in export:
     x['pin'] = stand.get(x['url'], '')
 (ROOT / 'rezepte.json').write_text(json.dumps({'basis': BASE, 'rezepte': export}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-(ROOT / 'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: ' + BASE + 'sitemap.xml\n', encoding='utf-8')
+(ROOT / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /quelle.html\n\nSitemap: ' + BASE + 'sitemap.xml\n', encoding='utf-8')
 (ROOT / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join('  <url><loc>%s</loc></url>\n' % u for u in [BASE] + [BASE + 'rezepte/' + r['url'] + '/' for r in recipes])

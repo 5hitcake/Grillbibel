@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /quelle.html
 
 Sitemap: https://diegrillbibel.de/sitemap.xml

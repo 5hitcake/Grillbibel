@@ -6,14 +6,14 @@ Live: https://diegrillbibel.de/
 
 ## Aufbau
 
-- `index.html`: Startseite und **einzige Quelle aller Rezepte**. Nur hier bearbeiten.
-- `rezepte/`, `thumbs/`, `sitemap.xml`: automatisch erzeugt, nicht von Hand ändern.
+- `quelle.html`: Startseite und **einzige Quelle aller Rezepte**. Nur hier bearbeiten.
+- `index.html`, `rezepte/`, `thumbs/`, `vorschau/`, `pins/`, `sitemap.xml`: automatisch erzeugt, nicht von Hand ändern.
 - `build.py`: erzeugt diese Dateien. Läuft nach jedem Push von selbst (GitHub Actions), lokal mit `python3 build.py` (braucht Pillow).
 - `css/`, `js/`, `fonts/`: Stil, Skripte und Schriften, alles vom eigenen Server.
 
 ## Neues Rezept
 
-1. Rezeptblock `<div class="page" id="page-…">` in `index.html` anlegen und das Bild ins Hauptverzeichnis legen.
+1. Rezeptblock `<div class="page" id="page-…">` in `quelle.html` anlegen und das Bild ins Hauptverzeichnis legen.
 2. Eintrag in der Liste `recipes` ergänzen. `url` ist der Name in der Adresse, z. B. `url:"pulled-pork"`. Danach nicht mehr ändern, sonst brechen geteilte Links.
 3. Eingesandtes Rezept: `credit:"@name"` ergänzen, dann erscheint „Rezept von @name“.
 

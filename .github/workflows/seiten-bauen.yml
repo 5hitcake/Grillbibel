@@ -4,7 +4,7 @@ name: Rezeptseiten bauen
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'css/**', '*.jpg', 'CNAME', 'build.py', 'pins.py', 'reels/**']
+    paths: ['quelle.html', 'css/**', '*.jpg', 'CNAME', 'build.py', 'pins.py', 'reels/**']
   schedule:
     - cron: '20 22 * * *'
   workflow_dispatch:
@@ -24,7 +24,7 @@ jobs:
           basis="https://raw.githubusercontent.com/5hitcake/IGautomation/grillbibel-media/web"
           url="$(curl -fsSL "$basis/aktuell.txt" | tr -d '[:space:]')" || true
           case "$url" in ''|*[!a-z0-9-]*) echo "Kein neues Reel"; exit 0;; esac
-          grep -q "url:\"$url\"" index.html || { echo "Unbekanntes Rezept"; exit 0; }
+          grep -q "url:\"$url\"" quelle.html || { echo "Unbekanntes Rezept"; exit 0; }
           [ -e "reels/$url.mp4" ] && { echo "Schon da: $url"; exit 0; }
           tmp="$(mktemp -d)"
           curl -fsSL "$basis/$url.mp4" -o "$tmp/r.mp4" && curl -fsSL "$basis/$url.jpg" -o "$tmp/r.jpg" || { echo "Nicht ladbar"; exit 0; }
@@ -34,7 +34,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A rezepte vorschau thumbs reels pins pinterest-*.xml robots.txt sitemap.xml rezepte.json index.html
+          git add -A rezepte vorschau thumbs reels pins pinterest-*.xml robots.txt sitemap.xml rezepte.json quelle.html index.html
           if git diff --cached --quiet; then echo "Nichts geändert"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
