@@ -129,6 +129,16 @@ def structured(r, body, dek):
     return data
 
 
+WERBUNG = re.compile(r'<div class="tip-box">((?:(?!</div>).)*?product-card-badge(?:(?!</div>).)*)</div>', re.S)
+
+
+def anzeige(body):
+    """Erster Partner-Hinweis im Rezept, für den gekennzeichneten Hinweis im Instagram-Beitrag."""
+    m = WERBUNG.search(body)
+    t = re.match(r'(.*?)<a [^>]*>(.*?)</a>', m.group(1), re.S) if m else None
+    return {'einleitung': re.sub(r'^\W+|\W+$', '', text(t.group(1))), 'produkt': text(t.group(2))} if t else None
+
+
 def methods_of(page):
     obj = next(o for o in re.findall(r'\{[^{}]*\}', block) if 'page:"%s"' % page in o)
     m = re.search(r'methods:\s*\[([^\]]*)\]', obj)
@@ -177,19 +187,21 @@ for r in recipes:
     body = page_html(r['page'])
     dek_m = re.search(r'<p class="recipe-dek">(.*?)</p>', body, re.S)
     dek = text(dek_m.group(1)) if dek_m else r['name']
-    data = structured(r, body, dek)
+    ohne_werbung = WERBUNG.sub('', body)
+    data = structured(r, ohne_werbung, dek)
     if not data['recipeIngredient'] or not data['recipeInstructions']:
         warnings.append(r['name'])
 
     if 'class="method-panel"' in body:
-        parts = re.split(r'(?=<div class="method-panel")', body)[1:]
+        parts = re.split(r'(?=<div class="method-panel")', ohne_werbung)[1:]
         variants = [panel_data(p, re.search(r'data-method="([^"]+)"', p).group(1)) for p in parts]
     else:
-        variants = [panel_data(body, '')]
+        variants = [panel_data(ohne_werbung, '')]
     export.append({'url': r['url'], 'name': r['name'], 'kategorie': r['animal'],
                    'kategorie_name': r['animalLabel'], 'dauer': r['durationLabel'], 'bild': r['image'],
                    'credit': r['credit'], 'beschreibung': dek,
                    'methoden': methods_of(r['page']),
+                   'anzeige': anzeige(body),
                    'varianten': variants})
 
     topbar = ('<div class="topbar">\n    <a class="brand" href="../../"><span class="flame">🔥</span> Grillbibel</a>\n'

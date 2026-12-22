@@ -15,6 +15,10 @@
     "kohle",
     "dutch"
    ],
+   "anzeige": {
+    "einleitung": "Fertig statt selbst gemischt",
+    "produkt": "Ankerkraut Smoking Zeus"
+   },
    "varianten": [
     {
      "methode": "gas",
@@ -204,6 +208,10 @@
     "kohle",
     "dutch"
    ],
+   "anzeige": {
+    "einleitung": "Fertig statt selbst gemischt",
+    "produkt": "Ankerkraut Brisket by Dragon BBQ"
+   },
    "varianten": [
     {
      "methode": "gas",
@@ -234,7 +242,7 @@
       },
       {
        "titel": "Würzen",
-       "text": "Rub sehr großzügig auf allen Seiten auftragen — bei einem so dicken Stück Fleisch darf es ruhig viel sein. 🧂 Fertig statt selbst gemischt: Ankerkraut Brisket by Dragon BBQ — ein Rub speziell für Rinderbrust. Anzeige"
+       "text": "Rub sehr großzügig auf allen Seiten auftragen — bei einem so dicken Stück Fleisch darf es ruhig viel sein."
       },
       {
        "titel": "Räucherboxen vorbereiten",
@@ -292,7 +300,7 @@
       },
       {
        "titel": "Würzen",
-       "text": "SPG-Rub großzügig auf allen Seiten auftragen, kurz anziehen lassen. Bei einem gut zugeputzten Stück ist kaum Parieren nötig — sonst wie beim Gasgrill überschüssiges Fett großzügig wegschneiden. 🧂 Fertig statt selbst gemischt: Ankerkraut Brisket by Dragon BBQ — ein Rub speziell für Rinderbrust. Anzeige"
+       "text": "SPG-Rub großzügig auf allen Seiten auftragen, kurz anziehen lassen. Bei einem gut zugeputzten Stück ist kaum Parieren nötig — sonst wie beim Gasgrill überschüssiges Fett großzügig wegschneiden."
       },
       {
        "titel": "Temperatur einregeln",
@@ -347,7 +355,7 @@
       },
       {
        "titel": "Würzen",
-       "text": "Rub großzügig auf allen Seiten auftragen, sodass möglichst viel davon haften bleibt. 🧂 Fertig statt selbst gemischt: Ankerkraut Brisket by Dragon BBQ — ein Rub speziell für Rinderbrust. Anzeige"
+       "text": "Rub großzügig auf allen Seiten auftragen, sodass möglichst viel davon haften bleibt."
       },
       {
        "titel": "Räuchern optional — 2,5 Std",
@@ -387,6 +395,10 @@
     "gas",
     "kohle"
    ],
+   "anzeige": {
+    "einleitung": "Für mehr Würze",
+    "produkt": "Ankerkraut Steak Finisher"
+   },
    "varianten": [
     {
      "methode": "gas",
@@ -417,7 +429,7 @@
       },
       {
        "titel": "Würzen — 15–20 Min vorher",
-       "text": "Beidseitig großzügig mit Meersalzflocken bestreuen und einwirken lassen. Vorher oder nachher salzen ist letztlich Geschmackssache — vorher sorgt aber für eine intensivere Kruste. 🧂 Für mehr Würze: Ankerkraut Steak Finisher — Würzsalz zum Abschließen, als Alternative oder Ergänzung zum puren Meersalz. Anzeige"
+       "text": "Beidseitig großzügig mit Meersalzflocken bestreuen und einwirken lassen. Vorher oder nachher salzen ist letztlich Geschmackssache — vorher sorgt aber für eine intensivere Kruste."
       },
       {
        "titel": "Grill vorheizen",
@@ -474,7 +486,7 @@
       },
       {
        "titel": "Würzen",
-       "text": "Grobes Meersalz beidseitig aufgeben. 🧂 Für mehr Würze: Ankerkraut Steak Finisher — Würzsalz zum Abschließen, als Alternative oder Ergänzung zum puren Meersalz. Anzeige"
+       "text": "Grobes Meersalz beidseitig aufgeben."
       },
       {
        "titel": "Rost vorbereiten",
@@ -514,6 +526,10 @@
     "gas",
     "kohle"
    ],
+   "anzeige": {
+    "einleitung": "Fertig statt selbst gemischt",
+    "produkt": "Ankerkraut Burger Spice"
+   },
    "varianten": [
     {
      "methode": "",
@@ -542,7 +558,7 @@
       },
       {
        "titel": "Würzen vor dem Wolfen",
-       "text": "Salz und Pfeffer direkt auf die Fleischstücke geben, bevor gewolft wird — verteilt sich beim Wolfen automatisch gleichmäßig, ohne dass später stark durchgeknetet werden muss (das würde die Bindung zu fest und zäh machen). 🧂 Fertig statt selbst gemischt: Ankerkraut Burger Spice — Gewürzsalz zum Untermischen ins Hack, statt Salz und Pfeffer einzeln. Anzeige"
+       "text": "Salz und Pfeffer direkt auf die Fleischstücke geben, bevor gewolft wird — verteilt sich beim Wolfen automatisch gleichmäßig, ohne dass später stark durchgeknetet werden muss (das würde die Bindung zu fest und zäh machen)."
       },
       {
        "titel": "Wolfen",
@@ -583,6 +599,10 @@
     "kohle",
     "dutch"
    ],
+   "anzeige": {
+    "einleitung": "Fertig statt selbst gemischt",
+    "produkt": "Ankerkraut Tennessee Teardown"
+   },
    "varianten": [
     {
      "methode": "gas",
@@ -768,6 +788,7 @@
     "gas",
     "kohle"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "gas",
@@ -884,6 +905,10 @@
    "methoden": [
     "dutch"
    ],
+   "anzeige": {
+    "einleitung": "Fertig statt selbst gemischt",
+    "produkt": "Ankerkraut Tennessee Teardown"
+   },
    "varianten": [
     {
      "methode": "",
@@ -966,6 +991,7 @@
     "kohle",
     "gas"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -1063,6 +1089,10 @@
     "gas",
     "kohle"
    ],
+   "anzeige": {
+    "einleitung": "Fertig statt selbst gemischt",
+    "produkt": "Ankerkraut Brathähnchen-Gewürz"
+   },
    "varianten": [
     {
      "methode": "gas",
@@ -1193,6 +1223,10 @@
     "gas",
     "kohle"
    ],
+   "anzeige": {
+    "einleitung": "Fertig statt selbst gemischt",
+    "produkt": "Ankerkraut Brathähnchen-Gewürz"
+   },
    "varianten": [
     {
      "methode": "spiess",
@@ -1406,6 +1440,10 @@
     "gas",
     "dutch"
    ],
+   "anzeige": {
+    "einleitung": "Fertig statt selbst gemischt",
+    "produkt": "Ankerkraut Brathähnchen-Gewürz"
+   },
    "varianten": [
     {
      "methode": "",
@@ -1484,6 +1522,7 @@
     "kohle",
     "dutch"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "gas",
@@ -1696,6 +1735,10 @@
     "gas",
     "kohle"
    ],
+   "anzeige": {
+    "einleitung": "Für mehr Würze statt pur Salz und Pfeffer",
+    "produkt": "Ankerkraut Fisch & Scampi"
+   },
    "varianten": [
     {
      "methode": "method53",
@@ -1904,6 +1947,10 @@
    "methoden": [
     "kohle"
    ],
+   "anzeige": {
+    "einleitung": "Für mehr Würze",
+    "produkt": "Ankerkraut Fisch & Scampi"
+   },
    "varianten": [
     {
      "methode": "",
@@ -1933,7 +1980,7 @@
       },
       {
        "titel": "Marinade ansetzen",
-       "text": "Limettenschale und -saft, geriebenen Knoblauch, fein gehackte Chili, Rosmarinnadeln und Petersilie vermengen. Mit Salz und Olivenöl abschmecken, gut durchmengen. 🧂 Für mehr Würze: Ankerkraut Fisch & Scampi — Würzmischung für Fisch und Garnelen, statt oder zusätzlich zum puren Salz. Anzeige"
+       "text": "Limettenschale und -saft, geriebenen Knoblauch, fein gehackte Chili, Rosmarinnadeln und Petersilie vermengen. Mit Salz und Olivenöl abschmecken, gut durchmengen."
       },
       {
        "titel": "Marinieren",
@@ -1976,6 +2023,10 @@
    "methoden": [
     "gas"
    ],
+   "anzeige": {
+    "einleitung": "Für mehr Würze",
+    "produkt": "Ankerkraut Fisch & Scampi"
+   },
    "varianten": [
     {
      "methode": "",
@@ -2013,7 +2064,7 @@
       },
       {
        "titel": "Zutaten vermengen",
-       "text": "Garnelen, Zwiebelwürfel, Tomatenviertel, zerdrückten Knoblauch und Chiliflocken in einer Schüssel vermengen, großzügig salzen. Ca. 2 Min gut durchmischen, damit sich Salz und Knoblauch gleichmäßig verteilen. 🧂 Für mehr Würze: Ankerkraut Fisch & Scampi — Würzmischung für Fisch und Garnelen. Anzeige"
+       "text": "Garnelen, Zwiebelwürfel, Tomatenviertel, zerdrückten Knoblauch und Chiliflocken in einer Schüssel vermengen, großzügig salzen. Ca. 2 Min gut durchmischen, damit sich Salz und Knoblauch gleichmäßig verteilen."
       },
       {
        "titel": "Pfännchen befüllen",
@@ -2053,6 +2104,7 @@
     "gas",
     "kohle"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "gas",
@@ -2192,6 +2244,7 @@
     "gas",
     "kohle"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "gas",
@@ -2331,6 +2384,7 @@
     "gas",
     "kohle"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "gas",
@@ -2489,6 +2543,7 @@
    "methoden": [
     "gas"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -2551,6 +2606,7 @@
    "methoden": [
     "dutch"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -2615,6 +2671,7 @@
    "methoden": [
     "dutch"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -2673,6 +2730,7 @@
    "methoden": [
     "dutch"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -2725,6 +2783,7 @@
    "methoden": [
     "dutch"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -2779,6 +2838,7 @@
    "methoden": [
     "dutch"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -2847,6 +2907,7 @@
    "methoden": [
     "dutch"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -2901,6 +2962,7 @@
    "methoden": [
     "dutch"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -2962,6 +3024,7 @@
    "methoden": [
     "gas"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -3024,6 +3087,7 @@
    "methoden": [
     "gas"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -3087,6 +3151,7 @@
    "methoden": [
     "gas"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -3148,6 +3213,7 @@
    "methoden": [
     "gas"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -3210,6 +3276,7 @@
    "methoden": [
     "gas"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -3282,6 +3349,7 @@
    "methoden": [
     "gas"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -3342,6 +3410,7 @@
    "methoden": [
     "dutch"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -3418,6 +3487,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -3481,6 +3551,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -3556,6 +3627,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -3629,6 +3701,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -3700,6 +3773,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -3758,6 +3832,10 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": {
+    "einleitung": "Fertig statt selbst gekocht",
+    "produkt": "Ankerkraut Smoky Bang"
+   },
    "varianten": [
     {
      "methode": "",
@@ -3825,6 +3903,10 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": {
+    "einleitung": "Fertig statt selbst angerührt",
+    "produkt": "Ankerkraut Honey Blaze Sauce"
+   },
    "varianten": [
     {
      "methode": "",
@@ -3876,6 +3958,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -3925,6 +4008,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -3975,6 +4059,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -4033,6 +4118,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -4087,6 +4173,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -4144,6 +4231,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -4214,6 +4302,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -4289,6 +4378,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -4361,6 +4451,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -4428,6 +4519,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -4504,6 +4596,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -4572,6 +4665,7 @@
    "methoden": [
     "ohne"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -4632,6 +4726,7 @@
     "gas",
     "kohle"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -4696,6 +4791,7 @@
     "gas",
     "kohle"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -4758,6 +4854,7 @@
     "gas",
     "kohle"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -4812,6 +4909,7 @@
     "gas",
     "kohle"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -4869,6 +4967,7 @@
     "gas",
     "kohle"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -4920,6 +5019,7 @@
    "methoden": [
     "gas"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -4982,6 +5082,7 @@
    "methoden": [
     "kohle"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -5042,6 +5143,7 @@
    "methoden": [
     "kohle"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -5107,6 +5209,7 @@
    "methoden": [
     "gas"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -5167,6 +5270,7 @@
    "methoden": [
     "gas"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
@@ -5223,6 +5327,7 @@
    "methoden": [
     "gas"
    ],
+   "anzeige": null,
    "varianten": [
     {
      "methode": "",
