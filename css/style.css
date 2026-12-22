@@ -35,7 +35,8 @@
     font-family:'Source Serif 4', Georgia, 'Times New Roman', serif;
     -webkit-font-smoothing:antialiased;
   }
-  .bg-wood{ position:fixed; inset:0; z-index:-1; overflow:hidden; }
+  /* Feste Höhe (größter Bildschirm), sonst springt das Holz, wenn die Adressleiste am Handy ein- und ausfährt */
+  .bg-wood{ position:fixed; top:0; left:0; width:100%; height:100vh; height:100lvh; z-index:-1; overflow:hidden; pointer-events:none; transform:translateZ(0); backface-visibility:hidden; }
   .bg-wood-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
   .bg-wood-dark{ display:none; }
   .bg-wood-tint{ position:absolute; inset:0; background:rgba(255,248,236,.4); }
