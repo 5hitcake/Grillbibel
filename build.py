@@ -332,6 +332,7 @@ for r in recipes:
 links = ''.join('<a class="recipe-card is-live" href="rezepte/%s/"><div class="recipe-body"><p class="recipe-title">%s</p></div></a>'
                 % (r['url'], html.escape(r['name'])) for r in recipes)
 start = start.replace('id="recipeGrid"></div>', 'id="recipeGrid">' + links + '</div>', 1)
+start = re.sub(r'(id="resultCount">)[^<]*', r'\g<1>%d Rezepte' % len(recipes), start, count=1)
 dek_reel = {x['url']: x['beschreibung'] for x in export if x['reel_datum']}
 start = start.replace('</head>', '<script>window.grillbibelDek = ' + json.dumps(dek_reel, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n</head>', 1)
 start = start.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n<!-- Automatisch erzeugt von build.py. Änderungen bitte in quelle.html machen. -->\n', 1)
