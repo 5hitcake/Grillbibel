@@ -19,7 +19,9 @@ Live: https://5hitcake.github.io/Grillbibel/
 
 ## Rezept des Tages
 
-Video als `reels/<name>.mp4` ablegen, dazu ein Standbild mit gleichem Namen als `.jpg`, und beim Rezept `reel:"reels/<name>.mp4"` ergänzen. Die Startseite wechselt täglich zwischen allen Rezepten mit Reel.
+Die Startseite wechselt täglich zwischen allen Rezepten mit Reel. Neue Instagram-Reels holt der Ablauf „Rezeptseiten bauen“ jede Nacht von selbst (Repo IGautomation). Eigenes Video: als `reels/<name>.mp4` ablegen, dazu ein Standbild mit gleichem Namen als `.jpg`; der Eintrag beim Rezept entsteht beim Bauen.
+
+`rezepte.json` wird ebenfalls beim Bauen erzeugt und ist die Datenquelle für die Instagram-Automatik.
 
 ## Nachgegrillt-Fotos freigeben
 

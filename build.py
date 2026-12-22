@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Erzeugt aus index.html die einzelnen Rezeptseiten, Vorschaubilder und die sitemap.xml.
+"""Erzeugt aus index.html die einzelnen Rezeptseiten, Vorschaubilder, sitemap.xml und rezepte.json.
+
+rezepte.json ist die Datenquelle für die Instagram-Automatik (Repo IGautomation).
 
 index.html bleibt die einzige Quelle: Rezepte werden nur dort bearbeitet.
 Läuft bei jedem Push automatisch (.github/workflows/seiten-bauen.yml), lokal mit: python3 build.py
@@ -29,10 +31,18 @@ def field(obj, key):
     return m.group(1) if m else ''
 
 
+# Liegt zu einem Rezept ein Reel unter reels/<url>.mp4, wird es für das Rezept des Tages eingetragen
+def add_reel(m):
+    if ' reel:"' in m.group(0) or not (ROOT / 'reels' / (m.group(2) + '.mp4')).exists():
+        return m.group(0)
+    return m.group(1) + ' reel:"reels/' + m.group(2) + '.mp4",'
+
+
 # Startseite: Adresse in den Metadaten aktuell halten
 new = re.sub(r'(<link rel="canonical" href=")[^"]*', r'\g<1>' + BASE, src)
 new = re.sub(r'(<meta property="og:url" content=")[^"]*', r'\g<1>' + BASE, new)
 new = re.sub(r'(<meta property="og:image" content=")[^"]*', r'\g<1>' + BASE + 'og-vorschau.jpg', new)
+new = re.sub(r'(\{ name:"[^"]+", url:"([^"]+)",)(?: reel:"[^"]*",)?', add_reel, new)
 if new != src:
     (ROOT / 'index.html').write_text(new, encoding='utf-8')
     src = new
@@ -119,7 +129,32 @@ def structured(r, body, dek):
     return data
 
 
+def methods_of(page):
+    obj = next(o for o in re.findall(r'\{[^{}]*\}', block) if 'page:"%s"' % page in o)
+    m = re.search(r'methods:\s*\[([^\]]*)\]', obj)
+    return re.findall(r'"(\w+)"', m.group(1)) if m else []
+
+
+def panel_data(part, method):
+    img = re.search(r'class="hero-img"[^>]*src="([^"]+)"|src="([^"]+)"[^>]*class="hero-img"', part)
+    tip = re.search(r'<div class="tip-box"><strong>Gut zu wissen:</strong>(.*?)</div>', part, re.S)
+    steps = []
+    for i in section_items(part, 'Zubereitung', 'steps'):
+        t = re.search(r'<p class="step-title">(.*?)</p>', i, re.S)
+        b = re.search(r'<div class="step-body">(.*)</div>', i, re.S)
+        steps.append({'titel': text(t.group(1)) if t else '', 'text': text(b.group(1)) if b else text(i)})
+    head = re.search(r'<h2 class="h">(Zutaten.*?)</h2>', part, re.S)
+    return {'methode': method,
+            'bild': (img.group(1) or img.group(2)) if img else '',
+            'werte': {text(a): text(b) for a, b in re.findall(r'<p class="meta-label">(.*?)</p>\s*<p class="meta-value">(.*?)</p>', part, re.S)[:4]},
+            'zutaten_titel': text(head.group(1)) if head else 'Zutaten',
+            'zutaten': [text(i) for i in section_items(part, 'Zutaten', 'plain')],
+            'schritte': steps,
+            'tipp': text(tip.group(1)) if tip else ''}
+
+
 out = ROOT / 'rezepte'
+export = []
 if out.exists():
     shutil.rmtree(out)
 warnings = []
@@ -130,6 +165,18 @@ for r in recipes:
     data = structured(r, body, dek)
     if not data['recipeIngredient'] or not data['recipeInstructions']:
         warnings.append(r['name'])
+
+    if 'class="method-panel"' in body:
+        parts = re.split(r'(?=<div class="method-panel")', body)[1:]
+        variants = [panel_data(p, re.search(r'data-method="([^"]+)"', p).group(1)) for p in parts]
+    else:
+        variants = [panel_data(body, '')]
+    nr = re.search(r'Rezept (\d+)', text(re.search(r'<p class="recipe-eyebrow">(.*?)</p>', body, re.S).group(1)))
+    export.append({'url': r['url'], 'nr': nr.group(1) if nr else '', 'name': r['name'], 'kategorie': r['animal'],
+                   'kategorie_name': r['animalLabel'], 'dauer': r['durationLabel'], 'bild': r['image'],
+                   'credit': r['credit'], 'beschreibung': dek,
+                   'methoden': methods_of(r['page']),
+                   'varianten': variants})
 
     topbar = ('<div class="topbar">\n    <a class="brand" href="../../"><span class="flame">🔥</span> Grillbibel</a>\n'
               '    <div class="topbar-links"><a class="home-link" href="../../">← Alle Rezepte</a>'
@@ -197,6 +244,7 @@ for r in recipes:
     target.mkdir(parents=True)
     (target / 'index.html').write_text(doc, encoding='utf-8')
 
+(ROOT / 'rezepte.json').write_text(json.dumps({'basis': BASE, 'rezepte': export}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 (ROOT / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join('  <url><loc>%s</loc></url>\n' % u for u in [BASE] + [BASE + 'rezepte/' + r['url'] + '/' for r in recipes])
