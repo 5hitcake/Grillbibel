@@ -7,7 +7,7 @@ index.html bleibt die einzige Quelle: Rezepte werden nur dort bearbeitet.
 Läuft bei jedem Push automatisch (.github/workflows/seiten-bauen.yml), lokal mit: python3 build.py
 Eine eigene Domain wird übernommen, sobald die Datei CNAME im Repo liegt.
 """
-import html, json, pathlib, re, shutil, sys
+import hashlib, html, json, pathlib, re, shutil, sys
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).parent
@@ -16,6 +16,12 @@ if (ROOT / 'CNAME').exists():
     BASE = 'https://' + (ROOT / 'CNAME').read_text().strip() + '/'
 
 src = (ROOT / 'index.html').read_text(encoding='utf-8')
+# Kennung am Stylesheet, damit Browser nach einer Änderung sofort die neue Fassung laden
+CSS = 'css/style.css?v=' + hashlib.sha1((ROOT / 'css/style.css').read_bytes()).hexdigest()[:8]
+neu = re.sub(r'css/style\.css(\?v=\w+)?', CSS, src, count=1)
+if neu != src:
+    (ROOT / 'index.html').write_text(neu, encoding='utf-8')
+    src = neu
 
 
 def text(fragment):
@@ -251,7 +257,7 @@ for r in recipes:
 <meta property="og:description" content="{attr(dek)}">
 <meta property="og:url" content="{url}">
 {image}<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../{CSS}">
 <script type="application/ld+json">{ld}</script>
 {THEME}
 </head>

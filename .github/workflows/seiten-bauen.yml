@@ -4,7 +4,7 @@ name: Rezeptseiten bauen
 on:
   push:
     branches: [main]
-    paths: ['index.html', '*.jpg', 'CNAME', 'build.py', 'reels/**']
+    paths: ['index.html', 'css/**', '*.jpg', 'CNAME', 'build.py', 'reels/**']
   schedule:
     - cron: '20 22 * * *'
   workflow_dispatch:
