@@ -8,7 +8,7 @@ Läuft bei jedem Push automatisch (.github/workflows/seiten-bauen.yml), lokal mi
 Eine eigene Domain wird übernommen, sobald die Datei CNAME im Repo liegt.
 """
 import datetime, hashlib, html, json, pathlib, re, shutil, sys, urllib.parse
-from PIL import Image
+from PIL import Image, ImageOps
 from pins import pins
 
 ROOT = pathlib.Path(__file__).parent
@@ -110,6 +110,21 @@ def section_items(body, heading, css):
     return re.findall(r'<li>(.*?)</li>', m.group(1), re.S) if m else []
 
 
+FORMATE = {'1x1': (1100, 1100), '4x3': (1200, 900), '16x9': (1280, 720)}
+
+
+def google_bilder(name):
+    """Rezeptbild in den drei Formaten, die Google für die Suche empfiehlt (vorschau/). Vorhandene bleiben."""
+    aus = []
+    for f, groesse in FORMATE.items():
+        ziel = ROOT / 'vorschau' / (pathlib.Path(name).stem + '-' + f + '.webp')
+        if not ziel.exists():
+            ziel.parent.mkdir(exist_ok=True)
+            ImageOps.fit(Image.open(ROOT / name).convert('RGB'), groesse, Image.LANCZOS).save(ziel, 'WEBP', quality=78, method=5)
+        aus.append(BASE + 'vorschau/' + ziel.name)
+    return aus
+
+
 def structured(r, body, dek):
     panel = body[body.index('class="method-panel"'):] if 'class="method-panel"' in body else body
     data = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': r['name'], 'description': dek,
@@ -121,7 +136,7 @@ def structured(r, body, dek):
                          'thumbnailUrl': [BASE + 'reels/' + r['url'] + '.jpg'], 'contentUrl': BASE + 'reels/' + r['url'] + '.mp4',
                          'uploadDate': r['reel_datum'] + 'T12:00:00+00:00'}
     if r['image']:
-        data['image'] = [BASE + r['image']]
+        data['image'] = google_bilder(r['image'])
     data['recipeIngredient'] = [text(i) for i in section_items(panel, 'Zutaten', 'plain')]
     steps = []
     for i in section_items(panel, 'Zubereitung', 'steps'):
@@ -200,6 +215,10 @@ warnings = []
 for r in recipes:
     alt = ALT.get(r['url'], {})
     r['datum'] = alt.get('datum') or HEUTE
+    r['bild_stand'] = hashlib.sha1((ROOT / r['image']).read_bytes()).hexdigest()[:10] if r['image'] else ''
+    if alt.get('bild_stand', r['bild_stand']) != r['bild_stand']:  # neues Foto: abgeleitete Bilder neu erzeugen
+        for alt_bild in [ROOT / 'pins' / (r['url'] + '.jpg'), *(ROOT / 'vorschau').glob(pathlib.Path(r['image']).stem + '-*x*.webp')]:
+            alt_bild.unlink(missing_ok=True)
     r['reel_datum'] = (alt.get('reel_datum') or HEUTE) if (ROOT / 'reels' / (r['url'] + '.mp4')).exists() else ''
     body = page_html(r['page'])
     dek_m = re.search(r'<p class="recipe-dek">(.*?)</p>', body, re.S)
@@ -219,7 +238,7 @@ for r in recipes:
                    'credit': r['credit'], 'beschreibung': dek,
                    'methoden': methods_of(r['page']),
                    'anzeige': anzeige(body),
-                   'datum': r['datum'], 'reel_datum': r['reel_datum'],
+                   'datum': r['datum'], 'bild_stand': r['bild_stand'], 'reel_datum': r['reel_datum'],
                    'varianten': variants})
 
     topbar = ('<div class="topbar">\n    <a class="brand" href="../../"><span class="flame">🔥</span> Grillbibel</a>\n'
@@ -272,9 +291,14 @@ for r in recipes:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{attr(dek)}">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Grillbibel">
+<meta property="og:site_name" content="Die Grillbibel">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="{attr(r['name'])}">
 <meta property="og:description" content="{attr(dek)}">

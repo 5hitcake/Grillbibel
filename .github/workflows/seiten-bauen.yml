@@ -34,7 +34,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A rezepte thumbs reels pins pinterest-*.xml robots.txt sitemap.xml rezepte.json index.html
+          git add -A rezepte vorschau thumbs reels pins pinterest-*.xml robots.txt sitemap.xml rezepte.json index.html
           if git diff --cached --quiet; then echo "Nichts geändert"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
