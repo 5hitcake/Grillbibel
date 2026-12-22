@@ -7,8 +7,8 @@
 
   :root{
     --bg:#e9dcc7; --surface:#fff8ec; --surface-2:#f1e4c9;
-    --text:#2b1d10; --muted:#7a6650;
-    --accent:#c1440e; --accent-ink:#ffffff;
+    --text:#2b1d10; --muted:#4e3a25;
+    --accent:#c1440e; --accent-ink:#ffffff; --accent-text:#8f2c05; --star:#80592a;
     --accent-2:#4c7a5e; --accent-2-ink:#ffffff;
     --line:#d3bd94; --shadow: 0 10px 28px rgba(43,29,16,.16);
   }
@@ -16,7 +16,7 @@
     :root:not([data-theme="light"]){
       --bg:#1c140d; --surface:#241a10; --surface-2:#20160b;
       --text:#f1e4d0; --muted:#b39a7d;
-      --accent:#ff6b35; --accent-ink:#1a0f06;
+      --accent:#ff6b35; --accent-ink:#1a0f06; --accent-text:#ff6b35; --star:#b59a6e;
       --accent-2:#7cbf9c; --accent-2-ink:#0e1c15;
       --line:#3d2c1c; --shadow: 0 10px 28px rgba(0,0,0,.45);
     }
@@ -24,7 +24,7 @@
   :root[data-theme="dark"]{
     --bg:#1c140d; --surface:#241a10; --surface-2:#20160b;
     --text:#f1e4d0; --muted:#b39a7d;
-    --accent:#ff6b35; --accent-ink:#1a0f06;
+    --accent:#ff6b35; --accent-ink:#1a0f06; --accent-text:#ff6b35; --star:#b59a6e;
     --accent-2:#7cbf9c; --accent-2-ink:#0e1c15;
     --line:#3d2c1c; --shadow: 0 10px 28px rgba(0,0,0,.45);
   }
@@ -38,7 +38,7 @@
   .bg-wood{ position:fixed; inset:0; z-index:-1; overflow:hidden; }
   .bg-wood-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
   .bg-wood-dark{ display:none; }
-  .bg-wood-tint{ position:absolute; inset:0; background:rgba(255,252,246,.55); }
+  .bg-wood-tint{ position:absolute; inset:0; background:rgba(255,248,236,.4); }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]) .bg-wood-light{ display:none; }
     :root:not([data-theme="light"]) .bg-wood-dark{ display:block; }
@@ -158,7 +158,7 @@
   .legal-page h2{ margin-top:28px; }
 
   /* ============ RECIPE PAGES ============ */
-  .recipe-eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; margin:20px 0 6px; }
+  .recipe-eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-text); font-weight:600; margin:20px 0 6px; }
   .recipe-title-h1{ font-family:'Bebas Neue', 'Arial Narrow', sans-serif; font-size:clamp(42px, 10vw, 68px); line-height:.95; letter-spacing:.01em; margin:0 0 14px; text-wrap:balance; }
   .recipe-dek{ font-size:17px; color:var(--muted); max-width:56ch; margin:12px 0 30px; }
 
@@ -207,9 +207,9 @@
   .card-rating .rating-count{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; }
   .rating-widget{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:4px 0 24px; }
   .rating-stars{ display:inline-flex; flex-direction:row-reverse; gap:1px; }
-  .rating-star{ background:none; border:none; cursor:pointer; padding:2px; font-size:24px; line-height:1; color:#b59a6e; font-family:inherit; }
+  .rating-star{ background:none; border:none; cursor:pointer; padding:2px; font-size:24px; line-height:1; color:var(--star); font-family:inherit; }
   .rating-star.is-filled{ color:var(--accent); }
-  .rating-stars:hover .rating-star{ color:#b59a6e; }
+  .rating-stars:hover .rating-star{ color:var(--star); }
   .rating-stars .rating-star:hover, .rating-stars .rating-star:hover ~ .rating-star{ color:var(--accent); }
   .rating-summary{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--muted); }
   .product-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
@@ -275,7 +275,7 @@
   .submit-form-check{ display:flex; align-items:flex-start; gap:9px; font-size:14px; cursor:pointer; }
   .submit-form-check input{ width:18px; height:18px; margin:2px 0 0; flex:none; accent-color:var(--accent); }
   .recipe-credit{ font-size:14.5px; color:var(--muted); margin:0 0 18px; }
-  .recipe-credit a{ color:var(--accent); }
+  .recipe-credit a{ color:var(--accent-text); }
   .cook-section{ margin-top:40px; }
   .cook-section > p{ margin:0 0 14px; font-size:14.5px; color:var(--muted); }
   .cook-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 16px; }
