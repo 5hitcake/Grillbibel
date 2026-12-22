@@ -27,6 +27,10 @@ Die Startseite wechselt täglich zwischen allen Rezepten mit Reel. Neue Instagra
 
 In Supabase in der Tabelle `grillbibel_cook_photos` beim Foto `approved` auf `true` setzen.
 
+## Pinterest
+
+`pins.py` erzeugt beim Bauen je Rezept ein Hochkantbild (`pins/`) und den Feed `pinterest.xml`, der jeden Tag um zwei Rezepte wächst. Pinterest macht daraus automatisch Pins (Unternehmenskonto, bestätigte Website, „Auto-publish“).
+
 ## Besucherzähler
 
 `js/zaehler.js` erhöht Tagessummen in der Supabase-Tabelle `grillbibel_aufrufe` (keine personenbezogenen Daten). Die Übersicht kommt täglich per Telegram (Repo IGautomation, `grillbibel_einsendungen.py`). Eigene Besuche auslassen: im jeweiligen Browser einmal `https://diegrillbibel.de/?nichtzaehlen` öffnen.

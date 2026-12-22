@@ -4,7 +4,7 @@ name: Rezeptseiten bauen
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'css/**', '*.jpg', 'CNAME', 'build.py', 'reels/**']
+    paths: ['index.html', 'css/**', '*.jpg', 'CNAME', 'build.py', 'pins.py', 'reels/**']
   schedule:
     - cron: '20 22 * * *'
   workflow_dispatch:
@@ -34,7 +34,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A rezepte thumbs reels sitemap.xml rezepte.json index.html
+          git add -A rezepte thumbs reels pins pinterest.xml sitemap.xml rezepte.json index.html
           if git diff --cached --quiet; then echo "Nichts geändert"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

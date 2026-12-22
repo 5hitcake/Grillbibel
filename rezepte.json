@@ -19,6 +19,8 @@
     "einleitung": "Fertig statt selbst gemischt",
     "produkt": "Ankerkraut Smoking Zeus"
    },
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "gas",
@@ -192,7 +194,8 @@
      ],
      "tipp": "Funktioniert gleich gut mit Gas- oder Kohlegrill. Offenes Räuchern ist im Dutch Oven nicht möglich — Raucharoma kommt hier über den Rub. Dafür die kürzeste Garzeit und die gleichmäßigste Hitze."
     }
-   ]
+   ],
+   "pin": "2026-12-22"
   },
   {
    "url": "beef-brisket",
@@ -212,6 +215,8 @@
     "einleitung": "Fertig statt selbst gemischt",
     "produkt": "Ankerkraut Brisket by Dragon BBQ"
    },
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "gas",
@@ -380,7 +385,8 @@
      ],
      "tipp": "Diese Methode verkürzt die klassische Brisket-Garzeit von 18–24 Std auf rund 5–6 Std. Dafür wird das Ergebnis eher saftig-schmorig als klassisch brisket-typisch mit fester Kruste — ganz ohne Räucherphase geht es auch nur im Dutch Oven, dann eher Richtung Schmorbraten."
     }
-   ]
+   ],
+   "pin": "2026-12-22"
   },
   {
    "url": "steak",
@@ -399,6 +405,8 @@
     "einleitung": "Für mehr Würze",
     "produkt": "Ankerkraut Steak Finisher"
    },
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "gas",
@@ -511,7 +519,8 @@
      ],
      "tipp": ""
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "burger-patties",
@@ -530,6 +539,8 @@
     "einleitung": "Fertig statt selbst gemischt",
     "produkt": "Ankerkraut Burger Spice"
    },
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -583,7 +594,8 @@
      ],
      "tipp": "Anders als ein Steak aus einem Stück sollte Hackfleisch aus Lebensmittelsicherheitsgründen komplett durchgegart werden, mindestens 70 °C Kerntemperatur, da beim Wolfen eventuelle Oberflächenbakterien im ganzen Fleisch verteilt werden. Niedrigere Garstufen (Tabelle unten) nur mit sehr frischem Fleisch vom Metzger deines Vertrauens, nie mit abgepacktem Hack vom Discounter."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "spare-ribs",
@@ -603,6 +615,8 @@
     "einleitung": "Fertig statt selbst gemischt",
     "produkt": "Ankerkraut Tennessee Teardown"
    },
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "gas",
@@ -773,7 +787,8 @@
      ],
      "tipp": "Die Fleischqualität macht hier den größten Unterschied — Rippchen vom Duroc-Schwein sind deutlich fleischiger und saftiger als vom gewöhnlichen Hausschwein, auch wenn die Zubereitung identisch ist. Beides funktioniert, Duroc lohnt sich aber, wenn verfügbar."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "nackensteaks",
@@ -789,6 +804,8 @@
     "kohle"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "gas",
@@ -891,7 +908,8 @@
      ],
      "tipp": "Hier wird \"Flat Grilling\" gemacht — direkt über der Glut, mit bewusst in Kauf genommenen kleinen Stichflammen vom tropfenden Öl. Muss nicht schön aussehen, muss gut schmecken."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "schichtfleisch",
@@ -909,6 +927,8 @@
     "einleitung": "Fertig statt selbst gemischt",
     "produkt": "Ankerkraut Tennessee Teardown"
    },
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -976,7 +996,8 @@
      ],
      "tipp": "Bacon direkt auf den Topfboden verbrennt durch den Kontakt mit der Ober- und Unterhitze des Dutch Oven zu stark. Deshalb kommen unten Kartoffelscheiben als Puffer hin — Bacon nur an die Seiten und obenauf. Funktioniert genauso auf Gas- wie auf Kohlegrill, nur die indirekte Zone wird unterschiedlich aufgebaut."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "schaschlik",
@@ -992,6 +1013,8 @@
     "gas"
    ],
    "anzeige": null,
+   "datum": "2026-12-22",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -1074,7 +1097,8 @@
      ],
      "tipp": "Fleisch und Zwiebeln im Verhältnis zwei zu eins sind die Basis der Marinade. Säure macht das Fleisch zart, zu viel davon oder zu langes Marinieren macht es matschig."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "chicken-wings",
@@ -1093,6 +1117,8 @@
     "einleitung": "Fertig statt selbst gemischt",
     "produkt": "Ankerkraut Brathähnchen-Gewürz"
    },
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "gas",
@@ -1208,7 +1234,8 @@
      ],
      "tipp": "Beim Öffnen des Deckels vorsichtig sein — unter dem geschlossenen Deckel kann sich unverbranntes Gas sammeln, das beim schlagartigen Öffnen als Stichflamme hochschlägt. Deckel deshalb immer erst einen Spalt öffnen, kurz warten, dann ganz aufklappen."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "ganzes-haehnchen",
@@ -1227,6 +1254,8 @@
     "einleitung": "Fertig statt selbst gemischt",
     "produkt": "Ankerkraut Brathähnchen-Gewürz"
    },
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "spiess",
@@ -1425,7 +1454,8 @@
      ],
      "tipp": "Auch bekannt als \"Roadkill Chicken\" — flach ausgebreitet auf dem Rost bekommt die Haut die ganze Zeit direkte Oberhitze vom Deckel ab und wird am knusprigsten von allen drei Varianten. Dafür trocknet das Fleisch tendenziell etwas eher aus."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "pulled-chicken",
@@ -1444,6 +1474,8 @@
     "einleitung": "Fertig statt selbst gemischt",
     "produkt": "Ankerkraut Brathähnchen-Gewürz"
    },
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -1506,7 +1538,8 @@
      ],
      "tipp": "Bewusst ohne Haut — die bringt hier nichts fürs Ergebnis und kann separat gegrillt werden. Lohnt sich nicht in kleinen Mengen: mindestens 2–2,5 kg ausgelöste Keulen einplanen, der Rest lässt sich super portionieren und einfrieren, z. B. fürs Sandwich oder auf Pommes."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "putenbrust",
@@ -1523,6 +1556,8 @@
     "dutch"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "gas",
@@ -1720,7 +1755,8 @@
      ],
      "tipp": "Ein komplett anderes Gericht als die beiden anderen Varianten — ein deftiger Eintopf mit Fleisch und Gemüse aus einem Topf, mit Haut und Knochen geschmort statt kurz gegrillt. Putenfleisch ist mager und bekömmlich, das macht diesen Schmortopf zu einem angenehm leichten Gericht für kühlere Tage."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "lachs-vom-grill",
@@ -1739,6 +1775,8 @@
     "einleitung": "Für mehr Würze statt pur Salz und Pfeffer",
     "produkt": "Ankerkraut Fisch & Scampi"
    },
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "method53",
@@ -1933,7 +1971,8 @@
      ],
      "tipp": ""
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "garnelen-spiesse",
@@ -1951,6 +1990,8 @@
     "einleitung": "Für mehr Würze",
     "produkt": "Ankerkraut Fisch & Scampi"
    },
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -2009,7 +2050,8 @@
      ],
      "tipp": "Garnelen mit Schale und Kopf grillen statt geschält — die Schale schützt vor dem Austrocknen und gibt beim Grillen zusätzlichen Geschmack ab. Geschält und gepult wird erst am Teller. Auf Spieße gesteckt bleiben sie auf dem Kohlerost beisammen und fallen nicht durch die Stäbe — lassen sich außerdem alle gleichzeitig wenden. Garnelen werden beim Garen von grau-durchscheinend zu rosa-rot — ein zuverlässiges optisches Signal dafür, dass sie fast fertig sind."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "garnelen-pfaennchen",
@@ -2027,6 +2069,8 @@
     "einleitung": "Für mehr Würze",
     "produkt": "Ankerkraut Fisch & Scampi"
    },
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -2089,7 +2133,8 @@
      ],
      "tipp": "Anders als bei den Garnelen-Spießen kommen hier geschälte, bereits entdarmte Garnelen zum Einsatz — alle Zutaten werden roh vermengt und garen erst gemeinsam in der Pfanne auf dem Grill. Nicht zu knapp unter den Pfannenrand befüllen, sonst kann Öl überschwappen und Stichflammen verursachen."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "lammlachs",
@@ -2105,6 +2150,8 @@
     "kohle"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "gas",
@@ -2229,7 +2276,8 @@
      ],
      "tipp": "Komplett anderer Ansatz als auf dem Gasgrill — hier wird der Lammlachs diagonal in Scheiben geschnitten und blitzschnell auf einer heißen Plancha gegrillt, ganz ohne Thermometer. Perfekt als schnelles Fingerfood oder Party-Appetizer. Frische Kräuter kommen bewusst erst nach dem Grillen dazu, damit sie nicht verbrennen."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "lammkarree",
@@ -2245,6 +2293,8 @@
     "kohle"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "gas",
@@ -2369,7 +2419,8 @@
      ],
      "tipp": "Ein eigenständiges Rezept mit anderer Würzrichtung als die Gas-Variante — Zitrusfrische statt reiner Kräuter-Marinade, dazu eine Honig-Glasur zum Schluss. Salz und Pfeffer kommen hier bewusst erst nach dem Ruhen, direkt vorm Servieren."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "lammkeule",
@@ -2385,6 +2436,8 @@
     "kohle"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "gas",
@@ -2529,7 +2582,8 @@
      ],
      "tipp": "Der Fettdeckel auf der Lammkeule ist meist recht dünn, aber vorhanden — genau wie die leichte Silberhaut darunter. Beides vorsichtig einritzen, bis die Klinge das Fleisch erreicht, dann kann die Würze durchziehen. Beim Buttermop nicht zu oft und nicht zu kräftig pinseln, sonst spült es die Würzkruste ab und die Garraumtemperatur fällt bei jedem Öffnen des Deckels."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "bratwurst-klassiker",
@@ -2544,6 +2598,8 @@
     "gas"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -2592,7 +2648,8 @@
      ],
      "tipp": ""
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "mac-and-cheese",
@@ -2607,6 +2664,8 @@
     "dutch"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -2657,7 +2716,8 @@
      ],
      "tipp": "Der Käseanteil ist Resteverwertung im besten Sinne — Bergkäse, Parmesan, Mozzarella oder was sonst im Kühlschrank liegt, funktioniert alles. Nur zu viel Muskatnuss sollte man vermeiden: einmal übertrieben, bekommt man den Geschmack nicht mehr raus."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "gegrillte-salatherzen",
@@ -2672,6 +2732,8 @@
     "dutch"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -2716,7 +2778,8 @@
      ],
      "tipp": "Den Strunk beim Halbieren dranlassen — sonst fallen die Blätter beim Grillen einzeln auseinander. Für das Dressing zuerst alle Zutaten außer Öl verrühren und erst danach das Öl tröpfchenweise einrühren, wie bei einer Mayonnaise — der Senf wirkt dabei als Emulgator, damit sich das Öl nicht wieder von der Flüssigkeit trennt."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "rosmarinkartoffeln",
@@ -2731,6 +2794,8 @@
     "dutch"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -2769,7 +2834,8 @@
      ],
      "tipp": "Rosmarin erst gegen Ende dazugeben — zu früh in die heiße Pfanne gegeben, verbrennt er und wird bitter. Vorgekochte Kartoffeln gehen am schnellsten, es funktioniert aber genauso mit rohen, halbierten Kartoffeln — dauert dann nur etwas länger."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "gegrillter-mais",
@@ -2784,6 +2850,8 @@
     "dutch"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -2824,7 +2892,8 @@
      ],
      "tipp": "Knoblauch und Kräuter erst gegen Ende dazugeben — beides würde bei der langen Bratzeit sonst verbrennen und bitter werden. Erst die Röstaromen entwickeln lassen, dann würzen."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "gefuellte-backkartoffeln",
@@ -2839,6 +2908,8 @@
     "dutch"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -2893,7 +2964,8 @@
      ],
      "tipp": "Kartoffeln unbedingt längs halbieren, nicht quer — quer halbiert liegen sie beim Füllen instabil und kippen leicht um. Die fertige Füllung nur unterheben statt stampfen, sonst geht die Struktur von Paprika und Mais verloren. Es entsteht mehr Füllung als ausgehöhlt wurde — ruhig großzügig als Nocke obenauf auftürmen statt plattdrücken."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "ofenfeta",
@@ -2908,6 +2980,8 @@
     "dutch"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -2948,7 +3022,8 @@
      ],
      "tipp": "Selbstgemachtes Knoblauchöl lohnt sich für dieses Rezept und viele andere: geschälte Knoblauchzehen in ein Glas geben, mit Olivenöl auffüllen, verschließen und sofort in den Kühlschrank stellen. Wichtig: nie bei Zimmertemperatur lagern und innerhalb weniger Tage aufbrauchen, weil sich in Knoblauchöl Botulismus-Bakterien vermehren können. Am besten nur kleine Mengen frisch ansetzen."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "grillgemuese-aus-dem-lochwok",
@@ -2963,6 +3038,8 @@
     "dutch"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -3010,7 +3087,8 @@
      ],
      "tipp": "Im Lochwok auf keinen Fall Öl verwenden — es tropft durch die Löcher auf die Glut bzw. Brenner, verbrennt und qualmt stark. Eine Marinade auf Wasserbasis (Essig, Sojasauce, Honig) verhindert das komplett und gibt trotzdem Geschmack."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "knoblauchbutter-baguette",
@@ -3025,6 +3103,8 @@
     "gas"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -3073,7 +3153,8 @@
      ],
      "tipp": "Eine ganze geröstete Knoblauchknolle statt roher Zehen — durch das langsame Rösten in der Folie wird der Knoblauch weich, süßlich und verliert die scharfe Schärfe komplett. Er lässt sich danach einfach aus der Schale drücken."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "tornado-kartoffeln",
@@ -3088,6 +3169,8 @@
     "gas"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "2026-12-21",
    "varianten": [
     {
      "methode": "",
@@ -3137,7 +3220,8 @@
      ],
      "tipp": "Beim Einschneiden immer bis zum Holzspieß durchschneiden, sonst lässt sich die Kartoffel später nicht auseinanderziehen. Wie gerade eingeschnitten wird, spielt keine große Rolle — auch mehrfaches Neuansetzen mit dem Messer macht nichts, es wird nur knuspriger. 3–5 mm dicke Streifen sind ideal: dicker braucht deutlich länger, dünner reißt leichter."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "karamellisierte-moehren",
@@ -3152,6 +3236,8 @@
     "gas"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -3199,7 +3285,8 @@
      ],
      "tipp": "Butter auf dem Seitenkocher immer auf niedrigster Stufe schmelzen — bei zu starker Hitze verbrennt sie, bevor der Honig und der Knoblauch überhaupt dazukommen. Butter vorher klein schneiden, damit sie schneller schmilzt."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "feta-pfaennchen",
@@ -3214,6 +3301,8 @@
     "gas"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -3262,7 +3351,8 @@
      ],
      "tipp": "Mengenangaben sind bei diesem Rezept bewusst offen — Feta, Zwiebeln und Tomaten in etwa gleicher Menge nehmen, je nachdem wie viel als Vorspeise oder Beilage gewünscht ist."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "gegrilltes-brot-mit-burrata",
@@ -3277,6 +3367,8 @@
     "gas"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -3335,7 +3427,8 @@
      ],
      "tipp": "Burrata hat außen eine leichte Haut und ist innen cremig — mit einem scharfen Messer anschneiden, dann läuft die Füllung beim Verteilen auf dem Brot von selbst aus. Für ein normal großes Brot reicht ungefähr ein halber Burrata, bei kleineren Broten entsprechend weniger."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "zucchini-feta-spiesse",
@@ -3350,6 +3443,8 @@
     "gas"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -3396,7 +3491,8 @@
      ],
      "tipp": "Zucchinistreifen zwischen Küchenpapier legen, bevor sie eingerollt werden — sie verlieren dadurch Flüssigkeit (10 Min reichen) und saugen sich später nicht wieder mit Öl voll. Öl deshalb auch erst kurz vorm Anbraten dazugeben, nicht vorher."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "maisbrot",
@@ -3411,6 +3507,8 @@
     "dutch"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -3473,7 +3571,8 @@
      ],
      "tipp": "Der Dutch-Oven-Deckel wird hier umgedreht als Backform benutzt — großzügig einfetten, bis zum Rand. Der Guss speichert enorm viel Hitze: nach dem Herausnehmen ein paar Minuten stehen lassen, bevor angeschnitten wird, sonst verbrennt man sich leicht. Passt besonders gut zu scharfen Gerichten wie Chili — die Süße mildert die Schärfe angenehm ab."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "mango-chili-mayo",
@@ -3488,6 +3587,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -3537,7 +3638,8 @@
      ],
      "tipp": "Bei der Chili entscheidet die Menge über die Schärfe — wer es mild mag, lässt sie ganz weg, wer es schärfer will, nimmt zwei oder drei. In sauberen, ausgekochten Flaschen hält sich die Soße gekühlt einige Tage."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "kentucky-bourbon-bacon-bbq-sauce",
@@ -3552,6 +3654,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -3613,7 +3717,8 @@
      ],
      "tipp": "Der Bacon wird zuerst separat angebraten und herausgenommen, damit er sein Fett an die Sauce abgibt, aber erst ganz am Ende wieder untergerührt wird — so bleibt er als Textur spürbar, statt in der langen Kochzeit völlig zu zerfallen."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "bunter-kaesesalat",
@@ -3628,6 +3733,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -3687,7 +3794,8 @@
      ],
      "tipp": "Die Gurke unbedingt entkernen, bevor sie gewürfelt wird — sonst wird der Salat schnell wässrig. Bei der Käseauswahl seid ihr frei: Hauptsache mindestens zwei bis drei unterschiedlich kräftige, gut schneidbare Sorten."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "bbq-gurkensalat",
@@ -3702,6 +3810,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -3759,7 +3869,8 @@
      ],
      "tipp": "Der Trick ist Osmose: Salz und Zucker entziehen den Gurken vor dem Würzen Flüssigkeit, damit der Salat später nicht wässrig wird und der Gurkengeschmack intensiver hervorkommt. Das Verhältnis dabei: zwei Teile Zucker auf einen Teil Salz."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "mayo-zitronen-kraeuter-sosse",
@@ -3774,6 +3885,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -3818,7 +3931,8 @@
      ],
      "tipp": "Für die Mayonnaise unbedingt ein hohes, schmales Gefäß verwenden und den Pürierstab erst ganz unten ansetzen — dann langsam nach oben ziehen, während er läuft. So emulgiert die Mayonnaise zuverlässig."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "gekochte-tomaten-bbq-sosse",
@@ -3836,6 +3950,8 @@
     "einleitung": "Fertig statt selbst gekocht",
     "produkt": "Ankerkraut Smoky Bang"
    },
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -3889,7 +4005,8 @@
      ],
      "tipp": "Unbedingt dünnflüssige Tomaten-Passata statt dickem Tomatensauce verwenden — sonst wird die Soße beim Einkochen zu fest. Die fertige Soße wird nicht püriert oder passiert, sondern bleibt stückig."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "honig-senf-sosse",
@@ -3907,6 +4024,8 @@
     "einleitung": "Fertig statt selbst angerührt",
     "produkt": "Ankerkraut Honey Blaze Sauce"
    },
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -3944,7 +4063,8 @@
      ],
      "tipp": "Unbedingt grobkörnigen Senf aus dem Glas verwenden, nicht den glatten aus der Tube — die kleinen Senfkörner geben der Soße Biss."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "frischkaese-cognac-dip",
@@ -3959,6 +4079,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -3994,7 +4116,8 @@
      ],
      "tipp": "Vorsichtig verrühren — durch die Feuchtigkeit von Ketchup und Cognac kann der Dip schnell zu flüssig werden, wenn zu wild gerührt wird."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "kraeuter-joghurt-dip",
@@ -4009,6 +4132,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -4045,7 +4170,8 @@
      ],
      "tipp": "Je mehr verschiedene frische Kräuter, desto intensiver das Aroma — Schnittlauch, Basilikum, Petersilie und Oregano ergänzen sich hier besonders gut."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "orangen-senf-sosse-vegan",
@@ -4060,6 +4186,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -4104,7 +4232,8 @@
      ],
      "tipp": "Für die Reduktion lieber einen breiteren Topf statt eines hohen Topfs nehmen — eine größere Oberfläche lässt die Flüssigkeit schneller verdunsten. Die Reduktion lässt sich in größerer Menge vorbereiten und hält sich im Kühlschrank wie ein Konzentrat."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "rauchige-cocktail-sosse-vegan",
@@ -4119,6 +4248,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -4159,7 +4290,8 @@
      ],
      "tipp": "Klassische Worcestershiresauce enthält oft Sardellen — für eine rein pflanzliche Variante auf eine vegane Worcestershiresauce aus dem Bioladen oder Supermarkt achten. Direkt nach dem Anrühren ist die Soße noch etwas dünn, sie zieht im Kühlschrank nach."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "curry-ananas-sosse-vegan",
@@ -4174,6 +4306,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -4217,7 +4351,8 @@
      ],
      "tipp": "Auf ein mildes, eher gelb-oranges Currypulver mit hohem Kurkuma-Anteil achten, statt einer dunkelbraunen Currymischung — das ergibt die typisch sonnige Farbe. Wegen der frischen Ananas hält sich diese Soße nur ca. 2 Tage im Kühlschrank, danach kann sich etwas Flüssigkeit absetzen (einfach nochmal umrühren)."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "texas-bbq-kartoffelsalat-mit-bacon",
@@ -4232,6 +4367,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -4288,7 +4425,8 @@
      ],
      "tipp": "Die Kartoffeln nicht ganz gar kochen, sie sollten noch etwas Biss haben — dann lassen sie sich sauberer würfeln und werden im Dressing nicht matschig. Je länger der Salat durchziehen kann, desto besser wird er — am liebsten über Nacht im Kühlschrank."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "cheeseburger-kartoffelsalat",
@@ -4303,6 +4441,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -4364,7 +4504,8 @@
      ],
      "tipp": "Das Hackfleisch noch warm zu den Kartoffeln geben und erst danach den Käse dazugeben — durch die Resthitze schmilzt der Cheddar leicht an, ganz wie auf einem echten Cheeseburger."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "mexikanischer-hackfleisch-salat",
@@ -4379,6 +4520,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -4437,7 +4580,8 @@
      ],
      "tipp": "Die Tortilla-Chips erst kurz vor dem Servieren untermischen, sonst weichen sie im Dressing auf. Wer mag, gibt noch etwas frischen Koriander dazu."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "bier-bbq-sauce",
@@ -4452,6 +4596,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -4505,7 +4651,8 @@
      ],
      "tipp": "Bier und Cola sorgen zusammen für die typische malzig-süße Tiefe dieser Sauce — beim Einkochen gelegentlich umrühren, damit nichts am Topfboden ansetzt."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "berliner-kartoffelsalat-mit-fleischwurst",
@@ -4520,6 +4667,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -4582,7 +4731,8 @@
      ],
      "tipp": "Der Speck geht kalt in die Pfanne, damit das Fett langsam austritt und der Speck gleichmäßig knusprig wird. Das Speckfett unbedingt mit in den Salat geben — es bringt den entscheidenden Geschmack."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "balkan-nudelsalat",
@@ -4597,6 +4747,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -4651,7 +4803,8 @@
      ],
      "tipp": "Für etwas mehr Schärfe scharfen statt mildem Ajvar verwenden — er ist nicht extrem scharf, gibt dem Salat aber eine angenehme Würze. Der Salat schmeckt am besten, wenn er mindestens zwei Stunden durchziehen kann."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "schnittbohnensalat-mit-roten-zwiebeln",
@@ -4666,6 +4819,8 @@
     "ohne"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -4711,7 +4866,8 @@
      ],
      "tipp": "Die Kidneybohnen und Schnittbohnen erst ganz am Ende unterheben und nur vorsichtig wenden, sonst zerdrücken sie leicht. Passt besonders gut zu fettigem, deftigem Grillgut wie Pulled Pork oder Rippchen."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "shotgun-shells",
@@ -4727,6 +4883,8 @@
     "kohle"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "2026-12-21",
    "varianten": [
     {
      "methode": "",
@@ -4776,7 +4934,8 @@
      ],
      "tipp": "Möglichst fettiges Hackfleisch (ca. 30% Fettanteil) verwenden — dadurch bleibt die Füllung auch bei längerer Garzeit saftig, und die Kerntemperatur wird nicht kritisch. Je dicker der Bacon, desto besser wird die rohe Nudel im Inneren gar."
     }
-   ]
+   ],
+   "pin": "manuell"
   },
   {
    "url": "moink-balls",
@@ -4792,6 +4951,8 @@
     "kohle"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -4839,7 +5000,8 @@
      ],
      "tipp": "Reicht ein Bacon-Kreuz nicht aus, um den Ball komplett zu umschließen, einfach zu einem größeren Bacon-Netz erweitern — abwechselnd Streifen darüber- und darunterlegen, bis das Netz groß genug ist."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "gegrillter-kaese-mit-knoblauch-und-honig",
@@ -4855,6 +5017,8 @@
     "kohle"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -4894,7 +5058,8 @@
      ],
      "tipp": "Confierter Knoblauch (in Öl langsam gegart) ergibt eine besonders milde, streichfähige Paste — normaler frischer Knoblauch in dünnen Scheiben funktioniert aber genauso gut."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "butterfly-haehnchenkeulen",
@@ -4910,6 +5075,8 @@
     "kohle"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -4952,7 +5119,8 @@
      ],
      "tipp": "Durch das Aufklappen (\"Butterfly\") wird die Keule an allen Stellen gleich dick, gart dadurch gleichmäßiger und lässt sich von innen würzen, während die Haut außen knusprig werden kann."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "wuerstchen-im-blaetterteig-schlafrock",
@@ -4968,6 +5136,8 @@
     "kohle"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -5005,7 +5175,8 @@
      ],
      "tipp": "Am besten eine kräftige, saftige Grillwurst mit Käsefüllung verwenden — sie braucht dann keine zusätzliche Füllung mehr und bleibt im Blätterteig besonders saftig."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "chili-cheese-bacon-rolls",
@@ -5020,6 +5191,8 @@
     "gas"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -5068,7 +5241,8 @@
      ],
      "tipp": "Die Seiten der Rollen nach dem Einrollen gut zudrücken — dann läuft beim Grillen möglichst wenig vom geschmolzenen Käse aus. Ein bisschen Käseaustritt ist aber völlig normal."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "cowboy-steak-vom-holzkohlegrill",
@@ -5083,6 +5257,8 @@
     "kohle"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -5129,7 +5305,8 @@
      ],
      "tipp": "Ein Cowboy-Steak ist im Grunde ein Rib-Eye mit einem etwas kürzeren Knochen als beim Tomahawk. Direkt über glühender Kohle und ohne Deckel zu grillen wirkt anfangs mutig, ist aber unkompliziert — die Kohlen einfach richtig heiß werden lassen, notfalls mit einem Gasbrenner nachhelfen."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "flammlachs-vom-holzfeuer",
@@ -5144,6 +5321,8 @@
     "kohle"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -5195,7 +5374,8 @@
      ],
      "tipp": "Anders als klassischer Lachs vom Grill bekommt Flammlachs sein Aroma nicht direkt von der Glut, sondern von der langsamen, indirekten Strahlungshitze und dem Rauch des offenen Buchenholzfeuers — dadurch bleibt er außergewöhnlich saftig. Das Brett bei Bedarf steiler oder flacher stellen, damit die Hitze gleichmäßig von unten nach oben wirkt, und bei Bedarf seitlich drehen, wenn eine Stelle zu schnell durchgart."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "kartoffel-bacon-spiesse",
@@ -5210,6 +5390,8 @@
     "gas"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -5256,7 +5438,8 @@
      ],
      "tipp": "Je gleichmäßiger die Kartoffelscheiben geschnitten sind, desto gleichmäßiger garen sie durch. Der Bacon sollte höchstens halb so dick sein wie die Kartoffelscheiben, sonst passt das Verhältnis nicht. Eckige Holzspieße drehen sich beim Wenden nicht so leicht wie runde."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "bacon-grillfackeln-mit-ahornsirup-glasur",
@@ -5271,6 +5454,8 @@
     "gas"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -5313,7 +5498,8 @@
      ],
      "tipp": "Hier lieber dünneren Bacon verwenden — er lässt sich enger und schöner um den Spieß wickeln. Beim Wickeln nicht nur ziehen, sondern die Streifen auch leicht überlappend führen, damit die Fackel nicht auseinanderfällt."
     }
-   ]
+   ],
+   "pin": ""
   },
   {
    "url": "bacon-pancakes-mit-ahornsirup",
@@ -5328,6 +5514,8 @@
     "gas"
    ],
    "anzeige": null,
+   "datum": "2026-10-05",
+   "reel_datum": "",
    "varianten": [
     {
      "methode": "",
@@ -5366,7 +5554,8 @@
      ],
      "tipp": "Läuft bereits Baconfett von anderen Gerichten auf der Plancha, braucht es kein zusätzliches Fett mehr. Erst wenn an der Oberseite kleine Bläschen entstehen, ist der richtige Moment zum Wenden gekommen."
     }
-   ]
+   ],
+   "pin": ""
   }
  ]
 }

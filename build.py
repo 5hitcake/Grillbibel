@@ -7,10 +7,14 @@ index.html bleibt die einzige Quelle: Rezepte werden nur dort bearbeitet.
 Läuft bei jedem Push automatisch (.github/workflows/seiten-bauen.yml), lokal mit: python3 build.py
 Eine eigene Domain wird übernommen, sobald die Datei CNAME im Repo liegt.
 """
-import hashlib, html, json, pathlib, re, shutil, sys
+import datetime, hashlib, html, json, pathlib, re, shutil, sys
 from PIL import Image
+from pins import pins
 
 ROOT = pathlib.Path(__file__).parent
+HEUTE = datetime.date.today().isoformat()
+# Einmal vergebene Daten (Veröffentlichung, Reel, Pinterest) stehen in rezepte.json und bleiben erhalten
+ALT = {r['url']: r for r in json.loads((ROOT / 'rezepte.json').read_text(encoding='utf-8'))['rezepte']} if (ROOT / 'rezepte.json').exists() else {}
 BASE = 'https://5hitcake.github.io/Grillbibel/'
 if (ROOT / 'CNAME').exists():
     BASE = 'https://' + (ROOT / 'CNAME').read_text().strip() + '/'
@@ -111,7 +115,11 @@ def structured(r, body, dek):
     data = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': r['name'], 'description': dek,
             'inLanguage': 'de', 'url': BASE + 'rezepte/' + r['url'] + '/',
             'author': {'@type': 'Person', 'name': r['credit']} if r['credit'] else {'@type': 'Organization', 'name': 'Grillbibel'},
-            'recipeCategory': r['animalLabel']}
+            'recipeCategory': r['animalLabel'], 'datePublished': r['datum']}
+    if r['reel_datum']:
+        data['video'] = {'@type': 'VideoObject', 'name': r['name'] + ' in Kurzform', 'description': dek,
+                         'thumbnailUrl': [BASE + 'reels/' + r['url'] + '.jpg'], 'contentUrl': BASE + 'reels/' + r['url'] + '.mp4',
+                         'uploadDate': r['reel_datum'] + 'T12:00:00+00:00'}
     if r['image']:
         data['image'] = [BASE + r['image']]
     data['recipeIngredient'] = [text(i) for i in section_items(panel, 'Zutaten', 'plain')]
@@ -190,6 +198,9 @@ if out.exists():
     shutil.rmtree(out)
 warnings = []
 for r in recipes:
+    alt = ALT.get(r['url'], {})
+    r['datum'] = alt.get('datum') or HEUTE
+    r['reel_datum'] = (alt.get('reel_datum') or HEUTE) if (ROOT / 'reels' / (r['url'] + '.mp4')).exists() else ''
     body = page_html(r['page'])
     dek_m = re.search(r'<p class="recipe-dek">(.*?)</p>', body, re.S)
     dek = text(dek_m.group(1)) if dek_m else r['name']
@@ -208,6 +219,7 @@ for r in recipes:
                    'credit': r['credit'], 'beschreibung': dek,
                    'methoden': methods_of(r['page']),
                    'anzeige': anzeige(body),
+                   'datum': r['datum'], 'reel_datum': r['reel_datum'],
                    'varianten': variants})
 
     topbar = ('<div class="topbar">\n    <a class="brand" href="../../"><span class="flame">🔥</span> Grillbibel</a>\n'
@@ -231,7 +243,10 @@ for r in recipes:
         '<a class="recipe-card is-live" href="../%s/"><div class="recipe-thumb"><img loading="lazy" src="../../thumbs/%s.webp" alt="%s"></div>'
         '<div class="recipe-body"><p class="recipe-title">%s</p><div class="recipe-meta"><span>%s</span></div></div></a>'
         % (x['url'], pathlib.Path(x['image']).stem, attr(x['name']), html.escape(x['name']), html.escape(x['durationLabel'])) for x in more)
-    tail = ('<section class="more-recipes"><h2 class="h">Weitere Rezepte</h2><div class="recipe-grid">' + cards + '</div></section>\n'
+    video = ('<section class="rezept-video"><h2 class="h">Kurzvideo</h2><video controls playsinline preload="none" '
+             'poster="../../reels/%s.jpg" src="../../reels/%s.mp4" aria-label="Kurzvideo: %s"></video></section>\n'
+             % (r['url'], r['url'], attr(r['name']))) if r['reel_datum'] else ''
+    tail = (video + '<section class="more-recipes"><h2 class="h">Weitere Rezepte</h2><div class="recipe-grid">' + cards + '</div></section>\n'
             '<footer><span>Grillbibel</span><div class="footer-links"><a href="../../#rezept-einreichen">Rezept einreichen</a>'
             '<a href="../../#page-impressum">Impressum</a><a href="../../#page-datenschutz">Datenschutz</a></div></footer>\n')
     footer = re.search(r'<div class="recipe-footer">.*?</div>\n?', body, re.S)
@@ -277,6 +292,10 @@ for r in recipes:
     target.mkdir(parents=True)
     (target / 'index.html').write_text(doc, encoding='utf-8')
 
+stand = pins(recipes, {x['url']: x['beschreibung'] for x in export},
+             {u: a['pin'] for u, a in ALT.items() if a.get('pin')}, BASE)
+for x in export:
+    x['pin'] = stand.get(x['url'], '')
 (ROOT / 'rezepte.json').write_text(json.dumps({'basis': BASE, 'rezepte': export}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 (ROOT / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

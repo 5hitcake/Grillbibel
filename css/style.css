@@ -223,6 +223,8 @@
   .product-card-placeholder{ opacity:.55; border-style:dashed; }
   .produkt-list{ display:flex; flex-direction:column; gap:14px; margin-top:16px; }
   .shop-section{ margin-top:30px; }
+  .rezept-video{ margin:34px 0 0; }
+  .rezept-video video{ display:block; width:min(100%,320px); aspect-ratio:9/16; margin-top:16px; border-radius:12px; background:#140b05; box-shadow:var(--shadow); }
   @media (min-width:760px){ .shop-section .produkt-list{ display:grid; grid-template-columns:1fr 1fr; } }
   .produkt-item{ display:flex; gap:16px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px; align-items:flex-start; }
   .produkt-item-thumb{ width:72px; aspect-ratio:3/4; flex:0 0 72px; border-radius:8px; overflow:hidden; background:var(--surface-2); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--accent); }
