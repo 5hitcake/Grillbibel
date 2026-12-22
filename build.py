@@ -135,6 +135,20 @@ def methods_of(page):
     return re.findall(r'"(\w+)"', m.group(1)) if m else []
 
 
+def extras(part):
+    """Rubs, Marinaden und Soßen aus den Infoboxen im Zutaten-Abschnitt (ohne Werbung)."""
+    m = re.search(r'<h2 class="h">Zutaten.*?</section>', part, re.S)
+    out = []
+    for box in re.findall(r'<div class="tip-box">(.*?)</div>', m.group(0) if m else '', re.S):
+        if 'Anzeige' in box or 'sponsored' in box:
+            continue
+        for stueck in re.split(r'<br>\s*<br>', box):
+            t = re.match(r'\s*<strong>(.*?)</strong>(.*)', stueck, re.S)
+            if t:
+                out.append({'titel': text(t.group(1)).rstrip(' :'), 'text': text(t.group(2)).lstrip(' :')})
+    return out
+
+
 def panel_data(part, method):
     img = re.search(r'class="hero-img"[^>]*src="([^"]+)"|src="([^"]+)"[^>]*class="hero-img"', part)
     tip = re.search(r'<div class="tip-box"><strong>Gut zu wissen:</strong>(.*?)</div>', part, re.S)
@@ -149,6 +163,7 @@ def panel_data(part, method):
             'werte': {text(a): text(b) for a, b in re.findall(r'<p class="meta-label">(.*?)</p>\s*<p class="meta-value">(.*?)</p>', part, re.S)[:4]},
             'zutaten_titel': text(head.group(1)) if head else 'Zutaten',
             'zutaten': [text(i) for i in section_items(part, 'Zutaten', 'plain')],
+            'dazu': extras(part),
             'schritte': steps,
             'tipp': text(tip.group(1)) if tip else ''}
 

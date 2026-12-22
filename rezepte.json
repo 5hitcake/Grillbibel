@@ -33,6 +33,12 @@
       "BBQ-Sauce zum Servieren",
       "Injektions-Marinade optional : 150 ml Apfelsaft, 100 ml Wasser, 2 EL Worcestersauce, 3 TL Zucker, 1 TL Salz — reicht für ca. 1 kg Fleisch, nur bei magerem Fleisch nötig"
      ],
+     "dazu": [
+      {
+       "titel": "Standard-Rub \"Memphis Dust\"",
+       "text": "4 EL Paprikapulver, 3 EL Zucker, 2 EL Salz, 1 EL Pfeffer, 1 EL Chilipulver, 1 EL Knoblauchpulver, 1 EL Zwiebelpulver, ½ TL Cayennepfeffer (optional) — alles vermischen. Ergibt einen größeren Vorrat, hält sich luftdicht mehrere Monate."
+      }
+     ],
      "schritte": [
       {
        "titel": "Fleisch parieren",
@@ -80,6 +86,12 @@
       "BBQ-Rub nach Wahl",
       "Räucherholz-Chunks, z. B. Whiskey- oder Bourbon-Fass-Holz",
       "BBQ-Sauce zum Servieren"
+     ],
+     "dazu": [
+      {
+       "titel": "Standard-Rub \"Memphis Dust\"",
+       "text": "4 EL Paprikapulver, 3 EL Zucker, 2 EL Salz, 1 EL Pfeffer, 1 EL Chilipulver, 1 EL Knoblauchpulver, 1 EL Zwiebelpulver, ½ TL Cayennepfeffer (optional) — alles vermischen. Ergibt einen größeren Vorrat, hält sich luftdicht mehrere Monate."
+      }
      ],
      "schritte": [
       {
@@ -129,6 +141,12 @@
       "Wasser (oder Apfelsaft, falls später eine Sauce daraus gemacht werden soll)",
       "Rub mit Raucharoma-Anteil (z. B. ein BBQ-Gewürzsalz mit Räucheraroma)",
       "BBQ-Sauce zum Servieren"
+     ],
+     "dazu": [
+      {
+       "titel": "Standard-Rub \"Memphis Dust\" + Raucharoma",
+       "text": "4 EL Paprikapulver, 3 EL Zucker, 2 EL Salz, 1 EL Pfeffer, 1 EL Chilipulver, 1 EL Knoblauchpulver, 1 EL Zwiebelpulver, ½ TL Cayennepfeffer (optional) — dazu 1 TL Rauchsalz oder ein paar Tropfen Flüssigrauch für den Raucharoma-Anteil, den das Dutch Oven sonst nicht liefert."
+      }
      ],
      "schritte": [
       {
@@ -204,6 +222,7 @@
       "Ein Schuss Wasser, Apfelsaft oder BBQ-Sauce zum Einwickeln",
       "BBQ-Sauce zum Servieren"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Brisket parieren",
@@ -265,6 +284,7 @@
       "Rinderbrühe, heiß, als zusätzliche Flüssigkeit zum Einwickeln",
       "BBQ-Sauce zum Servieren"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Grill vorbereiten",
@@ -319,6 +339,7 @@
       "Etwas Olivenöl",
       "Räucherholz optional , für die Räucherphase"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Brisket parieren",
@@ -384,6 +405,7 @@
       "Rapsöl, zum Einölen von Rost und ggf. magerem Fleisch",
       "Halbierte Gemüsezwiebel optional , zum geschmacksneutralen Einölen des Rosts"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Steak auswählen",
@@ -436,6 +458,7 @@
       "Frisch gemahlener Pfeffer — erst nach dem Grillen",
       "Öl, zum Einölen des Rosts"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Steak auswählen",
@@ -507,6 +530,7 @@
       "Grobes Meersalz (z. B. Flake-Salz)",
       "Frisch gemahlener Pfeffer"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Fleisch auswählen",
@@ -578,6 +602,12 @@
       "BBQ-Sauce nach Wahl",
       "Für die Glasur: BBQ-Sauce mit Ahornsirup oder Honig verrührt — oder eine fertige Glaze"
      ],
+     "dazu": [
+      {
+       "titel": "Standard-Rub \"Magic Dust\"",
+       "text": "8 EL Paprikapulver, 4 EL Salz, 4 EL Zucker, 2 EL Knoblauchpulver, 2 EL Kreuzkümmel, 2 EL Chilipulver, 1 EL Pfeffer, 1 EL Senfpulver, 1 EL Cayennepfeffer, 1 EL getrockneter Oregano — alles vermischen. Große Menge, hält sich luftdicht mehrere Monate."
+      }
+     ],
      "schritte": [
       {
        "titel": "Silberhaut entfernen",
@@ -631,6 +661,12 @@
       "Cola oder Flüssigkeit nach Wahl, ca. 200 ml pro Rack, zum Dämpfen",
       "BBQ-Glaze zum Glasieren"
      ],
+     "dazu": [
+      {
+       "titel": "Standard-Rub \"Magic Dust\"",
+       "text": "8 EL Paprikapulver, 4 EL Salz, 4 EL Zucker, 2 EL Knoblauchpulver, 2 EL Kreuzkümmel, 2 EL Chilipulver, 1 EL Pfeffer, 1 EL Senfpulver, 1 EL Cayennepfeffer, 1 EL getrockneter Oregano — alles vermischen. Große Menge, hält sich luftdicht mehrere Monate."
+      }
+     ],
      "schritte": [
       {
        "titel": "Silberhaut entfernen",
@@ -680,6 +716,7 @@
       "BBQ-Rub nach Wahl",
       "BBQ-Sauce zum Glasieren"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Silberhaut entfernen",
@@ -747,6 +784,16 @@
       "Marinade nach Wahl (Rezepte siehe unten) oder Rub + Öl",
       "Öl zum Einfetten des Rosts"
      ],
+     "dazu": [
+      {
+       "titel": "Standard-Marinade \"Rot\" (Paprika-Chili)",
+       "text": "2 EL Paprikapulver, 1 EL Chilipulver, ½ EL geräuchertes Paprikapulver, Blätter von 2–3 Thymianzweigen, 1 große Knoblauchzehe (gepresst), 4–5 EL Olivenöl, 1 TL Salz — zu einer dicken Paste verrühren. Reicht für ca. 5 Steaks."
+      },
+      {
+       "titel": "Standard-Marinade \"Grün\" (Kräuter-Limette)",
+       "text": "große Menge Petersilie und Schnittlauch (fein gehackt), Abrieb einer Limette (nur die grüne Schale), 1 EL getrocknete Minze oder Kräutermischung, 1 EL Majoran, ½ TL Salz, Olivenöl bis zur pesto-artigen Konsistenz — alles vermischen. Reicht ebenfalls für ca. 5 Steaks."
+      }
+     ],
      "schritte": [
       {
        "titel": "Fleisch zuschneiden",
@@ -788,6 +835,16 @@
      "zutaten": [
       "1 Nackensteak pro Person, ca. 2–2,5 cm dick (idealerweise Duroc-Nacken, normaler Schweinenacken geht genauso)",
       "Marinade nach Wahl (Rezepte siehe unten)"
+     ],
+     "dazu": [
+      {
+       "titel": "Standard-Marinade \"Rot\" (Paprika-Chili)",
+       "text": "2 EL Paprikapulver, 1 EL Chilipulver, ½ EL geräuchertes Paprikapulver, Blätter von 2–3 Thymianzweigen, 1 große Knoblauchzehe (gepresst), 4–5 EL Olivenöl, 1 TL Salz — zu einer dicken Paste verrühren. Reicht für ca. 5 Steaks."
+      },
+      {
+       "titel": "Standard-Marinade \"Grün\" (Kräuter-Limette)",
+       "text": "große Menge Petersilie und Schnittlauch (fein gehackt), Abrieb einer Limette (nur die grüne Schale), 1 EL getrocknete Minze oder Kräutermischung, 1 EL Majoran, ½ TL Salz, Olivenöl bis zur pesto-artigen Konsistenz — alles vermischen. Reicht ebenfalls für ca. 5 Steaks."
+      }
      ],
      "schritte": [
       {
@@ -847,6 +904,12 @@
       "Frühstücksbacon, großzügig (Rand-Auskleidung + Abdeckung)",
       "Etwas BBQ-Sauce nach Wahl",
       "Ein Schuss Weißwein"
+     ],
+     "dazu": [
+      {
+       "titel": "Standard-Rub (grob gemörsert)",
+       "text": "2 EL Fenchelsamen (leicht angeröstet), 3 EL Paprikapulver, 2 EL Koriandersamen, 1 EL schwarze Pfefferkörner, 1 EL grobes Salz, 1 EL brauner Zucker — im Mörser bewusst grob zerstoßen, Fenchel und Koriander sollen noch als Stückchen erkennbar sein."
+      }
      ],
      "schritte": [
       {
@@ -927,6 +990,20 @@
       "1 EL Essigessenz (25 %), alternativ 3 EL Zitronensaft",
       "100 ml Mineralwasser mit Kohlensäure"
      ],
+     "dazu": [
+      {
+       "titel": "Zwiebelsalat",
+       "text": "500 g rote oder weiße Zwiebeln in feinen Ringen, 1 Handvoll glatte Petersilie, 1 TL Salz, Pfeffer, 1 Prise Zucker, 1 EL Essigessenz (25 %) mit 4 EL Wasser verdünnt. Gern mehr Zwiebeln nehmen, traditionell kommt genauso viel Zwiebel wie Fleisch auf den Tisch."
+      },
+      {
+       "titel": "Essig-Dip",
+       "text": "1 EL Essigessenz (25 %) mit 5 EL Wasser verrühren, oder Zitronensaft nehmen."
+      },
+      {
+       "titel": "Achtung",
+       "text": "Essigessenz ist stark ätzend. Nie pur probieren, immer verdünnen und von Kindern fernhalten."
+      }
+     ],
      "schritte": [
       {
        "titel": "Zwiebeln kneten",
@@ -1000,6 +1077,12 @@
      "zutaten": [
       "ca. 6 Chicken Wings pro Person (als Fingerfood/Snack — bei einer Hauptmahlzeit entsprechend mehr)"
      ],
+     "dazu": [
+      {
+       "titel": "Standard-Rub (3 Zutaten)",
+       "text": "2 EL Salz, 2 EL Paprikapulver (edelsüß, rosenscharf oder geräuchert — nach Geschmack), 1 EL Pfeffer — verrühren und die Wings kräftig darin einkneten. Nicht ziehen lassen nötig, direkt an den Grill."
+      }
+     ],
      "schritte": [
       {
        "titel": "Flügel teilen",
@@ -1048,6 +1131,16 @@
      "zutaten_titel": "Zutaten — pro Person",
      "zutaten": [
       "ca. 6 Chicken Wings pro Person (als Fingerfood/Snack — bei einer Hauptmahlzeit entsprechend mehr)"
+     ],
+     "dazu": [
+      {
+       "titel": "Standard-Geflügel-Rub",
+       "text": "1 EL Salz, 1 EL Paprikapulver (edelsüß), 1 TL Knoblauchgranulat, 1 TL Zwiebelgranulat, 1 TL Pfeffer — verrühren und die Wings gleichmäßig damit einreiben."
+      },
+      {
+       "titel": "Ketchup-Sirup-Glasur",
+       "text": "reicht für ca. 2 kg Wings : 100 ml Ketchup mit 120 ml Zuckerrübensirup glattrühren. Einfach, aber sehr süß — wer es weniger süß mag, reduziert den Sirup-Anteil etwas."
+      }
      ],
      "schritte": [
       {
@@ -1115,6 +1208,12 @@
       "350 g Hähnchen pro Person (ganzes Hähnchen, idealerweise Maishähnchen) — z. B. ein 1,4 kg Hähnchen für 4 Personen",
       "Etwas Öl (hilft dem Rub an mageren Stellen beim Haften)"
      ],
+     "dazu": [
+      {
+       "titel": "Standard-Rub",
+       "text": "2 EL Paprikapulver, 1 EL Salz, 1 EL Pfeffer — verrühren. Achtung: Grilltemperatur wegen des Paprikapulvers nicht über 220 °C, sonst wird der Rub bitter."
+      }
+     ],
      "schritte": [
       {
        "titel": "Hähnchen vorbereiten",
@@ -1157,6 +1256,12 @@
       "350 g Hähnchen pro Person (ganzes Hähnchen, idealerweise Maishähnchen) — z. B. ein 1,4 kg Hähnchen für 4 Personen",
       "1 Flasche/Dose Bier (oder alkoholfrei: Apfelsaft) — ein gutes Glas voll reicht, den Rest gibt's zum Trinken",
       "Etwas Olivenöl"
+     ],
+     "dazu": [
+      {
+       "titel": "Standard-Rub",
+       "text": "2 EL Paprikapulver, 1 EL Salz, 1 EL Pfeffer — verrühren. Achtung: Grilltemperatur wegen des Paprikapulvers nicht über 220 °C, sonst wird der Rub bitter."
+      }
      ],
      "schritte": [
       {
@@ -1204,6 +1309,12 @@
       "350 g Hähnchen pro Person (ganzes Hähnchen, idealerweise Maishähnchen) — z. B. ein 1,4 kg Hähnchen für 4 Personen",
       "1 Flasche/Dose Bier — ein Schluck geht auf die Köchin/den Koch, der Rest ins Glas fürs Hähnchen"
      ],
+     "dazu": [
+      {
+       "titel": "Gewürzpaste",
+       "text": "Salz, Pfeffer, Paprikapulver, getrockneter Thymian, Knoblauch (frisch gepresst oder granuliert) und etwas Chili — mit einem Schluck Öl oder Bier zu einer streichfähigen Paste verrühren."
+      }
+     ],
      "schritte": [
       {
        "titel": "Hähnchen vorbereiten",
@@ -1245,6 +1356,12 @@
      "zutaten": [
       "350 g Hähnchen pro Person (ganzes Hähnchen, idealerweise Maishähnchen) — z. B. ein 1,4 kg Hähnchen für 4 Personen",
       "Etwas Öl (hilft dem Rub an mageren Stellen beim Haften)"
+     ],
+     "dazu": [
+      {
+       "titel": "Standard-Rub",
+       "text": "2 EL Paprikapulver, 1 EL Salz, 1 EL Pfeffer — verrühren. Achtung: Grilltemperatur wegen des Paprikapulvers nicht über 220 °C, sonst wird der Rub bitter."
+      }
      ],
      "schritte": [
       {
@@ -1308,6 +1425,12 @@
       "Ginger Ale (für mehr Ingwer-Note: Ginger Beer)",
       "Ein Schluck Worcestersauce",
       "Etwas Senf"
+     ],
+     "dazu": [
+      {
+       "titel": "Standard-Rub (ohne Zucker)",
+       "text": "Zwiebelgranulat, Knoblauchgranulat, geräuchertes und normales edelsüßes Paprikapulver (das geräucherte gibt Rauchgeschmack, obwohl hier nicht echt geräuchert wird), etwas Chiliflocken, Pfeffer, ein Schluck Öl. Bewusst ohne Zucker — die Sauce bringt später genug Süße mit."
+      }
      ],
      "schritte": [
       {
@@ -1376,6 +1499,12 @@
       "200 g Putenbrust pro Person, von Sehnen befreit und in dicke Steaks geschnitten (siehe Zubereitung)",
       "Etwas Rapsöl"
      ],
+     "dazu": [
+      {
+       "titel": "Standard-Geflügel-Rub mit Ingwer",
+       "text": "1 EL Paprikapulver (edelsüß), 1 TL Ingwerpulver, 1 TL Salz, ½ TL Pfeffer — verrühren. Faustregel für die Menge: ca. 20 g Rub pro Kilo Fleisch (am besten mit einer Küchenwaage abmessen, sonst wird schnell übersalzen). Wer mag, ersetzt Paprika/Ingwer durch Currypulver für eine andere Richtung."
+      }
+     ],
      "schritte": [
       {
        "titel": "Sehne entfernen",
@@ -1428,6 +1557,16 @@
      "zutaten_titel": "Zutaten — pro Person",
      "zutaten": [
       "200 g Putenbrust pro Person"
+     ],
+     "dazu": [
+      {
+       "titel": "Magic Dust (bekannter BBQ-Rub)",
+       "text": "2 EL Paprikapulver, 1 EL brauner Zucker, 1 EL Chilipulver, 1 TL Kreuzkümmel, 1 TL Knoblauchgranulat, 1 TL Zwiebelgranulat, 1 TL Senfpulver, ½ TL Cayennepfeffer, 1 TL Salz, ½ TL Pfeffer — verrühren und großzügig auf allen Seiten und Kanten der Putenbrust verteilen, gut andrücken."
+      },
+      {
+       "titel": "Kaki-Sauce",
+       "text": "optional für ca. 2 Personen : 1 Kaki (Sharonfrucht), gewürfelt · 1 Knoblauchzehe, gehackt · 1 daumengroßes Stück Ingwer, gehackt · 1 rote Zwiebel, gewürfelt · 1 grüne Paprika, gewürfelt · etwas Sonnenblumenöl · Salz · ein Schuss Weißwein. Schmeckt auch pur, ganz ohne Sauce, sehr gut."
+      }
      ],
      "schritte": [
       {
@@ -1491,6 +1630,16 @@
       "Champignons, geviertelt (ca. 400 g für 4 Personen)",
       "Etwas Weißkohl, in Streifen",
       "1 EL Mehl (zum Bestäuben vor dem Anbraten)"
+     ],
+     "dazu": [
+      {
+       "titel": "Standard-Gewürzmischung",
+       "text": "2 EL Paprikapulver, 1 EL Knoblauchgranulat, 1 EL Pfeffer, 1 TL Zwiebelgranulat — verrühren und großzügig auf beiden Seiten des Fleischs verteilen."
+      },
+      {
+       "titel": "Honig-Senf-Soße",
+       "text": "3 EL Paprikapulver (edelsüß), 2 EL Mehl, 2 EL Honig, 2 EL Senf, ca. 400 ml Wasser, ein Schuss Sonnenblumenöl — glattrühren."
+      }
      ],
      "schritte": [
       {
@@ -1567,6 +1716,12 @@
       "1–2 Knoblauchzehen, gepresst (für die Beilagen)",
       "Etwas Zitrone zum Servieren optional"
      ],
+     "dazu": [
+      {
+       "titel": "Extra saftig",
+       "text": "Wer Zeit hat, legt den Lachs am Vortag in eine Salzlake (Brine) ein optional . Für die schnelle Variante reicht Würzen direkt vor dem Grillen völlig aus."
+      }
+     ],
      "schritte": [
       {
        "titel": "Beilagen würzen",
@@ -1625,6 +1780,12 @@
       "Salz, Pfeffer",
       "1–2 Knoblauchzehen, gepresst (für die Beilagen)",
       "Etwas Zitrone zum Servieren optional"
+     ],
+     "dazu": [
+      {
+       "titel": "Extra saftig",
+       "text": "Wer Zeit hat, legt den Lachs am Vortag in eine Salzlake (Brine) ein optional . Für die schnelle Variante reicht Würzen direkt vor dem Grillen völlig aus."
+      }
      ],
      "schritte": [
       {
@@ -1688,6 +1849,7 @@
       "Fleur de Sel oder grobes Salz",
       "Frisch gemahlener Pfeffer"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Würzen",
@@ -1763,6 +1925,7 @@
       "1,5 EL Olivenöl",
       "Salz"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Garnelen vorbereiten",
@@ -1834,6 +1997,7 @@
       "Olivenöl, genug um die Pfanne leicht zu bedecken",
       "Frisches Brot zum Servieren optional"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Garnelen auftauen",
@@ -1904,6 +2068,12 @@
       "1 Lammlachs (Lammrücken ohne Silberhaut) pro Person, ca. 180 g",
       "Etwas Olivenöl"
      ],
+     "dazu": [
+      {
+       "titel": "Herbes-de-Provence-Lammgewürz",
+       "text": "2 EL getrocknete Kräuter der Provence (Thymian, Rosmarin, Oregano, Majoran, etwas Lavendel), 1 EL grobes Salz, 1 TL Knoblauchgranulat, 1 TL Pfeffer — verrühren."
+      }
+     ],
      "schritte": [
       {
        "titel": "Silberhaut entfernen",
@@ -1960,6 +2130,12 @@
       "1 Zehe schwarzer Knoblauch, zerdrückt optional (ersatzweise normaler Knoblauch)",
       "Salz",
       "Frische Minze und Rosmarin, zum Servieren"
+     ],
+     "dazu": [
+      {
+       "titel": "Knoblauchöl zum Bepinseln",
+       "text": "1 Knoblauchzehe in Olivenöl pressen, mit etwas Salz verrühren, mindestens 2 Std im Kühlschrank ziehen lassen."
+      }
      ],
      "schritte": [
       {
@@ -2035,6 +2211,7 @@
       "Frischer Rosmarin",
       "Ein guter Schluck neutrales Pflanzenöl"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Trockentupfen",
@@ -2092,6 +2269,16 @@
      "zutaten": [
       "½ Lammkarree pro Person, Sehne bereits entfernt",
       "Salz, Pfeffer (erst zum Servieren)"
+     ],
+     "dazu": [
+      {
+       "titel": "Zitrus-Kräuter-Paste",
+       "text": "je 2–3 Zweige frischer Rosmarin, Thymian und Oregano (grob gehackt, ohne holzige Stiele) · 2–3 Zehen milder/junger Knoblauch, fein gehackt · Zesten einer halben Bio-Zitrone · Saft einer halben Bio-Zitrone · Olivenöl, sodass der Boden der Schale leicht benetzt ist. Alles vermischen und ins Fleisch einmassieren."
+      },
+      {
+       "titel": "Honig-Kräuter-Glasur",
+       "text": "optional : 1 EL Honig mit etwas Olivenöl und ein paar der übrigen Kräuter aus der Marinade (Oregano, Knoblauch, Rosmarin, Thymian) verrühren."
+      }
      ],
      "schritte": [
       {
@@ -2167,6 +2354,12 @@
       "1–2 TL Knoblauchgranulat, 1 TL Salz, 1 TL Pfeffer",
       "Grobes Meersalz und Pfeffer, für das Gemüse"
      ],
+     "dazu": [
+      {
+       "titel": "Döner-Gewürzmischung",
+       "text": "(Standardrezept statt Markenprodukt): 1 TL Paprikapulver, 1 TL Kreuzkümmel, 1 TL Oregano, ½ TL Thymian, ½ TL Knoblauchpulver, ½ TL Zwiebelpulver, eine Prise Chiliflocken, etwas Pfeffer — verrühren, 1–2 TL davon in die Marinade einrühren."
+      }
+     ],
      "schritte": [
       {
        "titel": "Fleisch parieren",
@@ -2223,6 +2416,20 @@
      "zutaten_titel": "Zutaten — pro Person",
      "zutaten": [
       "300 g Lammkeule pro Person, mit Knochen und Fettdeckel"
+     ],
+     "dazu": [
+      {
+       "titel": "Kräuter-Honig-Paste",
+       "text": "je 3 EL frischer Rosmarin, Salbei und Thymian (grob gehackt) · 3–4 Knoblauchzehen · 2 gehäufte TL grobes Meersalz · 1,5 EL Pfeffer · großzügig Olivenöl · Saft einer halben Zitrone · 1 EL Honig. Kräuter, Knoblauch, Salz und Pfeffer im Mörser grob zerstoßen, Öl und Zitronensaft einarbeiten, bis eine streichfähige Paste entsteht. Honig erst zum Schluss unterrühren."
+      },
+      {
+       "titel": "Für die Form",
+       "text": "2–3 zerdrückte Knoblauchzehen, ein paar Zweige Thymian und Rosmarin, ein Schluck günstiger Rotwein."
+      },
+      {
+       "titel": "Kräuterbutter-Mop",
+       "text": "Zerlassene Butter, ein paar Zweige Thymian und Rosmarin darin ziehen lassen."
+      }
      ],
      "schritte": [
       {
@@ -2297,6 +2504,7 @@
       "2 vorgegarte Rostbratwürste pro Person — die Qualität beeinflusst den Geschmack spürbar (hausgemacht vom Metzger schmeckt runder als Discounter-Ware), aber nicht, ob die Wurst aufplatzt",
       "Etwas neutrales Öl, zum Einfetten"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Einschneiden",
@@ -2364,6 +2572,7 @@
       "Ein Schuss Sahne",
       "Salz, Pfeffer (gerne eine Steakpfeffermischung), frisch geriebene Muskatnuss"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Zwiebel anschwitzen",
@@ -2420,6 +2629,12 @@
      "zutaten": [
       "1 Römersalatherz pro Person, längs halbiert, Strunk dran"
      ],
+     "dazu": [
+      {
+       "titel": "Balsamico-Honig-Dressing",
+       "text": "für ca. 4 Portionen : 1 EL Senf, 3 EL Honig, ein Schuss Balsamico-Essig, Salz, Pfeffer, Rapsöl oder Sonnenblumenöl (tröpfchenweise). Mengen nach Geschmack anpassen — mehr Senf für Schärfe, mehr Honig für Süße."
+      }
+     ],
      "schritte": [
       {
        "titel": "Dressing ansetzen",
@@ -2475,6 +2690,7 @@
       "Frischer Rosmarin",
       "Salz"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Pfanne vorheizen",
@@ -2528,6 +2744,7 @@
       "Ein Schluck Ahornsirup",
       "Salz"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Anbraten",
@@ -2583,6 +2800,7 @@
       "Salz, Pfeffer, etwas frisch geriebene Muskatnuss",
       "Parmesan, gerieben, zum Überbacken"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Kartoffeln vorbereiten",
@@ -2648,6 +2866,7 @@
       "Frischer Thymian und Rosmarin",
       "Salz, Pfeffer"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Vorbereiten",
@@ -2698,6 +2917,12 @@
       "Aubergine, in ca. 1 cm dicke Scheiben",
       "Gelbe und rote Paprika, grob gewürfelt",
       "Rote Zwiebeln, in Spalten"
+     ],
+     "dazu": [
+      {
+       "titel": "Ölfreie Marinade",
+       "text": "Balsamico-Essig, Sojasauce, Honig, Kräuter der Provence, etwas Wasser — verrühren."
+      }
      ],
      "schritte": [
       {
@@ -2756,6 +2981,7 @@
       "125 g weiche Butter",
       "Frische Kräuter (Schnittlauch, Petersilie), gehackt"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Knoblauch vorbereiten",
@@ -2812,6 +3038,12 @@
      "zutaten": [
       "1–2 mittelgroße Kartoffeln pro Person, gewaschen, mit Schale",
       "Öl, zum Beträufeln (großzügig — mehr Öl macht knuspriger)"
+     ],
+     "dazu": [
+      {
+       "titel": "Standard-Bratkartoffelgewürz",
+       "text": "1 EL Paprikapulver, 1 TL Zwiebelgranulat, 1 TL Knoblauchgranulat, 1 TL Salz, ½ TL Pfeffer — verrühren."
+      }
      ],
      "schritte": [
       {
@@ -2873,6 +3105,7 @@
       "1 Knoblauchzehe, gepresst",
       "Salz, Pfeffer"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Butter schmelzen",
@@ -2933,6 +3166,12 @@
       "Oregano",
       "Salz, Pfeffer"
      ],
+     "dazu": [
+      {
+       "titel": "Knoblauchöl",
+       "text": "Olivenöl mit geriebenem Knoblauch verrühren und kurz ziehen lassen."
+      }
+     ],
      "schritte": [
       {
        "titel": "Knoblauchöl ansetzen",
@@ -2990,6 +3229,12 @@
       "Ein paar Tropfen Balsamico-Essig",
       "Salz, Pfeffer",
       "Butter, Butterschmalz oder Knoblauchöl, zum Einreiben des Brots"
+     ],
+     "dazu": [
+      {
+       "titel": "Knoblauchöl",
+       "text": "Olivenöl mit geriebenem Knoblauch verrühren, kurz ziehen lassen."
+      }
      ],
      "schritte": [
       {
@@ -3053,6 +3298,12 @@
       "100 g Feta pro Person, in Würfel geschnitten (etwas kleiner als die Zucchinistreifen breit sind)",
       "Olivenöl"
      ],
+     "dazu": [
+      {
+       "titel": "Marinade",
+       "text": "1 TL Oregano, 1 Knoblauchzehe (gerieben), Schale und Saft einer halben Zitrone, Salz, Pfeffer, eine Prise Chiliflocken, ein Schuss Olivenöl — verrühren und über die Fetawürfel geben."
+      }
+     ],
      "schritte": [
       {
        "titel": "Zucchini hobeln",
@@ -3112,6 +3363,7 @@
       "200 g Weizenmehl",
       "200 g Maismehl (Polenta)"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Teig ansetzen",
@@ -3186,6 +3438,7 @@
       "Etwas Currypulver",
       "Salz, Pfeffer"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Mango vorbereiten",
@@ -3252,6 +3505,7 @@
       "Etwas getrocknete Chiliflocken",
       "Salz"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Bacon anbraten",
@@ -3328,6 +3582,7 @@
       "Paprikapulver edelsüß",
       "Optional: 1 rote Zwiebel, fein gewürfelt"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Dressing anrühren",
@@ -3398,6 +3653,7 @@
       "Pfeffer",
       "4 EL milde BBQ-Sauce"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Gurken & Zwiebel vorbereiten",
@@ -3467,6 +3723,7 @@
       "1 TL gehackte Petersilie",
       "1 TL gehackter Schnittlauch"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Mayo-Basis ansetzen",
@@ -3525,6 +3782,7 @@
       "1 TL Worcestershiresauce",
       "Salz, Pfeffer, Paprikapulver"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Zwiebel & Knoblauch andünsten",
@@ -3587,6 +3845,7 @@
       "1 Knoblauchzehe",
       "Salz, Pfeffer"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Basis anrühren",
@@ -3635,6 +3894,7 @@
       "1 TL Cognac",
       "Salz, Pfeffer"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Basis verrühren",
@@ -3684,6 +3944,7 @@
       "Schnittlauch, Basilikum, Petersilie, Oregano nach Wahl",
       "Grobes Meersalz"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Basis verrühren",
@@ -3733,6 +3994,7 @@
       "1 EL mittelscharfer Senf",
       "Salz, Pfeffer"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Orangensaft reduzieren",
@@ -3790,6 +4052,7 @@
       "1 TL Cognac (optional)",
       "1 TL geräuchertes Paprikapulver"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Basis verrühren",
@@ -3846,6 +4109,7 @@
       "Salz",
       "Etwas weißer Balsamico-Essig"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Basis würzen",
@@ -3907,6 +4171,7 @@
       "1/2 TL Kreuzkümmel",
       "Etwas Bier zum Ablöschen (optional)"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Dressing anrühren",
@@ -3977,6 +4242,7 @@
       "1 TL Paprikapulver",
       "2 EL Gewürzgurken-Relish"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Hackfleisch anbraten",
@@ -4052,6 +4318,7 @@
       "2 Herzen Romana-Salat, in Streifen",
       "1 Tüte Tortilla-Chips, grob zerkleinert"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Hackfleisch anbraten",
@@ -4118,6 +4385,7 @@
       "Saft von 1/2 Limette",
       "Etwas Petersilie zum Garnieren"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Zwiebel andünsten",
@@ -4185,6 +4453,7 @@
       "1 TL getrocknete Kräutermischung (z.B. Gartenkräuter)",
       "Salz, Pfeffer"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Speck auslassen",
@@ -4260,6 +4529,7 @@
       "1/2 TL Knoblauchpulver",
       "Salz"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Nudeln kochen",
@@ -4322,6 +4592,7 @@
       "400 g Schnittbohnen (grüne Bohnen), abgetropft",
       "2 EL neutrales Öl (optional)"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Marinade ansetzen",
@@ -4381,6 +4652,7 @@
       "12 Cannelloni-Nudeln (ungekocht)",
       "Ca. 12 Scheiben Bacon"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Füllung anmachen",
@@ -4442,6 +4714,7 @@
       "Ca. 12 Streifen Bacon",
       "Süße, sämige BBQ-Sauce zum Glasieren"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Hackfleisch würzen",
@@ -4503,6 +4776,7 @@
       "Etwas Chiliflocken oder BBQ-Rub",
       "Tortilla-Chips oder Brot zum Servieren"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Käse vorbereiten",
@@ -4555,6 +4829,7 @@
       "Etwas Salz",
       "Süße BBQ-Sauce zum Glasieren"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Keulen aufschneiden",
@@ -4610,6 +4885,7 @@
       "4 kräftige Grillwürste (z.B. mit Käsefüllung)",
       "Optional: einige Scheiben Käse, falls die Wurst nicht bereits gefüllt ist"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Blätterteig vorbereiten",
@@ -4663,6 +4939,7 @@
       "Ca. 12 Scheiben Bacon (3 pro Rolle)",
       "Etwas BBQ-Sauce zum Glasieren"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Hackfleisch würzen",
@@ -4722,6 +4999,7 @@
       "Frisch gemahlener Pfeffer",
       "Etwas neutrales Öl"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Vorbereiten",
@@ -4782,6 +5060,7 @@
       "Etwas Öl, zum Einfetten von Brett und Halterung",
       "Buchenholzscheite, zum Nachlegen"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Würzen & ziehen lassen — 1 Std",
@@ -4845,6 +5124,7 @@
       "Etwas Olivenöl",
       "1–2 EL würziger Steak-Rub"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Kartoffeln vorbereiten",
@@ -4904,6 +5184,7 @@
       "2 EL Ahornsirup (Stufe Amber oder dunkler)",
       "1–2 EL würziger Steak-Rub"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Glasur anrühren",
@@ -4959,6 +5240,7 @@
       "Etwas neutrales Öl, falls kein Baconfett vorhanden ist",
       "Ahornsirup zum Servieren"
      ],
+     "dazu": [],
      "schritte": [
       {
        "titel": "Bacon anbraten",
