@@ -269,6 +269,7 @@ for r in recipes:
 <script src="../../js/bewertungen.js"></script>
 <script src="../../js/nachgegrillt.js"></script>
 <script src="../../js/rezept.js"></script>
+<script src="../../js/zaehler.js"></script>
 </body>
 </html>
 '''

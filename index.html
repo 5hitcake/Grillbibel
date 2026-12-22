@@ -316,8 +316,8 @@
     <h2 class="h">Lokale Speicherung (Favoriten)</h2>
     <p>Wenn du Rezepte als Favorit markierst, wird diese Auswahl ausschließlich lokal in deinem Browser gespeichert (localStorage). Diese Daten verlassen deinen Browser nicht und werden nicht an mich oder Dritte übermittelt. Du kannst sie jederzeit über die Browser-Einstellungen löschen.</p>
 
-    <h2 class="h">Keine Cookies, kein Tracking</h2>
-    <p>Diese Seite setzt keine Cookies und keine Analyse- oder Tracking-Tools (z.B. Google Analytics) ein.</p>
+    <h2 class="h">Keine Cookies, anonymer Besucherzähler</h2>
+    <p>Diese Seite setzt keine Cookies und keine Tracking-Dienste (z.B. Google Analytics) ein. Um zu sehen, welche Rezepte beliebt sind, zähle ich lediglich Tagessummen: wie oft eine Seite geöffnet wurde, ob der Besuch z.B. von Instagram, TikTok, einer Suchmaschine oder direkt kam und wie oft ein Partnerlink angeklickt wurde. Der Zähler liegt bei Supabase (siehe „Bewertungen“). Dabei werden weder IP-Adresse noch Kennung im Zähler gespeichert und nichts auf deinem Gerät abgelegt; einzelne Besucher lassen sich nicht wiedererkennen. Beim Zählen wird deine IP-Adresse technisch bedingt an Supabase übertragen. Rechtsgrundlage ist mein berechtigtes Interesse an einer verständlichen Nutzungsübersicht (Art. 6 Abs. 1 lit. f DSGVO).</p>
 
     <h2 class="h">Bewertungen (Sterne)</h2>
     <p>Wenn du ein Rezept mit 1–5 Sternen bewertest, wird dein Rezeptbezug, die Bewertung und eine zufällig erzeugte, anonyme Kennung (keine Zuordnung zu deinem Namen oder deiner IP-Adresse) in einer Datenbank bei Supabase Inc. (970 Toa Payoh North #07-04, Singapur, mit Serverstandort in den USA) gespeichert. Die Kennung wird lokal in deinem Browser abgelegt (localStorage), damit du deine eigene Bewertung später ändern kannst. Rückschlüsse auf deine Identität sind mir damit nicht möglich. Die Durchschnittsbewertung aller Nutzer ist für jeden Besucher öffentlich einsehbar. Um Bewertungen und Nachgegrillt-Fotos anzuzeigen, verbindet sich dein Browser beim Öffnen der Seite mit Supabase und überträgt dabei technisch bedingt deine IP-Adresse.</p>
@@ -6166,6 +6166,7 @@
         rp.querySelectorAll('.method-panel').forEach(function(mp){ mp.hidden = true; });
       }
     }
+    if(id === 'page-produkte' && currentPageId !== id && window.grillbibelZaehle) window.grillbibelZaehle('seite', 'empfehlungen');
     currentPageId = id;
     if(!fromHistory){
       var url = (id === 'page-home') ? (location.pathname + location.search) : ('#' + id);
@@ -6366,4 +6367,5 @@
 })();
 </script>
 <script src="js/nachgegrillt.js"></script>
+<script src="js/zaehler.js"></script>
 

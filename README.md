@@ -27,6 +27,10 @@ Die Startseite wechselt täglich zwischen allen Rezepten mit Reel. Neue Instagra
 
 In Supabase in der Tabelle `grillbibel_cook_photos` beim Foto `approved` auf `true` setzen.
 
+## Besucherzähler
+
+`js/zaehler.js` erhöht Tagessummen in der Supabase-Tabelle `grillbibel_aufrufe` (keine personenbezogenen Daten). Die Übersicht kommt täglich per Telegram (Repo IGautomation, `grillbibel_einsendungen.py`). Eigene Besuche auslassen: im jeweiligen Browser einmal `https://diegrillbibel.de/?nichtzaehlen` öffnen.
+
 ## Eigene Domain
 
 Domain in den GitHub-Pages-Einstellungen eintragen. GitHub legt dabei die Datei `CNAME` an, und alle Adressen werden automatisch umgestellt.
