@@ -171,8 +171,7 @@ for r in recipes:
         variants = [panel_data(p, re.search(r'data-method="([^"]+)"', p).group(1)) for p in parts]
     else:
         variants = [panel_data(body, '')]
-    nr = re.search(r'Rezept (\d+)', text(re.search(r'<p class="recipe-eyebrow">(.*?)</p>', body, re.S).group(1)))
-    export.append({'url': r['url'], 'nr': nr.group(1) if nr else '', 'name': r['name'], 'kategorie': r['animal'],
+    export.append({'url': r['url'], 'name': r['name'], 'kategorie': r['animal'],
                    'kategorie_name': r['animalLabel'], 'dauer': r['durationLabel'], 'bild': r['image'],
                    'credit': r['credit'], 'beschreibung': dek,
                    'methoden': methods_of(r['page']),

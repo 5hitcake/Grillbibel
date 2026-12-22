@@ -47,7 +47,7 @@
 
   <div class="search-card">
     <div class="search-row">
-      <input id="searchInput" type="search" placeholder="Name oder Nr. 052" aria-label="Rezeptsuche">
+      <input id="searchInput" type="search" placeholder="Rezept suchen" aria-label="Rezeptsuche">
       <button id="searchBtn" type="button">Suchen</button>
     </div>
     <div class="filter-groups">
@@ -326,7 +326,7 @@
     <p>Über das Formular „Rezept einreichen“ kannst du ein Rezept mit Text, Link und Dateien (z.B. Fotos oder Video) schicken. Diese Angaben werden bei Supabase (siehe oben) gespeichert, um den Vorschlag zu bearbeiten. Damit neue Vorschläge bemerkt werden, werden sie zusätzlich als private Nachricht über den Dienst Telegram an den Betreiber der Seite geschickt. Hochgeladene Dateien liegen in einem privaten Speicherbereich, der nicht öffentlich einsehbar ist. Mit deiner Einwilligung können Rezept, Fotos und dein angegebener Name bzw. Instagram-Name auf dieser Website und auf Instagram veröffentlicht werden. Die E-Mail-Adresse ist freiwillig, dient nur für Rückfragen und wird nicht veröffentlicht.</p>
 
     <h2 class="h">Nachgegrillt-Fotos</h2>
-    <p>Auf jeder Rezeptseite kannst du ein Foto deines Ergebnisses schicken, auf Wunsch mit Name und Kommentar. Das Foto wird vor dem Hochladen in deinem Browser verkleinert, dabei werden Metadaten wie der Aufnahmeort entfernt. Gespeichert wird es bei Supabase (siehe oben). Öffentlich sichtbar ist es erst nach meiner Freigabe.</p>
+    <p>Auf jeder Rezeptseite kannst du ein Foto deines Ergebnisses schicken, auf Wunsch mit Name und Kommentar. Das Foto wird vor dem Hochladen in deinem Browser verkleinert, dabei werden Metadaten wie der Aufnahmeort entfernt. Gespeichert wird es bei Supabase (siehe oben), zusätzlich werden Foto, Name und Kommentar als private Nachricht über den Dienst Telegram an den Betreiber der Seite geschickt. Öffentlich sichtbar ist es erst nach meiner Freigabe.</p>
     <p>Deine Einwilligung zur Veröffentlichung kannst du jederzeit per E-Mail für die Zukunft widerrufen. Ich entferne die Inhalte dann.</p>
 
     <h2 class="h">Affiliate-Links</h2>
@@ -552,7 +552,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 001</p>
+  <p class="recipe-eyebrow">Grillbibel · Schwein</p>
   <h1 class="recipe-title-h1">Pulled&nbsp;Pork</h1>
   <p class="recipe-dek">Ein Fleisch, drei Wege. Grillmethode auswählen — Zutaten, Werkzeug und Ablauf unterscheiden sich mehr, als man denkt.</p>
 
@@ -736,7 +736,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 002</p>
+  <p class="recipe-eyebrow">Grillbibel · Rind</p>
   <h1 class="recipe-title-h1">Beef&nbsp;Brisket</h1>
   <p class="recipe-dek">Das dickste Stück auf der Karte — und das mit der meisten Geduld. Grillmethode wählen: Gasgrill, Kugelgrill oder Dutch Oven.</p>
 
@@ -922,7 +922,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 003</p>
+  <p class="recipe-eyebrow">Grillbibel · Rind</p>
   <h1 class="recipe-title-h1">Steak</h1>
   <p class="recipe-dek">Kurz, heiß, präzise. Grillmethode wählen: Gasgrill oder Kugelgrill — die Grundprinzipien gelten für beide.</p>
 
@@ -1075,7 +1075,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 004</p>
+  <p class="recipe-eyebrow">Grillbibel · Schwein</p>
   <h1 class="recipe-title-h1">Spare&nbsp;Ribs</h1>
   <p class="recipe-dek">Grillmethode wählen — Gasgrill und Kugelgrill nutzen hier zwei komplett unterschiedliche Abläufe.</p>
 
@@ -1258,7 +1258,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 005</p>
+  <p class="recipe-eyebrow">Grillbibel · Schwein</p>
   <h1 class="recipe-title-h1">Nackensteaks</h1>
   <p class="recipe-dek">Der Grillabend-Klassiker — mit zwei selbstgemachten Marinaden statt vormarinierter Supermarktware. Grillmethode wählen.</p>
 
@@ -1402,7 +1402,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 006</p>
+  <p class="recipe-eyebrow">Grillbibel · Schwein</p>
   <h1 class="recipe-title-h1">Schichtfleisch</h1>
   <p class="recipe-dek">Ein Topf, viele Schichten — Fleisch, Paprika und Zwiebeln senkrecht gestapelt, von Bacon umhüllt, butterzart geschmort. Nur im Dutch Oven, egal ob auf Gas oder Kohle.</p>
 
@@ -1467,6 +1467,88 @@
 </div>
 
 <!-- ============================================================ -->
+<!-- SCHASCHLIK PAGE -->
+<!-- ============================================================ -->
+<div class="page" id="page-schaschlik" hidden>
+<div class="side">
+<div class="wrap-narrow">
+
+  <div class="topbar">
+    <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
+    <button class="home-link" data-home>← Zur Startseite</button>
+  </div>
+
+  <p class="recipe-eyebrow">Grillbibel · Schwein</p>
+  <h1 class="recipe-title-h1">Schaschlik</h1>
+  <p class="recipe-dek">Schweinenacken, Zwiebeln, Glut: Schaschlik nach traditioneller Art. Einen Tag mariniert, kompakt gespießt und direkt über der Holzkohle gegrillt, dazu Zwiebelsalat und Essig-Dip.</p>
+
+  <div class="recipe-page" data-recipe="schaschlik">
+
+    <img loading="lazy" class="hero-img" src="schaschlik.jpg" alt="Saftige Schaschlikspieße vom Holzkohlegrill mit Zwiebelsalat">
+    <div class="meta-bar">
+      <div class="meta-item"><p class="meta-label">Gesamtdauer</p><p class="meta-value">~1 Std + 24 Std</p></div>
+      <div class="meta-item"><p class="meta-label">Aktive Arbeit</p><p class="meta-value">~45 Min</p></div>
+      <div class="meta-item"><p class="meta-label">Kerntemperatur</p><p class="meta-value">70–72 °C</p></div>
+      <div class="meta-item"><p class="meta-label">Menge</p><p class="meta-value">250 g / Person</p></div>
+    </div>
+
+    <div class="tip-box"><strong>Gut zu wissen:</strong> Fleisch und Zwiebeln im Verhältnis zwei zu eins sind die Basis der Marinade. Säure macht das Fleisch zart, zu viel davon oder zu langes Marinieren macht es matschig.</div>
+
+    <section>
+      <h2 class="h">Zutaten <span class="h-sub">— für 4 Personen</span></h2>
+      <ul class="plain">
+        <li>1 kg Schweinenacken ohne Knochen, gut marmoriert</li>
+        <li>500 g Zwiebeln, in feinen Ringen</li>
+        <li>3 sehr reife Tomaten, klein gewürfelt</li>
+        <li>15 g Salz</li>
+        <li>½ TL Cayennepfeffer</li>
+        <li>Schwarzer Pfeffer, frisch gemahlen und reichlich</li>
+        <li>1–2 Knoblauchzehen, fein gehackt</li>
+        <li>1 kleine Handvoll Thymianzweige</li>
+        <li>3 Lorbeerblätter, klein gebrochen</li>
+        <li>1 EL Essigessenz (25 %), alternativ 3 EL Zitronensaft</li>
+        <li>100 ml Mineralwasser mit Kohlensäure</li>
+      </ul>
+      <div class="tip-box"><strong>Zwiebelsalat:</strong> 500 g rote oder weiße Zwiebeln in feinen Ringen, 1 Handvoll glatte Petersilie, 1 TL Salz, Pfeffer, 1 Prise Zucker, 1 EL Essigessenz (25 %) mit 4 EL Wasser verdünnt. Gern mehr Zwiebeln nehmen, traditionell kommt genauso viel Zwiebel wie Fleisch auf den Tisch.<br><br><strong>Essig-Dip:</strong> 1 EL Essigessenz (25 %) mit 5 EL Wasser verrühren, oder Zitronensaft nehmen.</div>
+      <div class="tip-box"><strong>Achtung:</strong> Essigessenz ist stark ätzend. Nie pur probieren, immer verdünnen und von Kindern fernhalten.</div>
+    </section>
+
+    <section>
+      <h2 class="h">Werkzeug</h2>
+      <ul class="plain tools-list">
+        <li>Scharfes, langes Messer</li>
+        <li>Große Schüssel mit Abdeckung <span class="badge">oder Vakuumierer</span></li>
+        <li>4–6 flache Metallspieße</li>
+        <li>Holzkohlegrill <span class="badge">Gasgrill geht auch</span></li>
+        <li>Grillhandschuhe</li>
+        <li>Kerntemperatur-Fühler</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="h">Zubereitung</h2>
+      <ol class="steps">
+        <li><p class="step-title">Zwiebeln kneten</p><div class="step-body"><p>Zwiebelringe mit Salz, Cayennepfeffer und viel schwarzem Pfeffer in eine große Schüssel geben. Mit den Händen kräftig durchkneten, bis der Saft austritt.</p></div></li>
+        <li><p class="step-title">Marinade fertig mischen</p><div class="step-body"><p>Tomatenwürfel, Knoblauch, Thymian und Lorbeer untermischen. Die Kräuter dürfen grob bleiben, sie kommen vor dem Grillen wieder herunter.</p></div></li>
+        <li><p class="step-title">Fleisch zuschneiden</p><div class="step-body"><p>Knochenhaut und harte, knorpelige Fettstücke entfernen, das übrige Fett bleibt dran. Den Nacken in gleichmäßige, grobe Würfel von ca. 4 cm schneiden. Leicht angefroren geht das einfacher.</p></div></li>
+        <li><p class="step-title">Marinieren — 24 Std</p><div class="step-body"><p>Fleisch mit der Marinade vermengen. Essigessenz zuerst mit dem Mineralwasser verdünnen, dann darübergeben und alles gut mischen. Abgedeckt oder vakuumiert 24 Std in den Kühlschrank stellen.</p></div></li>
+        <li><p class="step-title">Zwiebelsalat ansetzen</p><div class="step-body"><p>Vor dem Grillen alle Zutaten für den Zwiebelsalat mischen und durchziehen lassen.</p></div></li>
+        <li><p class="step-title">Aufspießen</p><div class="step-body"><p>Zwiebeln, Tomaten und Kräuter vom Fleisch abstreifen, sie würden verbrennen. Fettere und magere Stücke abwechselnd und dicht an dicht auf die Spieße stecken, ohne dass etwas herunterhängt.</p></div></li>
+        <li><p class="step-title">Glut vorbereiten</p><div class="step-body"><p>Holzkohle durchglühen lassen und als gleichmäßiges, heißes Glutbett verteilen. Beim Gasgrill auf hoher Stufe vorheizen.</p></div></li>
+        <li><p class="step-title">Grillen — ca. 12–15 Min</p><div class="step-body"><p>Spieße direkt über der Glut grillen und regelmäßig drehen, bis sie rundum braun sind und einzelne dunkle Stellen haben. Tropft Fett in die Glut und schlagen Flammen hoch, die Spieße kurz zur Seite nehmen. Fettbrand nie mit Wasser löschen.</p></div></li>
+        <li><p class="step-title">Kerntemperatur prüfen</p><div class="step-body"><p>Fertig bei <span class="temp-tag">70–72 °C</span>. Der Nacken bleibt durch sein Fett trotzdem saftig.</p></div></li>
+        <li><p class="step-title">Servieren</p><div class="step-body"><p>Mit Handschuh vom heißen Metallspieß ziehen und sofort mit Zwiebelsalat und Essig-Dip servieren.</p></div></li>
+      </ol>
+    </section>
+
+  </div>
+
+  <div class="recipe-footer">Grillbibel — Rezept in eigenen Worten aufbereitet, Mengen auf 4 Personen umgerechnet. Inspiriert vom Video <a href="https://www.youtube.com/watch?v=FFxjSCHyXQ4" target="_blank" rel="noopener noreferrer">„So geht Schaschlik“ von Einfach Grillen</a>.</div>
+</div>
+</div>
+</div>
+
+<!-- ============================================================ -->
 <!-- BURGER PATTIES PAGE -->
 <!-- ============================================================ -->
 <div class="page" id="page-patties" hidden>
@@ -1478,7 +1560,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 007</p>
+  <p class="recipe-eyebrow">Grillbibel · Rind</p>
   <h1 class="recipe-title-h1">Burger&nbsp;Patties</h1>
   <p class="recipe-dek">Nur das Patty selbst — Fleischauswahl, Würzen, Wolfen, Formen und Grillen. Was am Ende auf den Burger kommt, bleibt komplett euch überlassen.</p>
 
@@ -1559,7 +1641,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 008</p>
+  <p class="recipe-eyebrow">Grillbibel · Geflügel</p>
   <h1 class="recipe-title-h1">Chicken&nbsp;Wings</h1>
   <p class="recipe-dek">Fingerfood-Klassiker mit drei Saucen-Varianten — von der Fertigsauce bis zur komplett selbstgemachten Glaze. Jeder findet was.</p>
 
@@ -1702,7 +1784,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 009</p>
+  <p class="recipe-eyebrow">Grillbibel · Geflügel</p>
   <h1 class="recipe-title-h1">Ganzes&nbsp;Hähnchen</h1>
   <p class="recipe-dek">Vier Zubereitungsarten, gleiche Grundidee — wählt nach Ausrüstung und Vorliebe.</p>
 
@@ -1919,7 +2001,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 010</p>
+  <p class="recipe-eyebrow">Grillbibel · Geflügel</p>
   <h1 class="recipe-title-h1">Pulled&nbsp;Chicken</h1>
   <p class="recipe-dek">Schmeckt fast wie Pulled Pork, ist aber deutlich schneller fertig und günstiger. Kurz angrillt auf dem Gasgrill, dann im Dutch Oven fertig geschmort.</p>
 
@@ -1994,7 +2076,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 011</p>
+  <p class="recipe-eyebrow">Grillbibel · Geflügel</p>
   <h1 class="recipe-title-h1">Putenbrust</h1>
   <p class="recipe-dek">Mager, schnell und leicht trocken, wenn man's falsch macht. Mit der richtigen Schnitttechnik und kurzer Grillzeit wird sie butterzart.</p>
 
@@ -2194,7 +2276,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 012</p>
+  <p class="recipe-eyebrow">Grillbibel · Fisch & Meer</p>
   <h1 class="recipe-title-h1">Lachs&nbsp;vom&nbsp;Grill</h1>
   <p class="recipe-dek">Auf dem Gasgrill mit Plancha und reiner Zeitmethode, auf dem Holzkohlegrill klassisch nach Fingergefühl — beides schnell, beides ohne viel Aufwand.</p>
 
@@ -2398,7 +2480,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 013</p>
+  <p class="recipe-eyebrow">Grillbibel · Sonstiges</p>
   <h1 class="recipe-title-h1">Lammlachs</h1>
   <p class="recipe-dek">Lammrücken ohne Silberhaut — auf dem Gasgrill klassisch mit Karo-Branding, auf dem Kohle-/Kamadogrill als schnelles Fingerfood mit schwarzem Knoblauch und frischer Minze.</p>
 
@@ -2548,7 +2630,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 014</p>
+  <p class="recipe-eyebrow">Grillbibel · Sonstiges</p>
   <h1 class="recipe-title-h1">Lammkarree</h1>
   <p class="recipe-dek">Rack of Lamb: auf dem Gasgrill klassisch mit Kräuter-Marinade, auf dem Kohlegrill mit Zitrus-Kräuter-Paste und Honig-Glasur zum perfekten Fingerfood.</p>
 
@@ -2702,7 +2784,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 015</p>
+  <p class="recipe-eyebrow">Grillbibel · Sonstiges</p>
   <h1 class="recipe-title-h1">Lammkeule</h1>
   <p class="recipe-dek">Auf dem Gasgrill komplett mit Gemüsebett aus dem Bräter, auf dem Kohlegrill Low & Slow mit Kräuter-Honig-Paste — beides führt zu butterzartem Ergebnis, nur der Weg ist ein anderer.</p>
 
@@ -2851,7 +2933,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 016</p>
+  <p class="recipe-eyebrow">Grillbibel · Fisch & Meer</p>
   <h1 class="recipe-title-h1">Garnelen-Spieße</h1>
   <p class="recipe-dek">Mit Kopf und Schale auf dem Holzkohlegrill — aufgespießt statt lose auf dem Rost, damit sie nicht zwischen die Stäbe fallen. Schnell mariniert, in wenigen Minuten fertig.</p>
 
@@ -2925,7 +3007,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 017</p>
+  <p class="recipe-eyebrow">Grillbibel · Fisch & Meer</p>
   <h1 class="recipe-title-h1">Garnelen-Pfännchen</h1>
   <p class="recipe-dek">Kein Vorgaren nötig: rohe Garnelen mit Zwiebel, Tomate und Knoblauch vermengt, in kleinen Pfannen direkt auf dem heißen Grill fertig — perfekte Vorspeise, während nebenbei die Steaks warten.</p>
 
@@ -2999,7 +3081,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 018</p>
+  <p class="recipe-eyebrow">Grillbibel · Sonstiges</p>
   <h1 class="recipe-title-h1">Bratwurst-Klassiker</h1>
   <p class="recipe-dek">Klassisch direkt gegrillt schlägt jede komplizierte Methode — mit ein paar Kniffen gegen das Aufplatzen und zwei hartnäckigen Mythen, die sich im Test nicht bestätigt haben.</p>
 
@@ -3066,7 +3148,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 019</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Mac and Cheese</h1>
   <p class="recipe-dek">Vom Grill statt aus dem Ofen — in der Gusspfanne cremig gerührt und goldbraun überbacken. Perfekt, um den Kühlschrank nach Käseresten zu durchsuchen.</p>
 
@@ -3135,7 +3217,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 020</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Gegrillte Salatherzen</h1>
   <p class="recipe-dek">Kurz angegrillt für ein nussiges Röstaroma, dazu ein cremiges Balsamico-Honig-Dressing, das nicht ausflockt.</p>
 
@@ -3197,7 +3279,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 021</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Rosmarinkartoffeln</h1>
   <p class="recipe-dek">Denkbar einfach: kleine Kartoffeln in der Gusspfanne goldbraun gebraten, mit frischem Rosmarin erst zum Schluss.</p>
 
@@ -3259,7 +3341,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 022</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Gegrillter Mais</h1>
   <p class="recipe-dek">In Butter geschwenkt, mit Knoblauch, frischen Kräutern und einem Schuss Ahornsirup zum Schluss — deutlich attraktiver als der Klassiker vom Kolben.</p>
 
@@ -3323,7 +3405,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 023</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Gefüllte Backkartoffeln</h1>
   <p class="recipe-dek">Die klassische Ofenkartoffel neu gedacht: Quark-Gemüse-Füllung statt Sour-Cream-Klecks, mit Parmesan überbacken.</p>
 
@@ -3394,7 +3476,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 024</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Ofenfeta</h1>
   <p class="recipe-dek">Feta wird auf dem Grill butterweich, umgeben von Tomaten, Kräutern und Knoblauchöl — ein Selbstläufer als Vorspeise.</p>
 
@@ -3458,7 +3540,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 025</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Grillgemüse aus dem Lochwok</h1>
   <p class="recipe-dek">Ölfrei mariniert statt in Öl gegart — dadurch kein Qualmen und kein Anbrennen im Lochwok, dafür würziges Röstaroma auf allen Seiten.</p>
 
@@ -3523,7 +3605,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 026</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Knoblauchbutter-Baguette</h1>
   <p class="recipe-dek">Der Knoblauch wird vorher als ganze Knolle geröstet, bevor er in die Kräuterbutter wandert — dadurch verliert er seine Schärfe und wird süßlich-mild.</p>
 
@@ -3592,7 +3674,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 027</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Tornado-Kartoffeln</h1>
   <p class="recipe-dek">Vom Jahrmarkt bekannt, spiralförmig aufgeschnitten auf den Spieß — auf dem Grill genauso knusprig wie aus der Fritteuse, nur ohne Frittieren.</p>
 
@@ -3658,7 +3740,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 028</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Karamellisierte Möhren</h1>
   <p class="recipe-dek">In Honig-Butter mit Knoblauch angeschwitzt, dann im Grill fertig gegart — schmeckt selbst Möhren-Skeptikern.</p>
 
@@ -3724,7 +3806,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 029</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Feta-Pfännchen</h1>
   <p class="recipe-dek">Feta mit Tomaten, Zwiebeln und Knoblauchöl im eigenen Pfännchen überbacken — als Vorspeise oder Beilage, ganz nach Belieben dosiert.</p>
 
@@ -3790,7 +3872,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 030</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Gegrilltes Brot mit Burrata</h1>
   <p class="recipe-dek">Geröstetes Brot, cremige Burrata, geschmorte Tomaten und ein paar Tropfen Balsamico — schnell gemacht, sieht aber nach mehr aus.</p>
 
@@ -3860,7 +3942,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 031</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Zucchini-Feta-Spieße</h1>
   <p class="recipe-dek">Mariniertes Fetawürfelchen in hauchdünne Zucchinistreifen eingerollt und kurz angebraten — kleine Häppchen mit großem Geschmack.</p>
 
@@ -3926,7 +4008,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 032</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Maisbrot</h1>
   <p class="recipe-dek">Cornbread im Dutch-Oven-Deckel gebacken — außen eine schöne braune Kruste, innen saftig. Ohne Gehzeit, dank Backpulver ruckzuck fertig.</p>
 
@@ -4000,7 +4082,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 033</p>
+  <p class="recipe-eyebrow">Grillbibel · Soßen</p>
   <h1 class="recipe-title-h1">Mango-Chili-Mayo</h1>
   <p class="recipe-dek">Ganz ohne Grill, in 5 Minuten püriert — fruchtig-scharfe Dip-Sauce, die zu praktisch allem Gegrillten passt.</p>
 
@@ -4069,7 +4151,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 034</p>
+  <p class="recipe-eyebrow">Grillbibel · Soßen</p>
   <h1 class="recipe-title-h1">Kentucky-Bourbon-Bacon-BBQ-Sauce</h1>
   <p class="recipe-dek">Lang eingekocht mit Bourbon, Melasse und knusprigem Bacon — eine dickflüssige, rauchig-süße Sauce mit ordentlich Tiefe.</p>
 
@@ -4142,7 +4224,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 035</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Bunter Käsesalat</h1>
   <p class="recipe-dek">Drei Käsesorten, knackiges Gemüse und ein cremiges Joghurt-Dressing — die perfekte kühle Beilage ohne Grill.</p>
 
@@ -4216,7 +4298,7 @@
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
 
-  <p class="recipe-eyebrow">Grillbibel · Rezept 036</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">BBQ-Gurkensalat</h1>
   <p class="recipe-dek">Entwässerte Gurken, ein würziges BBQ-Dressing und frischer Dill — eine intensive, nie wässrige Beilage zum Grillgut.</p>
 
@@ -4286,7 +4368,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 037</p>
+  <p class="recipe-eyebrow">Grillbibel · Soßen</p>
   <h1 class="recipe-title-h1">Mayo-Zitronen-Kräuter-Soße</h1>
   <p class="recipe-dek">Selbstgemachte Mayonnaise, aufgefrischt mit Zitrone, Quark und frischen Kräutern — leicht und cremig zugleich.</p>
   <div class="recipe-page" data-recipe="mayozitronensauce">
@@ -4343,7 +4425,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 038</p>
+  <p class="recipe-eyebrow">Grillbibel · Soßen</p>
   <h1 class="recipe-title-h1">Gekochte Tomaten-BBQ-Soße</h1>
   <p class="recipe-dek">Karamellisierte Zwiebeln, Tomatenmark und ein Schuss Cognac — eine klassische, sämige Grillsoße zum Selberkochen.</p>
   <div class="recipe-page" data-recipe="gekochtebbqsauce">
@@ -4404,7 +4486,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 039</p>
+  <p class="recipe-eyebrow">Grillbibel · Soßen</p>
   <h1 class="recipe-title-h1">Honig-Senf-Soße</h1>
   <p class="recipe-dek">Grobkörniger Senf, flüssiger Honig und frische Kräuter — in fünf Minuten angerührt, mit ordentlich Kick.</p>
   <div class="recipe-page" data-recipe="honigsenfsauce">
@@ -4457,7 +4539,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 040</p>
+  <p class="recipe-eyebrow">Grillbibel · Soßen</p>
   <h1 class="recipe-title-h1">Frischkäse-Cognac-Dip</h1>
   <p class="recipe-dek">Frischkäse und Crème fraîche mit einem Spritzer Ketchup und Cognac — leicht säuerlich und schnell gemacht.</p>
   <div class="recipe-page" data-recipe="frischkaesecognacdip">
@@ -4507,7 +4589,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 041</p>
+  <p class="recipe-eyebrow">Grillbibel · Soßen</p>
   <h1 class="recipe-title-h1">Kräuter-Joghurt-Dip</h1>
   <p class="recipe-dek">Naturjoghurt, saure Sahne und eine große Portion frischer Kräuter — erfrischend leicht zu jedem Grillgut.</p>
   <div class="recipe-page" data-recipe="kraueterjoghurtdip">
@@ -4558,7 +4640,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 042</p>
+  <p class="recipe-eyebrow">Grillbibel · Soßen</p>
   <h1 class="recipe-title-h1">Orangen-Senf-Soße (vegan)</h1>
   <p class="recipe-dek">Eingekochter Orangensaft trifft auf zwei Senfsorten und Marmelade — eine fruchtig-würzige, komplett pflanzliche Soße.</p>
   <div class="recipe-page" data-recipe="orangensenfsauce">
@@ -4612,7 +4694,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 043</p>
+  <p class="recipe-eyebrow">Grillbibel · Soßen</p>
   <h1 class="recipe-title-h1">Rauchige Cocktail-Soße (vegan)</h1>
   <p class="recipe-dek">Vegane Mayonnaise, Ketchup und geräuchertes Paprikapulver — der klassische Cocktail-Sauce-Geschmack, komplett pflanzlich.</p>
   <div class="recipe-page" data-recipe="rauchigecocktailsauce">
@@ -4664,7 +4746,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 044</p>
+  <p class="recipe-eyebrow">Grillbibel · Soßen</p>
   <h1 class="recipe-title-h1">Curry-Ananas-Soße (vegan)</h1>
   <p class="recipe-dek">Cremig durch vegane Frischkäse- und Sahne-Alternativen, fruchtig durch frische Ananas — mild-süß mit Currywürze.</p>
   <div class="recipe-page" data-recipe="curryananassauce">
@@ -4719,7 +4801,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 045</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Texas-BBQ-Kartoffelsalat mit Bacon</h1>
   <p class="recipe-dek">Salzkartoffeln in würzigem BBQ-Dressing, grüne Bohnen, rote Zwiebelringe und ordentlich knuspriger Bacon obenauf.</p>
   <div class="recipe-page" data-recipe="texasbbqkartoffelsalat">
@@ -4783,7 +4865,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 046</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Cheeseburger-Kartoffelsalat</h1>
   <p class="recipe-dek">Krosses Hackfleisch, Cheddar, Essiggurken und ein Big-Mac-inspiriertes Dressing — der Kartoffelsalat für Burger-Fans.</p>
   <div class="recipe-page" data-recipe="cheeseburgerkartoffelsalat">
@@ -4848,7 +4930,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 047</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Mexikanischer Hackfleisch-Salat</h1>
   <p class="recipe-dek">Krosses Hackfleisch, Kidneybohnen, Mais und ein cremiges Avocado-Dressing — mit Tortilla-Chips für den Crunch.</p>
   <div class="recipe-page" data-recipe="mexikanischerhackfleischsalat">
@@ -4913,7 +4995,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 048</p>
+  <p class="recipe-eyebrow">Grillbibel · Soßen</p>
   <h1 class="recipe-title-h1">Bier-BBQ-Sauce</h1>
   <p class="recipe-dek">Dunkles Bier und ein Schuss Cola geben dieser Tomaten-Sauce Tiefe — abgerundet mit Honig, Limette und einem Spritzer Tabasco.</p>
   <div class="recipe-page" data-recipe="bierbbqsauce">
@@ -4973,7 +5055,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 049</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Berliner Kartoffelsalat mit Fleischwurst</h1>
   <p class="recipe-dek">Kartoffeln, jede Menge Eier, Fleischwurst und knuspriger Speck in cremiger Mayonnaise — der klassische, herzhafte Berliner Kartoffelsalat.</p>
   <div class="recipe-page" data-recipe="berlinerkartoffelsalat">
@@ -5036,7 +5118,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 050</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Balkan-Nudelsalat</h1>
   <p class="recipe-dek">Ajvar, Mayonnaise und Crème fraîche machen aus kleinen Nudeln, Paprika und Mais einen würzig-cremigen Nudelsalat mit Kick.</p>
   <div class="recipe-page" data-recipe="balkannudelsalat">
@@ -5097,7 +5179,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 051</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Schnittbohnensalat mit roten Zwiebeln</h1>
   <p class="recipe-dek">Ein klassischer, schnell gemachter Bohnensalat mit Essig-Zwiebel-Marinade — die frische, säuerliche Beilage zu deftigem Grillgut.</p>
   <div class="recipe-page" data-recipe="bohnensalat">
@@ -5151,7 +5233,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 052</p>
+  <p class="recipe-eyebrow">Grillbibel · Sonstiges</p>
   <h1 class="recipe-title-h1">Shotgun Shells</h1>
   <p class="recipe-dek">Cannelloni-Nudeln, gefüllt mit würzigem Hackfleisch und Cheddar, in Bacon gewickelt — deftiges Fingerfood direkt vom Grill.</p>
   <div class="recipe-page" data-recipe="shotgunshells">
@@ -5208,7 +5290,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 053</p>
+  <p class="recipe-eyebrow">Grillbibel · Sonstiges</p>
   <h1 class="recipe-title-h1">Moink Balls</h1>
   <p class="recipe-dek">Hackfleischbällchen mit einem Käsekern, komplett in Bacon eingewickelt — saftiges Fingerfood mit Käseüberraschung.</p>
   <div class="recipe-page" data-recipe="moinkballs">
@@ -5262,7 +5344,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 054</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Gegrillter Käse mit Knoblauch und Honig</h1>
   <p class="recipe-dek">Brie oder Camembert wird auf dem Grill cremig-warm und bekommt mit Knoblauch, Honig und Chili den perfekten Dip-Charakter.</p>
   <div class="recipe-page" data-recipe="grillkaese">
@@ -5314,7 +5396,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 055</p>
+  <p class="recipe-eyebrow">Grillbibel · Geflügel</p>
   <h1 class="recipe-title-h1">Butterfly-Hähnchenkeulen</h1>
   <p class="recipe-dek">Aufgeklappte Hähnchenkeulen, innen gewürzt und außen glasiert — so wird auch günstiges Hähnchen schön saftig und knusprig.</p>
   <div class="recipe-page" data-recipe="butterflydrumsticks">
@@ -5367,7 +5449,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 056</p>
+  <p class="recipe-eyebrow">Grillbibel · Sonstiges</p>
   <h1 class="recipe-title-h1">Würstchen im Blätterteig-Schlafrock</h1>
   <p class="recipe-dek">Kräftige Grillwurst, in knusprigen Blätterteig gewickelt und direkt auf dem Grill gebacken — einfaches Fingerfood mit großem Effekt.</p>
   <div class="recipe-page" data-recipe="wurstschlafrock">
@@ -5416,7 +5498,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 057</p>
+  <p class="recipe-eyebrow">Grillbibel · Sonstiges</p>
   <h1 class="recipe-title-h1">Chili-Cheese-Bacon-Rolls</h1>
   <p class="recipe-dek">Würziges Hackfleisch mit Jalapeños und Käse, in Bacon gerollt und mit BBQ-Sauce glasiert — schnelles, würziges Fingerfood vom Gasgrill.</p>
   <div class="recipe-page" data-recipe="chilicheesebaconrolls">
@@ -5471,7 +5553,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 058</p>
+  <p class="recipe-eyebrow">Grillbibel · Rind</p>
   <h1 class="recipe-title-h1">Cowboy-Steak vom Holzkohlegrill</h1>
   <p class="recipe-dek">Ein dickes Rib-Eye mit kurzem Knochen, direkt über glühender Kohle gegrillt — ganz ohne Deckel, ganz ohne Angst vor der offenen Flamme.</p>
   <div class="recipe-page" data-recipe="cowboysteak">
@@ -5539,7 +5621,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 059</p>
+  <p class="recipe-eyebrow">Grillbibel · Fisch & Meer</p>
   <h1 class="recipe-title-h1">Flammlachs vom Holzfeuer</h1>
   <p class="recipe-dek">Lachs, auf ein Brett geschraubt und schräg neben ein kleines Buchenholzfeuer gestellt — langsam durchgezogen statt gegrillt, fast wie leicht geräucherter Graved Lachs.</p>
   <div class="recipe-page" data-recipe="flammlachs">
@@ -5595,7 +5677,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 060</p>
+  <p class="recipe-eyebrow">Grillbibel · Beilagen</p>
   <h1 class="recipe-title-h1">Kartoffel-Bacon-Spieße</h1>
   <p class="recipe-dek">Dünne Kartoffelscheiben und Bacon im Wechsel aufgespießt, erst direkt angegrillt und dann auf der Plancha fertiggegart — außen knusprig, innen cremig.</p>
   <div class="recipe-page" data-recipe="kartoffelbaconspiesse">
@@ -5649,7 +5731,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 061</p>
+  <p class="recipe-eyebrow">Grillbibel · Sonstiges</p>
   <h1 class="recipe-title-h1">Bacon-Grillfackeln mit Ahornsirup-Glasur</h1>
   <p class="recipe-dek">Bacon, um einen Spieß gewickelt und in einer BBQ-Ahornsirup-Glasur gewendet — der selbstgemachte Ersatz für die Grillfackel aus dem Supermarkt.</p>
   <div class="recipe-page" data-recipe="baconfackeln">
@@ -5702,7 +5784,7 @@
     <button class="brand" data-home><span class="flame">🔥</span> Grillbibel</button>
     <button class="home-link" data-home>← Zur Startseite</button>
   </div>
-  <p class="recipe-eyebrow">Grillbibel · Rezept 062</p>
+  <p class="recipe-eyebrow">Grillbibel · Sonstiges</p>
   <h1 class="recipe-title-h1">Bacon-Pancakes mit Ahornsirup</h1>
   <p class="recipe-dek">Knuspriger Bacon direkt auf der Plancha mit Pancake-Teig übergossen — fluffig-süß mit herzhaftem Kick, serviert mit Ahornsirup.</p>
   <div class="recipe-page" data-recipe="baconpancakes">
@@ -5790,6 +5872,7 @@
     { name:"Spare Ribs", url:"spare-ribs", animal:"schwein", animalLabel:"Schwein", methods:["gas","kohle","dutch"], duration:"lang", durationLabel:"3,5–6 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-ribs", image:"ribs.jpg" },
     { name:"Nackensteaks", url:"nackensteaks", animal:"schwein", animalLabel:"Schwein", methods:["gas","kohle"], duration:"mittel", durationLabel:"1,5–2 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-nackensteaks", image:"nackensteaks-gas.jpg" },
     { name:"Schichtfleisch", url:"schichtfleisch", animal:"schwein", animalLabel:"Schwein", methods:["dutch"], duration:"mittel", durationLabel:"~3,5–4 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-schichtfleisch", image:"schichtfleisch.jpg" },
+    { name:"Schaschlik", url:"schaschlik", animal:"schwein", animalLabel:"Schwein", methods:["kohle","gas"], duration:"lang", durationLabel:"~1 Std + 24 Std Marinieren", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-schaschlik", image:"schaschlik.jpg" },
     { name:"Chicken Wings", url:"chicken-wings", animal:"gefluegel", animalLabel:"Geflügel", methods:["gas","kohle"], duration:"mittel", durationLabel:"~1–1,5 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-wings", image:"wings.jpg" },
     { name:"Ganzes Hähnchen", url:"ganzes-haehnchen", animal:"gefluegel", animalLabel:"Geflügel", methods:["gas","kohle"], duration:"mittel", durationLabel:"~1–1,5 Std", difficulty:"mittel", difficultyLabel:"Mittel", status:"live", page:"page-haehnchen", image:"haehnchen.jpg" },
     { name:"Pulled Chicken", url:"pulled-chicken", animal:"gefluegel", animalLabel:"Geflügel", methods:["gas","dutch"], duration:"lang", durationLabel:"~2,5–3 Std", difficulty:"leicht", difficultyLabel:"Leicht", status:"live", page:"page-pulledchicken", image:"pulledchicken.jpg" },
@@ -5903,14 +5986,6 @@
   function recipeUrl(r){ return 'rezepte/' + (r.url || recipeSlug(r)) + '/'; }
   function recipeByPage(id){ return recipes.filter(function(r){ return r.page === id; })[0]; }
 
-  function recipeNumber(r){
-    if(r.nr === undefined){
-      var eb = document.querySelector('#' + r.page + ' .recipe-eyebrow');
-      var m = eb && eb.textContent.match(/Rezept\s+(\d+)/);
-      r.nr = m ? m[1] : '';
-    }
-    return r.nr;
-  }
   /* Kategorien, für die es noch kein Rezept gibt */
   function isEmptyCategory(a){ return !recipes.some(function(r){ return r.animal === a; }); }
 
@@ -5921,8 +5996,6 @@
     if(state.difficulty.size && !state.difficulty.has(r.difficulty)) return false;
     if(state.favOnly && !favorites.has(r.page)) return false;
     if(state.q){
-      var num = state.q.match(/^(?:rezept|nr\.?|nummer|#)?\s*0*(\d{1,3})$/i);
-      if(num) return Number(recipeNumber(r)) === Number(num[1]);
       var hay = (r.name + " " + r.animalLabel).toLowerCase();
       if(hay.indexOf(state.q.toLowerCase()) === -1) return false;
     }
@@ -5950,7 +6023,7 @@
         '</div>' +
         '<div class="recipe-body">' +
           '<p class="recipe-title">'+r.name+'</p>' +
-          '<div class="recipe-meta"><span>Nr. '+recipeNumber(r)+'</span><span>·</span><span>'+r.animalLabel+'</span><span>·</span><span>'+r.methods.map(methodLabel).join(" / ")+'</span><span>·</span><span>'+r.durationLabel+'</span><span>·</span><span>'+r.difficultyLabel+'</span></div>' +
+          '<div class="recipe-meta"><span>'+r.animalLabel+'</span><span>·</span><span>'+r.methods.map(methodLabel).join(" / ")+'</span><span>·</span><span>'+r.durationLabel+'</span><span>·</span><span>'+r.difficultyLabel+'</span></div>' +
           ratingHtml +
         '</div>';
       var thumbImg = el.querySelector('img[data-full]');
