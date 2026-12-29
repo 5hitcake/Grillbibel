@@ -16,6 +16,7 @@ Live: https://diegrillbibel.de/
 1. Rezeptblock `<div class="page" id="page-…">` in `quelle.html` anlegen und das Bild ins Hauptverzeichnis legen.
 2. Eintrag in der Liste `recipes` ergänzen. `url` ist der Name in der Adresse, z. B. `url:"pulled-pork"`. Danach nicht mehr ändern, sonst brechen geteilte Links.
 3. Eingesandtes Rezept: `credit:"@name"` ergänzen, dann erscheint „Rezept von @name“.
+4. Herkunftsküche für Google eintragen, z. B. `kueche:"Amerikanisch"`. Stichwörter und Links zu den einzelnen Schritten entstehen beim Bauen von selbst.
 
 ## Rezept des Tages
 

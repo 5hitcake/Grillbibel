@@ -35,7 +35,13 @@
     var w = rp.querySelector('.rating-widget');
     if(w) w.hidden = !found;
   }
-  function fromHash(){ show(location.hash.slice(1)); }
+  /* #schritt-gas-3 (Link aus der Google-Suche): passende Grillart zeigen und zum Schritt springen */
+  function fromHash(){
+    var h = location.hash.slice(1), s = h.match(/^schritt-(\w+)-\d+$/);
+    show(s ? s[1] : h);
+    var ziel = s && document.getElementById(h);
+    if(ziel) ziel.scrollIntoView();
+  }
   rp.querySelectorAll('.method-card').forEach(function(card){
     card.addEventListener('click', function(){
       history.pushState(null, '', '#' + card.getAttribute('data-method'));

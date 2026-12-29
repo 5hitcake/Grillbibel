@@ -63,7 +63,7 @@ block = src[src.index('var recipes = ['):]
 block = block[:block.index('];')]
 recipes = []
 for obj in re.findall(r'\{[^{}]*\bpage:\s*"page-[^{}]*\}', block):
-    r = {k: field(obj, k) for k in ('name', 'animal', 'animalLabel', 'durationLabel', 'status', 'page', 'image', 'url', 'credit')}
+    r = {k: field(obj, k) for k in ('name', 'animal', 'animalLabel', 'durationLabel', 'status', 'page', 'image', 'url', 'credit', 'kueche')}
     r['url'] = r['url'] or r['page'].replace('page-', '', 1)
     if r['status'] == 'live':
         recipes.append(r)
@@ -127,12 +127,45 @@ def google_bilder(name):
     return aus
 
 
+GRILLART = {'gas': 'Gasgrill', 'kohle': 'Holzkohlegrill', 'dutch': 'Dutch Oven'}
+
+
+def schritt_id(method, n):
+    """Anker eines Zubereitungsschritts, z. B. schritt-gas-3 (Google verlinkt damit einzelne Schritte)"""
+    return 'schritt-%s%d' % (method + '-' if method else '', n)
+
+
+def schritt_anker(body):
+    """Jedem Schritt in jeder Grillart-Variante seinen Anker geben"""
+    def liste(m):
+        teil = body[:m.start()]
+        methode = re.findall(r'<div class="method-panel"[^>]*data-method="([^"]+)"', teil)
+        zaehler = iter(range(1, 1000))
+        methode = methode[-1] if methode else ''
+        return re.sub(r'<li>', lambda _: '<li id="%s">' % schritt_id(methode, next(zaehler)), m.group(0))
+    return re.sub(r'<ol class="steps">.*?</ol>', liste, body, flags=re.S)
+
+
+def stichwoerter(r):
+    """Stichwörter nur aus vorhandenen Angaben: Name, Kategorie, Grillarten, Übersichtsseiten"""
+    woerter = [r['name']]
+    if r['animalLabel'] not in ('Sonstiges', ''):
+        woerter.append(r['animalLabel'])
+    woerter += [GRILLART[m] for m in methods_of(r['page']) if m in GRILLART]
+    woerter += [t['h1'] for t in themen.fuer_rezept(r['url'])]
+    return ', '.join(dict.fromkeys(woerter))
+
+
 def structured(r, body, dek):
     panel = body[body.index('class="method-panel"'):] if 'class="method-panel"' in body else body
+    methode = re.match(r'class="method-panel"[^>]*data-method="([^"]+)"', panel)
+    methode = methode.group(1) if methode else ''
     data = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': r['name'], 'description': dek,
             'inLanguage': 'de', 'url': BASE + 'rezepte/' + r['url'] + '/',
             'author': {'@type': 'Person', 'name': r['credit']} if r['credit'] else {'@type': 'Organization', 'name': 'Grillbibel'},
-            'recipeCategory': r['animalLabel'], 'datePublished': r['datum']}
+            'recipeCategory': r['animalLabel'], 'keywords': stichwoerter(r), 'datePublished': r['datum']}
+    if r['kueche']:
+        data['recipeCuisine'] = r['kueche']
     if r['reel_datum']:
         data['video'] = {'@type': 'VideoObject', 'name': r['name'] + ' in Kurzform', 'description': dek,
                          'thumbnailUrl': [BASE + 'reels/' + r['url'] + '.jpg'], 'contentUrl': BASE + 'reels/' + r['url'] + '.mp4',
@@ -144,7 +177,8 @@ def structured(r, body, dek):
     for i in section_items(panel, 'Zubereitung', 'steps'):
         t = re.search(r'<p class="step-title">(.*?)</p>', i, re.S)
         b = re.search(r'<div class="step-body">(.*)</div>', i, re.S)
-        steps.append({'@type': 'HowToStep', 'name': text(t.group(1)) if t else '', 'text': text(b.group(1)) if b else text(i)})
+        steps.append({'@type': 'HowToStep', 'name': text(t.group(1)) if t else '', 'text': text(b.group(1)) if b else text(i),
+                      'url': data['url'] + '#' + schritt_id(methode, len(steps) + 1)})
     data['recipeInstructions'] = steps
     meta = {text(a): text(b) for a, b in re.findall(r'<p class="meta-label">(.*?)</p>\s*<p class="meta-value">(.*?)</p>', panel, re.S)[:4]}
     m = re.fullmatch(r'~?\s*([\d,]+) (Min|Std)', meta.get('Gesamtdauer', ''))
@@ -257,7 +291,7 @@ for r in recipes:
     body = re.sub(r'<div class="topbar">.*?</div>', lambda m: topbar, body, count=1, flags=re.S)
     body = re.sub(r'(<div class="page" id="[^"]+") hidden', r'\1', body, count=1)
     body = body.replace('<img loading="lazy" class="hero-img"', '<img class="hero-img"', 1)
-    body = local(body)
+    body = schritt_anker(local(body))
     if r['credit'] and dek_m:
         c = attr(r['credit'])
         if re.fullmatch(r'@[A-Za-z0-9._]+', r['credit']):
