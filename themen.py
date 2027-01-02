@@ -11,6 +11,7 @@ import shutil
 
 ROOT = pathlib.Path(__file__).parent
 LAMM = {'lammlachs', 'lammkarree', 'lammkeule'}
+GRILL_KURZ = {'gas': 'Gasgrill', 'kohle': 'Kohlegrill', 'dutch': 'Dutch Oven', 'ohne': 'Ohne Grill'}
 
 
 def art(*arten):
@@ -141,7 +142,7 @@ def seiten(export, basis, css, icons, thema_js, holz):
         e = html.escape
         karten = ''.join(
             f'<a class="recipe-card is-live" href="../../rezepte/{r["url"]}/"><div class="recipe-thumb"><img loading="lazy" src="../../thumbs/{pathlib.Path(r["bild"]).stem}.webp" alt="{e(r["name"])}"></div>'
-            f'<div class="recipe-body"><p class="recipe-title">{e(r["name"])}</p><div class="recipe-meta"><span>{e(r["dauer"])}</span></div></div></a>' for r in rezepte)
+            f'<div class="recipe-body"><p class="recipe-title">{e(r["name"])}</p><div class="recipe-meta"><span>{" / ".join(GRILL_KURZ[m] for m in GRILL_KURZ if m in r["methoden"])}</span><span>·</span><span>{e(r["dauer"])}</span></div></div></a>' for r in rezepte)
         fragen = ''.join(f'<h3>{e(f)}</h3><p>{e(a)}</p>' for f, a in t['fragen'])
         weitere = ''.join(f'<a class="thema-chip" href="../{x["url"]}/">{e(x["kurz"])}</a>' for x in THEMEN if x is not t and x['rezepte'])
         daten = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': t['h1'], 'description': t['dek'], 'url': url, 'inLanguage': 'de',

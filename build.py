@@ -146,6 +146,15 @@ def schritt_anker(body):
     return re.sub(r'<ol class="steps">.*?</ol>', liste, body, flags=re.S)
 
 
+GRILL_KURZ = themen.GRILL_KURZ
+
+
+def grillarten(r):
+    """Namen der Grillarten eines Rezepts, immer in derselben Reihenfolge"""
+    m = methods_of(r['page'])
+    return [name for k, name in GRILL_KURZ.items() if k in m]
+
+
 def stichwoerter(r):
     """Stichwörter nur aus vorhandenen Angaben: Name, Kategorie, Grillarten, Übersichtsseiten"""
     woerter = [r['name']]
@@ -311,13 +320,18 @@ for r in recipes:
         body = body.replace(dek_m.group(0), dek_m.group(0) + '\n  <p class="pin-zeile"><a class="pin-knopf" href="' + attr(ziel)
                             + '" target="_blank" rel="noopener noreferrer">📌 Auf Pinterest merken</a></p>', 1)
 
+    arten = grillarten(r)
+    if arten and dek_m:
+        body = body.replace(dek_m.group(0), dek_m.group(0) + '\n  <p class="grillarten">' + ('' if arten == ['Ohne Grill'] else '<span>Geeignet für</span>')
+                            + ''.join('<b>' + a + '</b>' for a in arten) + '</p>', 1)
+
     i = recipes.index(r)
     order = recipes[i + 1:] + recipes[:i]
     more = ([x for x in order if x['animal'] == r['animal']] + [x for x in order if x['animal'] != r['animal']])[:4]
     cards = ''.join(
         '<a class="recipe-card is-live" href="../%s/"><div class="recipe-thumb"><img loading="lazy" src="../../thumbs/%s.webp" alt="%s"></div>'
-        '<div class="recipe-body"><p class="recipe-title">%s</p><div class="recipe-meta"><span>%s</span></div></div></a>'
-        % (x['url'], pathlib.Path(x['image']).stem, attr(x['name']), html.escape(x['name']), html.escape(x['durationLabel'])) for x in more)
+        '<div class="recipe-body"><p class="recipe-title">%s</p><div class="recipe-meta"><span>%s</span><span>·</span><span>%s</span></div></div></a>'
+        % (x['url'], pathlib.Path(x['image']).stem, attr(x['name']), html.escape(x['name']), ' / '.join(grillarten(x)), html.escape(x['durationLabel'])) for x in more)
     video = ('<section class="rezept-video"><h2 class="h">Kurzvideo</h2><video controls playsinline preload="none" '
              'poster="../../reels/%s.jpg" src="../../reels/%s.mp4" aria-label="Kurzvideo: %s"></video></section>\n'
              % (r['url'], r['url'], attr(r['name']))) if r['reel_datum'] else ''
