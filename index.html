@@ -11,6 +11,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#e9dcc7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c140d" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Grillbibel">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://diegrillbibel.de/">
 <meta property="og:type" content="website">
@@ -24,7 +28,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/style.css?v=49a091ce">
+<link rel="stylesheet" href="css/style.css?v=4d31f968">
 <script>(function(){try{var t=localStorage.getItem('grillbibel-theme'); if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){} function h(){var a=screen.width,b=screen.height;document.documentElement.style.setProperty('--schirm',(innerWidth>innerHeight?Math.min(a,b):Math.max(a,b))+'px');} h(); addEventListener('orientationchange',function(){setTimeout(h,300);});})();</script>
 
 <script>window.grillbibelDek = {"pulled-pork": "Ein Fleisch, drei Wege. Grillmethode auswählen — Zutaten, Werkzeug und Ablauf unterscheiden sich mehr, als man denkt.", "beef-brisket": "Das dickste Stück auf der Karte — und das mit der meisten Geduld. Grillmethode wählen: Gasgrill, Kugelgrill oder Dutch Oven.", "spare-ribs": "Grillmethode wählen — Gasgrill und Kugelgrill nutzen hier zwei komplett unterschiedliche Abläufe.", "chicken-wings": "Fingerfood-Klassiker mit drei Saucen-Varianten — von der Fertigsauce bis zur komplett selbstgemachten Glaze. Jeder findet was.", "lachs-vom-grill": "Auf dem Gasgrill mit Plancha und reiner Zeitmethode, auf dem Holzkohlegrill klassisch nach Fingergefühl — beides schnell, beides ohne viel Aufwand.", "lammlachs": "Lammrücken ohne Silberhaut — auf dem Gasgrill klassisch mit Karo-Branding, auf dem Kohle-/Kamadogrill als schnelles Fingerfood mit schwarzem Knoblauch und frischer Minze.", "mac-and-cheese": "Vom Grill statt aus dem Ofen — in der Gusspfanne cremig gerührt und goldbraun überbacken. Perfekt, um den Kühlschrank nach Käseresten zu durchsuchen.", "tornado-kartoffeln": "Vom Jahrmarkt bekannt, spiralförmig aufgeschnitten auf den Spieß — auf dem Grill genauso knusprig wie aus der Fritteuse, nur ohne Frittieren.", "mango-chili-mayo": "Ganz ohne Grill, in 5 Minuten püriert — fruchtig-scharfe Dip-Sauce, die zu praktisch allem Gegrillten passt.", "kentucky-bourbon-bacon-bbq-sauce": "Lang eingekocht mit Bourbon, Melasse und knusprigem Bacon — eine dickflüssige, rauchig-süße Sauce mit ordentlich Tiefe.", "shotgun-shells": "Cannelloni-Nudeln, gefüllt mit würzigem Hackfleisch und Cheddar, in Bacon gewickelt — deftiges Fingerfood direkt vom Grill."};</script>
@@ -233,6 +237,8 @@
     </form>
   </section>
 
+  <div class="app-karte" data-app-karte hidden><img src="/favicon-192.png" alt="" width="48" height="48" loading="lazy"><p><b>Hol dir die App</b><span>Kostenlos, ohne Store</span></p><button type="button" class="submit-card-cta" data-app-installieren>Installieren</button></div>
+
   <section id="themen">
     <div class="section-head">
       <h2 class="h">Themen</h2>
@@ -335,6 +341,9 @@
 
     <h2 class="h">Lokale Speicherung (Favoriten)</h2>
     <p>Wenn du Rezepte als Favorit markierst, wird diese Auswahl ausschließlich lokal in deinem Browser gespeichert (localStorage). Diese Daten verlassen deinen Browser nicht und werden nicht an mich oder Dritte übermittelt. Du kannst sie jederzeit über die Browser-Einstellungen löschen.</p>
+
+    <h2 class="h">Installation als App</h2>
+    <p>Du kannst die Grillbibel auf deinem Gerät wie eine App ablegen. Damit geöffnete Seiten auch ohne Internet funktionieren, legt dein Browser sie in seinem Zwischenspeicher ab. Außerdem merkt er sich lokal, ob du den Hinweis zur Installation schon gesehen hast. Diese Daten bleiben auf deinem Gerät und lassen sich über die Browser-Einstellungen löschen.</p>
 
     <h2 class="h">Keine Cookies, anonymer Besucherzähler</h2>
     <p>Diese Seite setzt keine Cookies und keine Tracking-Dienste (z.B. Google Analytics) ein. Um zu sehen, welche Rezepte beliebt sind, zähle ich lediglich Tagessummen: wie oft eine Seite geöffnet wurde, ob der Besuch z.B. von Instagram, TikTok, einer Suchmaschine oder direkt kam und wie oft ein Partnerlink angeklickt wurde. Der Zähler liegt bei Supabase (siehe „Bewertungen“). Dabei werden weder IP-Adresse noch Kennung im Zähler gespeichert und nichts auf deinem Gerät abgelegt; einzelne Besucher lassen sich nicht wiedererkennen. Beim Zählen wird deine IP-Adresse technisch bedingt an Supabase übertragen. Rechtsgrundlage ist mein berechtigtes Interesse an einer verständlichen Nutzungsübersicht (Art. 6 Abs. 1 lit. f DSGVO).</p>
@@ -1103,5 +1112,6 @@
 </script>
 <script src="js/nachgegrillt.js"></script>
 <script src="js/zaehler.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

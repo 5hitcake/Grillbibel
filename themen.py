@@ -198,6 +198,7 @@ def seiten(export, basis, css, icons, thema_js, holz):
 </div></div></div>
 <script src="../../js/thema.js"></script>
 <script src="../../js/zaehler.js"></script>
+<script src="../../js/app.js"></script>
 </body>
 </html>
 '''

@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Die Grillbibel",
+  "short_name": "Grillbibel",
+  "description": "Grillrezepte mit exakten Zeiten und Temperaturen für Gasgrill, Holzkohle und Dutch Oven.",
+  "lang": "de",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1c140d",
+  "theme_color": "#1c140d",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/app-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

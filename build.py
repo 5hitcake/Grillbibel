@@ -248,8 +248,13 @@ ICONS = '''<link rel="icon" href="../../favicon.ico" sizes="48x48">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#e9dcc7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c140d" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Grillbibel">
 <meta name="robots" content="max-image-preview:large">
 '''
+APP_KARTE = re.search(r'<div class="app-karte".*?</div>', src).group(0) + '\n'
 out = ROOT / 'rezepte'
 export = []
 if out.exists():
@@ -318,7 +323,7 @@ for r in recipes:
              % (r['url'], r['url'], attr(r['name']))) if r['reel_datum'] else ''
     mehr = ''.join('<a class="thema-chip" href="../../themen/%s/">%s</a>' % (t['url'], html.escape(t['h1'])) for t in themen.fuer_rezept(r['url']))
     video += '<div class="thema-chips thema-chips-rezept">' + mehr + '</div>\n' if mehr else ''
-    tail = (video + '<section class="more-recipes"><h2 class="h">Weitere Rezepte</h2><div class="recipe-grid">' + cards + '</div></section>\n'
+    tail = (video + APP_KARTE + '<section class="more-recipes"><h2 class="h">Weitere Rezepte</h2><div class="recipe-grid">' + cards + '</div></section>\n'
             '<footer><span>Grillbibel</span><div class="footer-links"><a href="../../#rezept-einreichen">Rezept einreichen</a>'
             '<a href="../../#page-impressum">Impressum</a><a href="../../#page-datenschutz">Datenschutz</a></div></footer>\n')
     footer = re.search(r'<div class="recipe-footer">.*?</div>\n?', body, re.S)
@@ -357,6 +362,7 @@ for r in recipes:
 <script src="../../js/nachgegrillt.js"></script>
 <script src="../../js/rezept.js"></script>
 <script src="../../js/zaehler.js"></script>
+<script src="../../js/app.js"></script>
 </body>
 </html>
 '''
