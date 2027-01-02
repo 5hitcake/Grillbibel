@@ -1,4 +1,4 @@
-/* "Als App installieren": Knopf auf jeder Seite und einmaliger Hinweis am unteren Rand.
+/* "Als App installieren": Knopf auf jeder Seite und Leiste ganz oben, bis man sie schließt.
    Android und Computer bekommen das Installationsfenster des Browsers, iPhone und Instagram/TikTok eine kurze Anleitung. */
 (function(){
   if('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('/sw.js').catch(function(){});
@@ -9,7 +9,7 @@
   var inApp = /instagram|tiktok|musical_ly|bytedance|fban|fbav|pinterest/i.test(ua);
   if(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) return;
 
-  var KEY = 'grillbibel_app_hinweis', SEITEN = 'grillbibel_app_seiten';
+  var KEY = 'grillbibel_app_leiste';
   function lies(k){ try{ return localStorage.getItem(k); }catch(e){ return 'x'; } }
   function setze(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
 
@@ -35,29 +35,25 @@
     d.showModal();
   }
   function installieren(){
-    weg();
     if(!fenster) return anleitung();
     var f = fenster; fenster = null;
     f.prompt();
   }
   function weg(){ if(hinweis){ hinweis.remove(); hinweis = null; setze(KEY, String(Date.now())); } }
 
-  /* Hinweis erst ab der zweiten geöffneten Seite, nach "Nein" 90 Tage Ruhe */
+  /* Leiste ganz oben, sofort beim Öffnen sichtbar; nach dem Schließen 90 Tage Ruhe */
   function zeigeHinweis(){
-    var zuletzt = Number(lies(KEY)) || 0;
-    if(fertig || hinweis || inApp || lies(KEY) === 'x' || Date.now() - zuletzt < 90 * 864e5 || Number(lies(SEITEN)) < 2) return;
-    if(!fenster && !ios) return;
-    hinweis = el('<div class="app-hinweis" role="region" aria-label="App installieren"><img src="/favicon-192.png" alt="" width="44" height="44">' +
-      '<p><b>Hol dir die App</b><span>Kostenlos, ohne Store</span></p>' +
-      '<button type="button" class="submit-card-cta">Installieren</button><button type="button" class="app-zu" aria-label="Hinweis schließen">×</button></div>');
-    hinweis.querySelector('.submit-card-cta').addEventListener('click', installieren);
+    var zuletzt = lies(KEY);
+    if(fertig || hinweis || zuletzt === 'x' || Date.now() - (Number(zuletzt) || 0) < 90 * 864e5) return;
+    hinweis = el('<div class="app-hinweis" role="region" aria-label="App installieren"><button type="button" class="app-zu" aria-label="Hinweis schließen">×</button>' +
+      '<img src="/favicon-192.png" alt="" width="40" height="40"><p><b>Hol dir die App</b><span>Kostenlos, ohne Store</span></p>' +
+      '<button type="button" class="submit-card-cta" data-app-installieren>Installieren</button></div>');
     hinweis.querySelector('.app-zu').addEventListener('click', weg);
-    document.body.appendChild(hinweis);
+    document.body.insertBefore(hinweis, document.body.firstChild);
   }
 
-  setze(SEITEN, String(Math.min(9, (Number(lies(SEITEN)) || 0) + 1)));
   document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('[data-app-installieren]')) installieren(); });
-  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); fenster = e; zeigeKnoepfe(true); });
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); fenster = e; zeigeKnoepfe(true); zeigeHinweis(); });
   window.addEventListener('appinstalled', function(){ fertig = true; fenster = null; weg(); zeigeKnoepfe(false); setze(KEY, String(Date.now())); });
-  setTimeout(zeigeHinweis, 8000);
+  if(ios || android) zeigeHinweis();
 })();

@@ -380,7 +380,9 @@ start = start.replace('id="recipeGrid"></div>', 'id="recipeGrid">' + links + '</
 start = start.replace('<!-- THEMEN -->', ''.join('<a class="thema-chip" href="themen/%s/">%s</a>' % (t['url'], html.escape(t['kurz'])) for t in themen.THEMEN if t['rezepte']), 1)
 start = re.sub(r'(id="resultCount">)[^<]*', r'\g<1>%d Rezepte' % len(recipes), start, count=1)
 dek_reel = {x['url']: x['beschreibung'] for x in export if x['reel_datum']}
-start = start.replace('</head>', '<script>window.grillbibelDek = ' + json.dumps(dek_reel, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n</head>', 1)
+marke = ROOT / 'reels' / 'aktuell.txt'  # neuestes Instagram-Reel, zugleich Rezept des Tages
+tagesreel = marke.read_text().strip() if marke.exists() else ''
+start = start.replace('</head>', '<script>window.grillbibelTagesreel = ' + json.dumps(tagesreel) + '; window.grillbibelDek = ' + json.dumps(dek_reel, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n</head>', 1)
 start = start.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n<!-- Automatisch erzeugt von build.py. Änderungen bitte in quelle.html machen. -->\n', 1)
 (ROOT / 'index.html').write_text(start, encoding='utf-8')
 
