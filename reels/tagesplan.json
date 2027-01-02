@@ -1,3 +1,10 @@
 {
- "2027-01-01": {"url": "spare-ribs", "stand": ""}
+ "2027-01-01": {
+  "url": "spare-ribs",
+  "stand": ""
+ },
+ "2027-01-02": {
+  "url": "gegrillte-salatherzen",
+  "stand": "d13d4b986e51"
+ }
 }
