@@ -20,7 +20,7 @@ Live: https://diegrillbibel.de/
 
 ## Rezept des Tages
 
-Die Startseite zeigt dasselbe Rezept wie das neueste Instagram-Reel (`reels/aktuell.txt`). Neue Reels holt der Ablauf „Rezeptseiten bauen“ nach dem täglichen Post von selbst (Repo IGautomation). Eigenes Video: als `reels/<name>.mp4` ablegen, dazu ein Standbild mit gleichem Namen als `.jpg`; der Eintrag beim Rezept entsteht beim Bauen.
+Die Startseite wechselt um Mitternacht deutscher Zeit auf das Rezept, dessen Reel an diesem Tag auf Instagram kommt (`reels/tagesplan.json`). Plan und Videos holt `tagesreel.py` im Ablauf „Rezeptseiten bauen“ schon am Vortag (Repo IGautomation). Eigenes Video: als `reels/<name>.mp4` ablegen, dazu ein Standbild mit gleichem Namen als `.jpg`; der Eintrag beim Rezept entsteht beim Bauen.
 
 `rezepte.json` wird ebenfalls beim Bauen erzeugt und ist die Datenquelle für die Instagram-Automatik.
 

@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="css/style.css?v=9c2ecd10">
 <script>(function(){try{var t=localStorage.getItem('grillbibel-theme'); if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){} function h(){var a=screen.width,b=screen.height;document.documentElement.style.setProperty('--schirm',(innerWidth>innerHeight?Math.min(a,b):Math.max(a,b))+'px');} h(); addEventListener('orientationchange',function(){setTimeout(h,300);});})();</script>
 
-<script>window.grillbibelTagesreel = "spare-ribs"; window.grillbibelDek = {"pulled-pork": "Ein Fleisch, drei Wege. Grillmethode auswählen — Zutaten, Werkzeug und Ablauf unterscheiden sich mehr, als man denkt.", "beef-brisket": "Das dickste Stück auf der Karte — und das mit der meisten Geduld. Grillmethode wählen: Gasgrill, Kugelgrill oder Dutch Oven.", "spare-ribs": "Grillmethode wählen — Gasgrill und Kugelgrill nutzen hier zwei komplett unterschiedliche Abläufe.", "chicken-wings": "Fingerfood-Klassiker mit drei Saucen-Varianten — von der Fertigsauce bis zur komplett selbstgemachten Glaze. Jeder findet was.", "lachs-vom-grill": "Auf dem Gasgrill mit Plancha und reiner Zeitmethode, auf dem Holzkohlegrill klassisch nach Fingergefühl — beides schnell, beides ohne viel Aufwand.", "lammlachs": "Lammrücken ohne Silberhaut — auf dem Gasgrill klassisch mit Karo-Branding, auf dem Kohle-/Kamadogrill als schnelles Fingerfood mit schwarzem Knoblauch und frischer Minze.", "mac-and-cheese": "Vom Grill statt aus dem Ofen — in der Gusspfanne cremig gerührt und goldbraun überbacken. Perfekt, um den Kühlschrank nach Käseresten zu durchsuchen.", "tornado-kartoffeln": "Vom Jahrmarkt bekannt, spiralförmig aufgeschnitten auf den Spieß — auf dem Grill genauso knusprig wie aus der Fritteuse, nur ohne Frittieren.", "mango-chili-mayo": "Ganz ohne Grill, in 5 Minuten püriert — fruchtig-scharfe Dip-Sauce, die zu praktisch allem Gegrillten passt.", "kentucky-bourbon-bacon-bbq-sauce": "Lang eingekocht mit Bourbon, Melasse und knusprigem Bacon — eine dickflüssige, rauchig-süße Sauce mit ordentlich Tiefe.", "shotgun-shells": "Cannelloni-Nudeln, gefüllt mit würzigem Hackfleisch und Cheddar, in Bacon gewickelt — deftiges Fingerfood direkt vom Grill."};</script>
+<script>window.grillbibelPlan = {"2027-01-01": "spare-ribs"}; window.grillbibelDek = {"pulled-pork": "Ein Fleisch, drei Wege. Grillmethode auswählen — Zutaten, Werkzeug und Ablauf unterscheiden sich mehr, als man denkt.", "beef-brisket": "Das dickste Stück auf der Karte — und das mit der meisten Geduld. Grillmethode wählen: Gasgrill, Kugelgrill oder Dutch Oven.", "spare-ribs": "Grillmethode wählen — Gasgrill und Kugelgrill nutzen hier zwei komplett unterschiedliche Abläufe.", "chicken-wings": "Fingerfood-Klassiker mit drei Saucen-Varianten — von der Fertigsauce bis zur komplett selbstgemachten Glaze. Jeder findet was.", "lachs-vom-grill": "Auf dem Gasgrill mit Plancha und reiner Zeitmethode, auf dem Holzkohlegrill klassisch nach Fingergefühl — beides schnell, beides ohne viel Aufwand.", "lammlachs": "Lammrücken ohne Silberhaut — auf dem Gasgrill klassisch mit Karo-Branding, auf dem Kohle-/Kamadogrill als schnelles Fingerfood mit schwarzem Knoblauch und frischer Minze.", "mac-and-cheese": "Vom Grill statt aus dem Ofen — in der Gusspfanne cremig gerührt und goldbraun überbacken. Perfekt, um den Kühlschrank nach Käseresten zu durchsuchen.", "tornado-kartoffeln": "Vom Jahrmarkt bekannt, spiralförmig aufgeschnitten auf den Spieß — auf dem Grill genauso knusprig wie aus der Fritteuse, nur ohne Frittieren.", "mango-chili-mayo": "Ganz ohne Grill, in 5 Minuten püriert — fruchtig-scharfe Dip-Sauce, die zu praktisch allem Gegrillten passt.", "kentucky-bourbon-bacon-bbq-sauce": "Lang eingekocht mit Bourbon, Melasse und knusprigem Bacon — eine dickflüssige, rauchig-süße Sauce mit ordentlich Tiefe.", "shotgun-shells": "Cannelloni-Nudeln, gefüllt mit würzigem Hackfleisch und Cheddar, in Bacon gewickelt — deftiges Fingerfood direkt vom Grill."};</script>
 </head>
 <body>
 <div class="bg-wood" aria-hidden="true">
@@ -124,7 +124,7 @@
 
   <div style="height:32px"></div>
 
-  <!-- Rezept des Tages: dasselbe Rezept wie das neueste Instagram-Reel (reels/aktuell.txt) -->
+  <!-- Rezept des Tages: wechselt um Mitternacht deutscher Zeit auf das Rezept, dessen Reel an dem Tag auf Instagram kommt (reels/tagesplan.json) -->
   <section class="daily" id="daily" hidden>
     <div class="daily-video">
       <video id="dailyVideo" muted loop playsinline preload="none"></video>
@@ -844,8 +844,12 @@
     if(!pool.length) return;
     var now = new Date();
     var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
-    /* Dasselbe Rezept wie das neueste Instagram-Reel (reels/aktuell.txt), sonst täglich wechselnd */
-    var r = pool.filter(function(x){ return x.url === window.grillbibelTagesreel; })[0] || pool[day % pool.length];
+    /* Ab Mitternacht deutscher Zeit das Rezept, dessen Reel heute auf Instagram kommt (reels/tagesplan.json) */
+    var heute = '';
+    try{ heute = new Intl.DateTimeFormat('sv-SE', { timeZone:'Europe/Berlin', year:'numeric', month:'2-digit', day:'2-digit' }).format(now); }catch(e){}
+    var plan = window.grillbibelPlan || {};
+    var dran = plan[Object.keys(plan).sort().filter(function(t){ return t <= heute; }).pop()];
+    var r = pool.filter(function(x){ return x.url === dran; })[0] || pool[day % pool.length];
     var video = document.getElementById('dailyVideo');
     var play = document.getElementById('dailyPlay');
     var sound = document.getElementById('dailySound');

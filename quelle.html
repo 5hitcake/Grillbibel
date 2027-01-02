@@ -122,7 +122,7 @@
 
   <div style="height:32px"></div>
 
-  <!-- Rezept des Tages: dasselbe Rezept wie das neueste Instagram-Reel (reels/aktuell.txt) -->
+  <!-- Rezept des Tages: wechselt um Mitternacht deutscher Zeit auf das Rezept, dessen Reel an dem Tag auf Instagram kommt (reels/tagesplan.json) -->
   <section class="daily" id="daily" hidden>
     <div class="daily-video">
       <video id="dailyVideo" muted loop playsinline preload="none"></video>
@@ -6131,8 +6131,12 @@
     if(!pool.length) return;
     var now = new Date();
     var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
-    /* Dasselbe Rezept wie das neueste Instagram-Reel (reels/aktuell.txt), sonst täglich wechselnd */
-    var r = pool.filter(function(x){ return x.url === window.grillbibelTagesreel; })[0] || pool[day % pool.length];
+    /* Ab Mitternacht deutscher Zeit das Rezept, dessen Reel heute auf Instagram kommt (reels/tagesplan.json) */
+    var heute = '';
+    try{ heute = new Intl.DateTimeFormat('sv-SE', { timeZone:'Europe/Berlin', year:'numeric', month:'2-digit', day:'2-digit' }).format(now); }catch(e){}
+    var plan = window.grillbibelPlan || {};
+    var dran = plan[Object.keys(plan).sort().filter(function(t){ return t <= heute; }).pop()];
+    var r = pool.filter(function(x){ return x.url === dran; })[0] || pool[day % pool.length];
     var video = document.getElementById('dailyVideo');
     var play = document.getElementById('dailyPlay');
     var sound = document.getElementById('dailySound');

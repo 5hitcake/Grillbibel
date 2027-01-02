@@ -1,6 +1,7 @@
 name: Rezeptseiten bauen
 # Bei jeder Änderung an der Seite und jede Nacht. Dazu nach dem täglichen Instagram-Reel (gegen 12:52 UTC) mehrmals
-# nachsehen: ein neues Reel (Repo IGautomation, Branch grillbibel-media) wird geholt und ist dann das "Rezept des Tages".
+# nachsehen: tagesreel.py holt das Reel für den nächsten Tag (Repo IGautomation) und trägt es als "Rezept des Tages"
+# ein; die Startseite wechselt dann selbst um Mitternacht deutscher Zeit.
 on:
   push:
     branches: [main]
@@ -20,20 +21,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install "pillow==11.*"
-      - name: Neuestes Reel holen
+      - name: Rezept des Tages holen
         id: reel
         if: github.event_name != 'push'
-        run: |
-          basis="https://raw.githubusercontent.com/5hitcake/IGautomation/grillbibel-media/web"
-          url="$(curl -fsSL "$basis/aktuell.txt" | tr -d '[:space:]')" || true
-          case "$url" in ''|*[!a-z0-9-]*) echo "Kein neues Reel"; exit 0;; esac
-          grep -q "url:\"$url\"" quelle.html || { echo "Unbekanntes Rezept"; exit 0; }
-          [ "$(cat reels/aktuell.txt 2>/dev/null)" = "$url" ] && [ -e "reels/$url.mp4" ] && { echo "Schon da: $url"; exit 0; }
-          tmp="$(mktemp -d)"
-          curl -fsSL "$basis/$url.mp4" -o "$tmp/r.mp4" && curl -fsSL "$basis/$url.jpg" -o "$tmp/r.jpg" || { echo "Nicht ladbar"; exit 0; }
-          mv "$tmp/r.mp4" "reels/$url.mp4"; mv "$tmp/r.jpg" "reels/$url.jpg"
-          echo "$url" > reels/aktuell.txt
-          echo "neu=true" >> "$GITHUB_OUTPUT"
+        run: python3 tagesreel.py
       - run: python3 build.py
         if: github.event_name != 'schedule' || github.event.schedule == '20 22 * * *' || steps.reel.outputs.neu == 'true'
       - name: Ergebnis speichern und veröffentlichen
